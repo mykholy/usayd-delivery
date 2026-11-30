@@ -1,4 +1,4 @@
-# Next actions — verified 2026-11-30
+# Next actions — verified 2026-12-01
 
 Source: [LIVE_DELIVERY_STATE.json](LIVE_DELIVERY_STATE.json). S00 and S01 are not closed. API development is focusing on S02 while earlier acceptance gates remain open.
 
@@ -7,7 +7,7 @@ Source: [LIVE_DELIVERY_STATE.json](LIVE_DELIVERY_STATE.json). S00 and S01 are no
 3. USYD-71 and USYD-39: engineering merged (#26/#28/#29); legal/DPO retention and data transfer approval remain. No recording/AI activation or destructive lifecycle.
 4. USYD-64 release coordination; USYD-65 authentic content and licenses.
 5. USYD-79 / API PR #31 merged; Dependabot activation verified (#32–37), branch enforcement and complete tool pinning review pending. USYD-80 / API PR #38 merged, candidate contract artifact published; USYD-112 existing web consumer ticket linked; consumer validation and approved main/release artifact pending. USYD-78 In Progress: API operational docs PR #39 merged; cross-team runbook added in Delivery PR #1; owner confirmed all specialist approvers UNASSIGNED; Delivery CI passed on prior exact head 3db170b (run 46086960882), merge/review and acceptance pending; USYD-81 web depends on USYD-54.
-6. USYD-743 / API PR #40 open with all three exact-head checks green: offline consumer contract artifact intake only; approved artifact, SDK generation, mock server and actual consumer parity remain pending. This is outside S00–S02 counts.
+6. USYD-743 / API PR #40 merged at faeb0df3f37e5be1733d2e124c74b0195c13ed86 with all three exact-head checks green: offline consumer contract artifact intake delivered; Jira comment 10128; remains In Progress; approved artifact, SDK generation, mock server and actual consumer parity remain pending. This is outside S00–S02 counts.
 7. Flutter implementation belongs to mobile developer; status read only.
 
 Read exact screen specs, HTML/Canvas, FR, API, permissions and tasks before coding. [Design navigation](../management/DESIGN_IMPLEMENTATION_GUIDE.md). Preserve source hashes; refresh verified snapshots, never replay stale transitions.
