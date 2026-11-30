@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified_date": "2026-11-27",
+  "verified_date": "2026-11-30",
   "scope": "candidate sprint labels S00-S02; Jira statuses read live; Flutter read only",
   "jira_site": "https://mykholy.atlassian.net",
   "jira_project": "USYD",
@@ -1032,7 +1032,8 @@
     "USYD-78 named specialist approvers unassigned; owner confirmation 2026-11-27",
     "USYD-81 hard prerequisite USYD-54",
     "USYD-54 owner-confirmed rulesets; verify nested checks/independent reviewer evidence before closing",
-    "Delivery PR #1 green CI on 02e1714; independent review check unavailable"
+    "USYD-743 partial PR #40 open; full SDK/mock-server/consumer parity remains pending.",
+    "Delivery PR #1 previous exact head 3db170b passed CI run 46086960882; independent review check unavailable through connector. Recheck new head after any edit; do not bypass."
   ],
   "infrastructure": {
     "provisioning": "deferred by owner",
@@ -1174,6 +1175,42 @@
         "horizon": "not installed",
         "scope": "API portion only; cross-team docs and named specialist acceptance pending"
       }
+    },
+    {
+      "number": 40,
+      "title": "USYD-T0704: offline consumer contract artifact verification",
+      "state": "open",
+      "merged": false,
+      "head": "454d4ba86aa1e17ffaf59e765c3eac86f63188dc",
+      "merge_commit": null,
+      "url": "https://github.com/mykholy/usayd-api/pull/40",
+      "checks": [
+        {
+          "id": 46276940561,
+          "name": "Independent PR Code Quality Review",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 46276940495,
+          "name": "Supply chain security",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 46276940500,
+          "name": "API CI",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "jira": {
+        "key": "USYD-743",
+        "stable_id": "USYD-T0704",
+        "status": "In Progress",
+        "candidate_sprint": "planned-s87"
+      },
+      "scope": "Partial offline contract artifact intake; no SDK generation, mock server, observed consumer response parity or release approval."
     }
   ],
   "dependabot": {
@@ -1248,5 +1285,16 @@
       "block_force_push": true,
       "nested_settings": "not visible; owner attestation for status checks"
     }
-  }
+  },
+  "followup_issues_outside_s00_s02": [
+    {
+      "jira": "USYD-743",
+      "stable_id": "USYD-T0704",
+      "summary": "API contract mock server + generated SDK parity",
+      "status": "In Progress",
+      "sprint": "planned-s87",
+      "scope": "non-flutter",
+      "pr": 40
+    }
+  ]
 }
