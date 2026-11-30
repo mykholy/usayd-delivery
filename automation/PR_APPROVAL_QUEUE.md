@@ -1,4 +1,4 @@
-# Verified API PR state — 2026-11-30
+# Verified API PR state — 2026-12-01
 
 Scope: API PRs #18–40; merged and open status distinguished; #32–37 remain open. No independent human approval claimed. Mobile PRs not re-reviewed by this workflow.
 
@@ -28,4 +28,4 @@ Dependabot activation verified: #32–37 open update proposals; all three checks
 
 PR #39: [Operational bootstrap](https://github.com/mykholy/usayd-api/pull/39) — merged `607751653902f53d4f751047589a4bee73e0e2e6`; all three checks passed; 178 PHPUnit/1689 assertions, 4 operational fixtures, platform and Artisan inventory verified. Cross-team docs and named approvers pending.
 
-PR #40: [Offline consumer contract artifact verification](https://github.com/mykholy/usayd-api/pull/40) — OPEN, exact head `454d4ba86aa1e17ffaf59e765c3eac86f63188dc`; API CI 46276940500, supply chain 46276940495, independent review 46276940561 all SUCCESS. USYD-743 (USYD-T0704) In Progress, planned-s87. Partial artifact intake only, not SDK/mock-server or real consumer parity. No merge claimed.
+PR #40: [Offline consumer contract artifact verification](https://github.com/mykholy/usayd-api/pull/40) — MERGED `faeb0df3f37e5be1733d2e124c74b0195c13ed86`, exact tested head `454d4ba86aa1e17ffaf59e765c3eac86f63188dc`; API CI 46276940500, supply chain 46276940495, independent review 46276940561 all SUCCESS. USYD-743 (USYD-T0704) In Progress, planned-s87. Partial artifact intake only, not SDK/mock-server or real consumer parity. Jira comment 10128 records partial delivery; ticket not closed.
