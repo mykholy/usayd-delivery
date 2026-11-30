@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified_date": "2026-11-30",
+  "verified_date": "2026-12-01",
   "scope": "candidate sprint labels S00-S02; Jira statuses read live; Flutter read only",
   "jira_site": "https://mykholy.atlassian.net",
   "jira_project": "USYD",
@@ -76,7 +76,7 @@
       }
     }
   },
-  "api_main": "607751653902f53d4f751047589a4bee73e0e2e6",
+  "api_main": "faeb0df3f37e5be1733d2e124c74b0195c13ed86",
   "api_prs_18_to_30": [
     {
       "number": 18,
@@ -211,8 +211,8 @@
     }
   ],
   "latest_verified_merged_api_ci": {
-    "pr": 39,
-    "run": 45902995433,
+    "pr": 40,
+    "run": 46276940500,
     "tests": 178,
     "assertions": 1689,
     "openapi_operations": 16,
@@ -221,9 +221,10 @@
     "antivirus": "real ClamAV engine synthetic signature",
     "release_readiness_tests": 10,
     "release_readiness": "passed isolated production-mode API",
-    "review_threads_resolved": 2,
+    "review_threads_resolved": 1,
     "compatibility_tests": 11,
-    "operational_fixtures": 4
+    "operational_fixtures": 4,
+    "contract_publication_and_intake_tests": 18
   },
   "issues": [
     {
@@ -1032,8 +1033,8 @@
     "USYD-78 named specialist approvers unassigned; owner confirmation 2026-11-27",
     "USYD-81 hard prerequisite USYD-54",
     "USYD-54 owner-confirmed rulesets; verify nested checks/independent reviewer evidence before closing",
-    "USYD-743 partial PR #40 open; full SDK/mock-server/consumer parity remains pending.",
-    "Delivery PR #1 previous exact head 3db170b passed CI run 46086960882; independent review check unavailable through connector. Recheck new head after any edit; do not bypass."
+    "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
+    "Delivery PR #1 prior exact head 442d1ed passed CI 46394733419; no unresolved threads; independent status check not verified. Recheck current head before merge."
   ],
   "infrastructure": {
     "provisioning": "deferred by owner",
@@ -1179,10 +1180,10 @@
     {
       "number": 40,
       "title": "USYD-T0704: offline consumer contract artifact verification",
-      "state": "open",
-      "merged": false,
+      "state": "closed",
+      "merged": true,
       "head": "454d4ba86aa1e17ffaf59e765c3eac86f63188dc",
-      "merge_commit": null,
+      "merge_commit": "faeb0df3f37e5be1733d2e124c74b0195c13ed86",
       "url": "https://github.com/mykholy/usayd-api/pull/40",
       "checks": [
         {
@@ -1208,7 +1209,8 @@
         "key": "USYD-743",
         "stable_id": "USYD-T0704",
         "status": "In Progress",
-        "candidate_sprint": "planned-s87"
+        "candidate_sprint": "planned-s87",
+        "comment_id": "10128"
       },
       "scope": "Partial offline contract artifact intake; no SDK generation, mock server, observed consumer response parity or release approval."
     }
