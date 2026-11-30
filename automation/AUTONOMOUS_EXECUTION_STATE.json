@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-11-27",
+  "updated_date": "2026-11-30",
   "authoritative_snapshot": "automation/LIVE_DELIVERY_STATE.json",
   "scope": "candidate sprint labels S00-S02; Jira statuses read live; Flutter read only",
   "jira": {
@@ -266,6 +266,167 @@
             "scope": "API portion only; cross-team docs and named specialist acceptance pending"
           }
         }
+      ],
+      "followup_prs": [
+        {
+          "number": 31,
+          "title": "USYD-T0036: secret scanning, locked dependency audit and SBOM",
+          "state": "closed",
+          "merged": true,
+          "head": "46b817be1be6d5238b99ab8b64a1112a3025f884",
+          "merge_commit": "c4e2a5b45b318dd22a1597a6e5f376e8d9dd1232",
+          "url": "https://github.com/mykholy/usayd-api/pull/31",
+          "checks": [
+            {
+              "id": 45885591977,
+              "name": "Supply chain security",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 45885591914,
+              "name": "Independent PR Code Quality Review",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 45885591986,
+              "name": "API CI",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "security_remediation": {
+            "patched_symfony_packages": [
+              "http-foundation",
+              "http-kernel",
+              "mailer",
+              "routing"
+            ],
+            "version": "v8.1.12",
+            "advisories_before": 5,
+            "locked_audit_after": "passed: zero advisories",
+            "history_commits_scanned": 82,
+            "unignored_findings": 0,
+            "reviewed_historical_fixture_fingerprints": 3,
+            "sbom_components": 117,
+            "sbom_tests": 4,
+            "artifact_id": 15148814537,
+            "security_run": 45885591977
+          }
+        },
+        {
+          "number": 38,
+          "title": "USYD-T0037: versioned OpenAPI publication and compatibility gate",
+          "state": "closed",
+          "merged": true,
+          "head": "7654a0a3cbec7f71e5d92c66da7a920bc43f2bd8",
+          "merge_commit": "a7f430be28fe9edad0f5b7eb8c51787ad0b7be8f",
+          "url": "https://github.com/mykholy/usayd-api/pull/38",
+          "checks": [
+            {
+              "id": 45895582278,
+              "name": "Independent PR Code Quality Review",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 45895582417,
+              "name": "Supply chain security",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 45895582294,
+              "name": "API CI",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "contract_publication": {
+            "version": "0.1.0",
+            "operations": 16,
+            "compatibility_tests": 11,
+            "artifact_id": 15152959071,
+            "artifact_scope": "candidate PR merge test, not approved production release",
+            "tested_commit": "568d23ba429eaf9eab0ff626598447c6d79269b1",
+            "sha256": "3e5c083e95d30c88274f8bb62ad6bff460fde4a468e8608d01b421228db648e4"
+          }
+        },
+        {
+          "number": 39,
+          "title": "USYD-T0035: operational bootstrap and verified API runbooks",
+          "state": "closed",
+          "merged": true,
+          "head": "b14d8ed87666075f595b9db4d09d83f85e5f94b8",
+          "merge_commit": "607751653902f53d4f751047589a4bee73e0e2e6",
+          "url": "https://github.com/mykholy/usayd-api/pull/39",
+          "checks": [
+            {
+              "id": 45902995429,
+              "name": "Supply chain security",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 45902995533,
+              "name": "Independent PR Code Quality Review",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 45902995433,
+              "name": "API CI",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "operational_verification": {
+            "phpunit": 178,
+            "assertions": 1689,
+            "operational_fixtures": 4,
+            "platform_requirements": "passed",
+            "artisan_inventory": "passed",
+            "horizon": "not installed",
+            "scope": "API portion only; cross-team docs and named specialist acceptance pending"
+          }
+        },
+        {
+          "number": 40,
+          "title": "USYD-T0704: offline consumer contract artifact verification",
+          "state": "open",
+          "merged": false,
+          "head": "454d4ba86aa1e17ffaf59e765c3eac86f63188dc",
+          "merge_commit": null,
+          "url": "https://github.com/mykholy/usayd-api/pull/40",
+          "checks": [
+            {
+              "id": 46276940561,
+              "name": "Independent PR Code Quality Review",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 46276940495,
+              "name": "Supply chain security",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 46276940500,
+              "name": "API CI",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "jira": {
+            "key": "USYD-743",
+            "stable_id": "USYD-T0704",
+            "status": "In Progress",
+            "candidate_sprint": "planned-s87"
+          },
+          "scope": "Partial offline contract artifact intake; no SDK generation, mock server, observed consumer response parity or release approval."
+        }
       ]
     },
     "usayd-web": {
@@ -354,7 +515,8 @@
     "USYD-78 named specialist approvers unassigned; owner confirmation 2026-11-27",
     "USYD-81 hard prerequisite USYD-54",
     "USYD-54 owner-confirmed rulesets; verify nested checks/independent reviewer evidence before closing",
-    "Delivery PR #1 green CI on 02e1714; independent review check unavailable"
+    "USYD-743 partial PR #40 open; full SDK/mock-server/consumer parity remains pending.",
+    "Delivery PR #1 previous exact head 3db170b passed CI run 46086960882; independent review check unavailable through connector. Recheck new head after any edit; do not bypass."
   ],
   "infrastructure": {
     "provisioning": "deferred by owner",
@@ -421,5 +583,16 @@
       "block_force_push": true,
       "nested_settings": "not visible; owner attestation for status checks"
     }
-  }
+  },
+  "followup_issues_outside_s00_s02": [
+    {
+      "jira": "USYD-743",
+      "stable_id": "USYD-T0704",
+      "summary": "API contract mock server + generated SDK parity",
+      "status": "In Progress",
+      "sprint": "planned-s87",
+      "scope": "non-flutter",
+      "pr": 40
+    }
+  ]
 }
