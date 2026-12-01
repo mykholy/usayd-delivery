@@ -39,3 +39,7 @@
 
 ## Verified update — 2026-12-01
 Owner explicitly confirmed manually configured Rulesets for all four repositories and authorized continuation (Jira USYD-54 comment 10135). Repository-setup prerequisite closed as owner-attested, not independently inspected or specialist signoff. USYD-54 Done. Web PR #1 implemented; Web CI run 46553140324 green, independent review blocked by external-review authorization; USYD-81 In Review. Required checks and independent approvals remain enforced.
+
+
+## 2026-12-01 — local-only review update
+Owner requested local deterministic review without external AI. Web PR #1 head 3f3d3bcce5ab2971b8831e12a919c1ef6d7fd003 passed Web CI 46587730971 and local review 46587730964, including eight local reviewer regression tests. No external AI API request, key or authorization variable is required. USYD-81 remains In Review until independent human approval and verified merge. Existing sensitive-change approval gate remains unchanged. Jira evidence: USYD-81 comments 10140 and 10141. Installed third-party applications are managed separately; their configuration was not changed.

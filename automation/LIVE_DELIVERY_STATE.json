@@ -1031,8 +1031,8 @@
     "USYD-77 real deployment deferred by owner",
     "USYD-78 named specialist approvers unassigned; owner confirmation 2026-11-27",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
-    "USYD-81 Web PR #1 head 6c50a5d6dd9700e4e2aa636359b27db92bf53c68 passed Web CI 46553140324; independent external AI review not authorized (ALLOW_EXTERNAL_AI_REVIEW unset); no merge or release.",
-    "Delivery PR #1 prior exact head 603e0e1fd851abc1c5d89141ea7a1fd78be15bf3 passed Delivery validation 46539054912; review status not independently verified; recheck updated head before merge."
+    "Delivery PR #1 prior exact head 603e0e1fd851abc1c5d89141ea7a1fd78be15bf3 passed Delivery validation 46539054912; review status not independently verified; recheck updated head before merge.",
+    "USYD-81 Web PR #1 exact head 3f3d3bcce5ab2971b8831e12a919c1ef6d7fd003 passed Web CI 46587730971 and local deterministic review 46587730964. No external AI or key required. Human approval for workflow/package changes remains outstanding."
   ],
   "infrastructure": {
     "provisioning": "deferred by owner",
@@ -1284,7 +1284,7 @@
       }
     ],
     "evidence": "architecture/REPOSITORY_GOVERNANCE_EVIDENCE.md",
-    "web_bootstrap": "USYD-54 Done; USYD-81 In Review; Web PR #1 CI success, independent review blocked.",
+    "web_bootstrap": "USYD-54 Done; USYD-81 In Review; Web PR #1 CI and local deterministic review passed; required human approval remains outstanding.",
     "owner_visibility_decision": "public",
     "owner_ruleset_confirmation": "2026-12-01 explicit owner confirmation of manually configured Rulesets for all repositories; Jira comment 10135; no independent inspection inferred.",
     "delivery_ruleset": {
@@ -1313,20 +1313,23 @@
   "web_bootstrap_pr": {
     "number": 1,
     "url": "https://github.com/mykholy/usayd-web/pull/1",
-    "head": "6c50a5d6dd9700e4e2aa636359b27db92bf53c68",
+    "head": "3f3d3bcce5ab2971b8831e12a919c1ef6d7fd003",
     "state": "open",
     "merged": false,
     "jira": "USYD-81",
     "status": "In Review",
     "web_ci": {
-      "id": 46553140324,
+      "id": 46587730971,
       "conclusion": "success"
     },
     "independent_review": {
-      "id": 46553140338,
-      "conclusion": "failure",
-      "reason": "External AI diff review has not been authorized"
+      "id": 46587730964,
+      "conclusion": "success",
+      "mode": "local-deterministic",
+      "regression_tests": 8,
+      "external_model": false
     },
-    "lock_sha256": "7e627683182e2a2a7a6480133a3cfa1f1adecbe30d29af0eb61f64d7fa3afc42"
+    "lock_sha256": "7e627683182e2a2a7a6480133a3cfa1f1adecbe30d29af0eb61f64d7fa3afc42",
+    "merge_blocker": "Independent human approval for workflow/package changes not recorded; existing Human Approval Gate preserved."
   }
 }
