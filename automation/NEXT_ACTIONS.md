@@ -11,3 +11,7 @@ Source: [LIVE_DELIVERY_STATE.json](LIVE_DELIVERY_STATE.json). S00 and S01 are no
 7. Flutter implementation belongs to mobile developer; status read only.
 
 Read exact screen specs, HTML/Canvas, FR, API, permissions and tasks before coding. [Design navigation](../management/DESIGN_IMPLEMENTATION_GUIDE.md). Preserve source hashes; refresh verified snapshots, never replay stale transitions.
+
+
+## Verified update — 2026-12-01
+Owner explicitly confirmed manually configured Rulesets for all four repositories and authorized continuation (Jira USYD-54 comment 10135). Repository-setup prerequisite closed as owner-attested, not independently inspected or specialist signoff. USYD-54 Done. Web PR #1 implemented; Web CI run 46553140324 green, independent review blocked by external-review authorization; USYD-81 In Review. Required checks and independent approvals remain enforced.

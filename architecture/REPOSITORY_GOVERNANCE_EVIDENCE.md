@@ -25,3 +25,7 @@ USYD-54 remains In Progress; USYD-81 has a hard prerequisite on USYD-T0021. No n
 ## Owner confirmation and direct evidence — 2026-11-27
 
 All four repositories now public (GitHub metadata); owner explicitly accepts visibility and confirmed equivalent Protect main rulesets with repository-specific checks. Delivery Ruleset [28216946](https://github.com/mykholy/usayd-delivery/settings/rules/28216946) screenshot and authenticated page show Active, default main, empty bypass, restricted deletion, required PR/status checks, and blocked force pushes. Nested check names, strict-up-to-date and conversation resolution were collapsed; other repositories owner-attested, not directly inspected. No specialist reviewers appointed. USYD-54 advanced to In Review, not Done. No settings changed by agent. Delivery validation passed on 02e1714 (run 45911306404); independent review check not available. Web prerequisite remains open.
+
+
+## Verified update — 2026-12-01
+Owner explicitly confirmed manually configured Rulesets for all four repositories and authorized continuation (Jira USYD-54 comment 10135). Repository-setup prerequisite closed as owner-attested, not independently inspected or specialist signoff. USYD-54 Done. Web PR #1 implemented; Web CI run 46553140324 green, independent review blocked by external-review authorization; USYD-81 In Review. Required checks and independent approvals remain enforced.

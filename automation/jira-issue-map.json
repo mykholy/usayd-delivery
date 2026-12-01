@@ -7,7 +7,7 @@
       "repository": "usayd-api",
       "jira_key": "USYD-54",
       "summary": "[USYD-T0021] 3-repository creation, permissions & ownership",
-      "status": "In Review",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -451,7 +451,7 @@
     "USYD-T0035": {
       "jira_key": "USYD-78",
       "summary": "[USYD-T0035] Documentation, operational bootstrap & ADRs",
-      "status": "In Progress",
+      "status": "In Review",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s02",
       "scope": "non-flutter",
@@ -464,7 +464,7 @@
     "USYD-T0036": {
       "jira_key": "USYD-79",
       "summary": "[USYD-T0036] Secret scanning, dependency pinning and SBOM",
-      "status": "In Review",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s02",
       "scope": "non-flutter",
@@ -490,7 +490,7 @@
     "USYD-T0063": {
       "jira_key": "USYD-81",
       "summary": "[USYD-T0063] Next.js latest STABLE TypeScript/App Router bootstrap",
-      "status": "To Do",
+      "status": "In Review",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s02",
       "scope": "non-flutter"
@@ -528,6 +528,6 @@
       "scope": "flutter-read-only"
     }
   },
-  "updated_date": "2026-11-26",
+  "updated_date": "2026-12-01",
   "status_source": "Live Jira candidate labels S00-S02; latest evidence in LIVE_DELIVERY_STATE.json. Other historical mappings not independently verified."
 }

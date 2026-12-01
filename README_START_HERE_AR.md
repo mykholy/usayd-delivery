@@ -35,3 +35,7 @@
 ## تحديث 27 نوفمبر 2026
 - [دليل التشغيل بين الفرق](architecture/CROSS_TEAM_OPERATIONS_RUNBOOK.md) و[دليل أدلة حماية المستودعات](architecture/REPOSITORY_GOVERNANCE_EVIDENCE.md).
 - كل الأدوار التخصصية غير معينة بحسب تأكيد المالك؛ لا يعتبر ذلك اعتمادًا. لا تبدأ USYD-81 قبل إغلاق USYD-54. لا تطلب كلمات مرور أو مفاتيح API في المحادثة.
+
+
+## Verified update — 2026-12-01
+Owner explicitly confirmed manually configured Rulesets for all four repositories and authorized continuation (Jira USYD-54 comment 10135). Repository-setup prerequisite closed as owner-attested, not independently inspected or specialist signoff. USYD-54 Done. Web PR #1 implemented; Web CI run 46553140324 green, independent review blocked by external-review authorization; USYD-81 In Review. Required checks and independent approvals remain enforced.

@@ -9,16 +9,16 @@
     "planned-s00": {
       "all": {
         "total": 32,
-        "Done": 11,
+        "Done": 12,
         "In Progress": 18,
-        "In Review": 2,
+        "In Review": 1,
         "To Do": 1
       },
       "non_flutter": {
         "total": 28,
-        "Done": 7,
+        "Done": 8,
         "In Progress": 18,
-        "In Review": 2,
+        "In Review": 1,
         "To Do": 1
       },
       "flutter_read_only": {
@@ -55,17 +55,17 @@
     "planned-s02": {
       "all": {
         "total": 10,
-        "Done": 1,
-        "In Progress": 1,
-        "In Review": 3,
-        "To Do": 5
+        "Done": 2,
+        "In Progress": 0,
+        "In Review": 4,
+        "To Do": 4
       },
       "non_flutter": {
         "total": 6,
-        "Done": 1,
-        "In Progress": 1,
-        "In Review": 3,
-        "To Do": 1
+        "Done": 2,
+        "In Progress": 0,
+        "In Review": 4,
+        "To Do": 0
       },
       "flutter_read_only": {
         "total": 4,
@@ -76,7 +76,7 @@
       }
     }
   },
-  "api_main": "faeb0df3f37e5be1733d2e124c74b0195c13ed86",
+  "api_main": "56cf31a4626b8b70b8d878847da21f872af404bc",
   "api_prs_18_to_30": [
     {
       "number": 18,
@@ -565,7 +565,7 @@
       "jira": "USYD-54",
       "stable_id": "USYD-T0021",
       "summary": "[USYD-T0021] 3-repository creation, permissions & ownership",
-      "status": "In Review",
+      "status": "Done",
       "sprint": "planned-s00",
       "scope": "non-flutter",
       "labels": [
@@ -915,7 +915,7 @@
       "jira": "USYD-78",
       "stable_id": "USYD-T0035",
       "summary": "[USYD-T0035] Documentation, operational bootstrap & ADRs",
-      "status": "In Progress",
+      "status": "In Review",
       "sprint": "planned-s02",
       "scope": "non-flutter",
       "labels": [
@@ -929,7 +929,7 @@
       "jira": "USYD-79",
       "stable_id": "USYD-T0036",
       "summary": "[USYD-T0036] Secret scanning, dependency pinning and SBOM",
-      "status": "In Review",
+      "status": "Done",
       "sprint": "planned-s02",
       "scope": "non-flutter",
       "labels": [
@@ -957,11 +957,10 @@
       "jira": "USYD-81",
       "stable_id": "USYD-T0063",
       "summary": "[USYD-T0063] Next.js latest STABLE TypeScript/App Router bootstrap",
-      "status": "To Do",
+      "status": "In Review",
       "sprint": "planned-s02",
       "scope": "non-flutter",
       "labels": [
-        "dependency-blocked",
         "planned-s02",
         "usayd-spec-handoff",
         "usyd-t0063",
@@ -1031,10 +1030,9 @@
     "USYD-65 owner content/licensing approval",
     "USYD-77 real deployment deferred by owner",
     "USYD-78 named specialist approvers unassigned; owner confirmation 2026-11-27",
-    "USYD-81 hard prerequisite USYD-54",
-    "USYD-54 owner-confirmed rulesets; verify nested checks/independent reviewer evidence before closing",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
-    "Delivery PR #1 prior exact head 442d1ed passed CI 46394733419; no unresolved threads; independent status check not verified. Recheck current head before merge."
+    "USYD-81 Web PR #1 head 6c50a5d6dd9700e4e2aa636359b27db92bf53c68 passed Web CI 46553140324; independent external AI review not authorized (ALLOW_EXTERNAL_AI_REVIEW unset); no merge or release.",
+    "Delivery PR #1 prior exact head 603e0e1fd851abc1c5d89141ea7a1fd78be15bf3 passed Delivery validation 46539054912; review status not independently verified; recheck updated head before merge."
   ],
   "infrastructure": {
     "provisioning": "deferred by owner",
@@ -1218,14 +1216,27 @@
   "dependabot": {
     "activation_verified": true,
     "observed_open_prs": [
-      32,
       33,
-      34,
       35,
       36,
       37
     ],
-    "observed_checks": "All three workflows passed on their observed individual heads; not merged; major updates need review"
+    "observed_checks": "PRs #32 and #34 merged after exact-head CI. Remaining rebase requested; recheck latest heads.",
+    "merged_verified": [
+      {
+        "number": 32,
+        "merge_commit": "206e8369b609eb2e97716898c3e8cfd51f9b92f8"
+      },
+      {
+        "number": 34,
+        "merge_commit": "56cf31a4626b8b70b8d878847da21f872af404bc",
+        "checks": [
+          46551126959,
+          46551126960,
+          46551126964
+        ]
+      }
+    ]
   },
   "staffing": {
     "confirmed_by_owner": "2026-11-27",
@@ -1237,7 +1248,7 @@
     "specialist_signoff": "not granted"
   },
   "governance": {
-    "verified_date": "2026-11-27",
+    "verified_date": "2026-12-01",
     "repositories": [
       {
         "name": "usayd-api",
@@ -1273,9 +1284,9 @@
       }
     ],
     "evidence": "architecture/REPOSITORY_GOVERNANCE_EVIDENCE.md",
-    "web_bootstrap": "USYD-54 In Review; prerequisite not yet closed",
+    "web_bootstrap": "USYD-54 Done; USYD-81 In Review; Web PR #1 CI success, independent review blocked.",
     "owner_visibility_decision": "public",
-    "owner_ruleset_confirmation": "All four equivalent Protect main rulesets with repo-specific status checks",
+    "owner_ruleset_confirmation": "2026-12-01 explicit owner confirmation of manually configured Rulesets for all repositories; Jira comment 10135; no independent inspection inferred.",
     "delivery_ruleset": {
       "id": 28216946,
       "active": true,
@@ -1298,5 +1309,24 @@
       "scope": "non-flutter",
       "pr": 40
     }
-  ]
+  ],
+  "web_bootstrap_pr": {
+    "number": 1,
+    "url": "https://github.com/mykholy/usayd-web/pull/1",
+    "head": "6c50a5d6dd9700e4e2aa636359b27db92bf53c68",
+    "state": "open",
+    "merged": false,
+    "jira": "USYD-81",
+    "status": "In Review",
+    "web_ci": {
+      "id": 46553140324,
+      "conclusion": "success"
+    },
+    "independent_review": {
+      "id": 46553140338,
+      "conclusion": "failure",
+      "reason": "External AI diff review has not been authorized"
+    },
+    "lock_sha256": "7e627683182e2a2a7a6480133a3cfa1f1adecbe30d29af0eb61f64d7fa3afc42"
+  }
 }
