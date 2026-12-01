@@ -1,8 +1,8 @@
-# S00 — live status (2026-11-26)
+# S00 — live status (2026-12-01)
 
 Candidate sprint labels, not confirmation of active/closed Jira sprint. Source: [LIVE_DELIVERY_STATE.json](LIVE_DELIVERY_STATE.json). Supersedes historical 24 Nov claims; history retained in Git.
 
-All: 11/32 Done. Non-Flutter: 7/28 Done. Flutter statuses read only, not independent mobile test verification.
+All: 12/32 Done. Non-Flutter: 8/28 Done. Flutter statuses read only, not independent mobile test verification.
 
 | Jira | Stable ID | Scope | Live status | Summary |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ All: 11/32 Done. Non-Flutter: 7/28 Done. Flutter statuses read only, not indepen
 | [USYD-51](https://mykholy.atlassian.net/browse/USYD-51) | USYD-T0018 | non-flutter | In Progress | D-36: Kids badges catalogue |
 | [USYD-52](https://mykholy.atlassian.net/browse/USYD-52) | USYD-T0019 | non-flutter | In Progress | D-43: Badges via existing achievements op |
 | [USYD-53](https://mykholy.atlassian.net/browse/USYD-53) | USYD-T0020 | non-flutter | Done | D-37: Optional kids mascot with a face |
-| [USYD-54](https://mykholy.atlassian.net/browse/USYD-54) | USYD-T0021 | non-flutter | In Progress | 3-repository creation, permissions & ownership |
+| [USYD-54](https://mykholy.atlassian.net/browse/USYD-54) | USYD-T0021 | non-flutter | Done | 3-repository creation, permissions & ownership |
 | [USYD-55](https://mykholy.atlassian.net/browse/USYD-55) | USYD-T0022 | non-flutter | Done | Architecture ADR: modular monolith, repo separation |
 | [USYD-56](https://mykholy.atlassian.net/browse/USYD-56) | USYD-T0023 | non-flutter | Done | Laravel current stable & PHP bootstrap |
 | [USYD-57](https://mykholy.atlassian.net/browse/USYD-57) | USYD-T0024 | non-flutter | Done | MySQL 8.4 LTS schema foundations |
@@ -39,4 +39,4 @@ All: 11/32 Done. Non-Flutter: 7/28 Done. Flutter statuses read only, not indepen
 | [USYD-64](https://mykholy.atlassian.net/browse/USYD-64) | USYD-T0702 | non-flutter | In Review | Release coordination across API-Web-Flutter |
 | [USYD-65](https://mykholy.atlassian.net/browse/USYD-65) | USYD-T0707 | non-flutter | To Do | Approve owner content slots and authentic media |
 
-USYD-54 branch protection, USYD-64 coordination, USYD-65 authentic content and specialist approvals prevent closure.
+USYD-54 Done on owner-attested governance evidence. USYD-64 coordination, USYD-65 authentic content and remaining owner/specialist decisions prevent closure.

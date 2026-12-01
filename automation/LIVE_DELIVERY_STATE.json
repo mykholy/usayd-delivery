@@ -55,16 +55,16 @@
     "planned-s02": {
       "all": {
         "total": 10,
-        "Done": 2,
+        "Done": 3,
         "In Progress": 0,
-        "In Review": 4,
+        "In Review": 3,
         "To Do": 4
       },
       "non_flutter": {
         "total": 6,
-        "Done": 2,
+        "Done": 3,
         "In Progress": 0,
-        "In Review": 4,
+        "In Review": 3,
         "To Do": 0
       },
       "flutter_read_only": {
@@ -957,7 +957,7 @@
       "jira": "USYD-81",
       "stable_id": "USYD-T0063",
       "summary": "[USYD-T0063] Next.js latest STABLE TypeScript/App Router bootstrap",
-      "status": "In Review",
+      "status": "Done",
       "sprint": "planned-s02",
       "scope": "non-flutter",
       "labels": [
@@ -1031,8 +1031,7 @@
     "USYD-77 real deployment deferred by owner",
     "USYD-78 named specialist approvers unassigned; owner confirmation 2026-11-27",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
-    "Delivery PR #1 prior exact head 603e0e1fd851abc1c5d89141ea7a1fd78be15bf3 passed Delivery validation 46539054912; review status not independently verified; recheck updated head before merge.",
-    "USYD-81 Web PR #1 exact head 3f3d3bcce5ab2971b8831e12a919c1ef6d7fd003 passed Web CI 46587730971 and local deterministic review 46587730964. No external AI or key required. Human approval for workflow/package changes remains outstanding."
+    "Delivery PR #1 remains open pending refreshed validation and verified resolution of review findings; last verified run 46588026206 green on prior head."
   ],
   "infrastructure": {
     "provisioning": "deferred by owner",
@@ -1284,7 +1283,7 @@
       }
     ],
     "evidence": "architecture/REPOSITORY_GOVERNANCE_EVIDENCE.md",
-    "web_bootstrap": "USYD-54 Done; USYD-81 In Review; Web PR #1 CI and local deterministic review passed; required human approval remains outstanding.",
+    "web_bootstrap": "USYD-54 Done; USYD-81 Done; Web PR #1 merged on owner-authorized automated engineering gates.",
     "owner_visibility_decision": "public",
     "owner_ruleset_confirmation": "2026-12-01 explicit owner confirmation of manually configured Rulesets for all repositories; Jira comment 10135; no independent inspection inferred.",
     "delivery_ruleset": {
@@ -1297,7 +1296,8 @@
       "require_status_checks": true,
       "block_force_push": true,
       "nested_settings": "not visible; owner attestation for status checks"
-    }
+    },
+    "engineering_review": "Owner authorized automated engineering review and protected merge without routine human PR approval on 2026-12-01; no external AI required in web review; specialist release approvals unchanged."
   },
   "followup_issues_outside_s00_s02": [
     {
@@ -1313,23 +1313,27 @@
   "web_bootstrap_pr": {
     "number": 1,
     "url": "https://github.com/mykholy/usayd-web/pull/1",
-    "head": "3f3d3bcce5ab2971b8831e12a919c1ef6d7fd003",
-    "state": "open",
-    "merged": false,
+    "head": "748aa1c8d7df760cc80bec08c394e49f2e77c0ce",
+    "state": "closed",
+    "merged": true,
     "jira": "USYD-81",
-    "status": "In Review",
+    "status": "Done",
     "web_ci": {
-      "id": 46587730971,
+      "id": 46625324517,
       "conclusion": "success"
     },
     "independent_review": {
-      "id": 46587730964,
+      "id": 46625324533,
       "conclusion": "success",
       "mode": "local-deterministic",
-      "regression_tests": 8,
+      "regression_tests": 10,
       "external_model": false
     },
     "lock_sha256": "7e627683182e2a2a7a6480133a3cfa1f1adecbe30d29af0eb61f64d7fa3afc42",
-    "merge_blocker": "Independent human approval for workflow/package changes not recorded; existing Human Approval Gate preserved."
+    "merge_commit": "bb755346805371ec9ac46ce37175cf642b6cda24",
+    "automated_quality_gate": {
+      "id": 46625324591,
+      "conclusion": "success"
+    }
   }
 }

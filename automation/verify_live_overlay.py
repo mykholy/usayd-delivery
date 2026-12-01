@@ -23,6 +23,11 @@ for issue in issues:
     item = mapping[issue["stable_id"]]
     assert item["jira_key"] == issue["jira"]
     assert item["status"] == issue["status"], issue["jira"]
+assert {i["sprint"] for i in issues} <= set(state["sprint_counts"]), "missing occupied sprint summary"
+mirror = read_json(AUTO / "AUTONOMOUS_EXECUTION_STATE.json")
+assert mirror["sprint_counts"] == state["sprint_counts"], "stale mirrored sprint counts"
+assert mirror["governance"] == state["governance"], "stale mirrored governance"
+assert mirror["blockers"] == state["blockers"], "stale mirrored blockers"
 for sprint, groups in state["sprint_counts"].items():
     rows = [i for i in issues if i["sprint"] == sprint]
     for key, subset in (

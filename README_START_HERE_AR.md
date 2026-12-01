@@ -37,9 +37,7 @@
 - كل الأدوار التخصصية غير معينة بحسب تأكيد المالك؛ لا يعتبر ذلك اعتمادًا. لا تبدأ USYD-81 قبل إغلاق USYD-54. لا تطلب كلمات مرور أو مفاتيح API في المحادثة.
 
 
-## Verified update — 2026-12-01
-Owner explicitly confirmed manually configured Rulesets for all four repositories and authorized continuation (Jira USYD-54 comment 10135). Repository-setup prerequisite closed as owner-attested, not independently inspected or specialist signoff. USYD-54 Done. Web PR #1 implemented; Web CI run 46553140324 green, independent review blocked by external-review authorization; USYD-81 In Review. Required checks and independent approvals remain enforced.
 
 
-## 2026-12-01 — local-only review update
-Owner requested local deterministic review without external AI. Web PR #1 head 3f3d3bcce5ab2971b8831e12a919c1ef6d7fd003 passed Web CI 46587730971 and local review 46587730964, including eight local reviewer regression tests. No external AI API request, key or authorization variable is required. USYD-81 remains In Review until independent human approval and verified merge. Existing sensitive-change approval gate remains unchanged. Jira evidence: USYD-81 comments 10140 and 10141. Installed third-party applications are managed separately; their configuration was not changed.
+## Current verified update — 2026-12-01
+USYD-54 Done by owner attestation; USYD-81 Done after Web PR #1 merged at bb755346805371ec9ac46ce37175cf642b6cda24. Exact-head Web CI 46625324517, local deterministic review 46625324533, Automated Quality Gate V2 46625324591 all green. Owner authorized automated engineering review and protected merge without routine human approval. Earlier dated status notes are historical. See [live state](automation/LIVE_DELIVERY_STATE.json) for current progress.

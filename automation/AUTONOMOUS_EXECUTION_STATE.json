@@ -10,7 +10,7 @@
   },
   "repositories": {
     "usayd-api": {
-      "main_commit": "faeb0df3f37e5be1733d2e124c74b0195c13ed86",
+      "main_commit": "56cf31a4626b8b70b8d878847da21f872af404bc",
       "latest_prs": [
         {
           "number": 18,
@@ -431,7 +431,34 @@
       ]
     },
     "usayd-web": {
-      "status": "USYD-81 To Do; dependency USYD-54"
+      "status": "USYD-81 Done; PR #1 merged",
+      "main_commit": "bb755346805371ec9ac46ce37175cf642b6cda24",
+      "pr": {
+        "number": 1,
+        "url": "https://github.com/mykholy/usayd-web/pull/1",
+        "head": "748aa1c8d7df760cc80bec08c394e49f2e77c0ce",
+        "state": "closed",
+        "merged": true,
+        "jira": "USYD-81",
+        "status": "Done",
+        "web_ci": {
+          "id": 46625324517,
+          "conclusion": "success"
+        },
+        "independent_review": {
+          "id": 46625324533,
+          "conclusion": "success",
+          "mode": "local-deterministic",
+          "regression_tests": 10,
+          "external_model": false
+        },
+        "lock_sha256": "7e627683182e2a2a7a6480133a3cfa1f1adecbe30d29af0eb61f64d7fa3afc42",
+        "merge_commit": "bb755346805371ec9ac46ce37175cf642b6cda24",
+        "automated_quality_gate": {
+          "id": 46625324591,
+          "conclusion": "success"
+        }
+      }
     },
     "usayd-flutter": {
       "scope": "read-only Jira reporting; no implementation or issue changes"
@@ -441,16 +468,16 @@
     "planned-s00": {
       "all": {
         "total": 32,
-        "Done": 11,
+        "Done": 12,
         "In Progress": 18,
-        "In Review": 2,
+        "In Review": 1,
         "To Do": 1
       },
       "non_flutter": {
         "total": 28,
-        "Done": 7,
+        "Done": 8,
         "In Progress": 18,
-        "In Review": 2,
+        "In Review": 1,
         "To Do": 1
       },
       "flutter_read_only": {
@@ -487,17 +514,17 @@
     "planned-s02": {
       "all": {
         "total": 10,
-        "Done": 1,
-        "In Progress": 1,
+        "Done": 3,
+        "In Progress": 0,
         "In Review": 3,
-        "To Do": 5
+        "To Do": 4
       },
       "non_flutter": {
         "total": 6,
-        "Done": 1,
-        "In Progress": 1,
+        "Done": 3,
+        "In Progress": 0,
         "In Review": 3,
-        "To Do": 1
+        "To Do": 0
       },
       "flutter_read_only": {
         "total": 4,
@@ -514,10 +541,8 @@
     "USYD-65 owner content/licensing approval",
     "USYD-77 real deployment deferred by owner",
     "USYD-78 named specialist approvers unassigned; owner confirmation 2026-11-27",
-    "USYD-81 hard prerequisite USYD-54",
-    "USYD-54 owner-confirmed rulesets; verify nested checks/independent reviewer evidence before closing",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
-    "Delivery PR #1 prior exact head 442d1ed passed CI 46394733419; no unresolved threads; independent status check not verified. Recheck current head before merge."
+    "Delivery PR #1 remains open pending refreshed validation and verified resolution of review findings; last verified run 46588026206 green on prior head."
   ],
   "infrastructure": {
     "provisioning": "deferred by owner",
@@ -534,7 +559,7 @@
     "specialist_signoff": "not granted"
   },
   "governance": {
-    "verified_date": "2026-11-27",
+    "verified_date": "2026-12-01",
     "repositories": [
       {
         "name": "usayd-api",
@@ -570,9 +595,9 @@
       }
     ],
     "evidence": "architecture/REPOSITORY_GOVERNANCE_EVIDENCE.md",
-    "web_bootstrap": "USYD-54 In Review; prerequisite not yet closed",
+    "web_bootstrap": "USYD-54 Done; USYD-81 Done; Web PR #1 merged on owner-authorized automated engineering gates.",
     "owner_visibility_decision": "public",
-    "owner_ruleset_confirmation": "All four equivalent Protect main rulesets with repo-specific status checks",
+    "owner_ruleset_confirmation": "2026-12-01 explicit owner confirmation of manually configured Rulesets for all repositories; Jira comment 10135; no independent inspection inferred.",
     "delivery_ruleset": {
       "id": 28216946,
       "active": true,
@@ -583,7 +608,8 @@
       "require_status_checks": true,
       "block_force_push": true,
       "nested_settings": "not visible; owner attestation for status checks"
-    }
+    },
+    "engineering_review": "Owner authorized automated engineering review and protected merge without routine human PR approval on 2026-12-01; no external AI required in web review; specialist release approvals unchanged."
   },
   "followup_issues_outside_s00_s02": [
     {
