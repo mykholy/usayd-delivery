@@ -45,3 +45,7 @@ USYD-54 Done by owner attestation; USYD-81 Done after Web PR #1 merged at bb7553
 
 ## تحديث 4 ديسمبر 2026
 تم دمج API PR #41 وWeb PRs #2/#3. راجع [الحالة الموثقة](automation/LIVE_DELIVERY_STATE.json) لنطاق S00–S03، وعدد التاسكات والحواجز المتبقية. Flutter للقراءة فقط. لا تعتبر الإضافات الجزئية إغلاقاً للتاسك.
+
+
+## API handoff — 2026-12-04
+API #43 Laravel 13.44.1 security patch, #42 mobile Postman/HTTP smoke, #44 two read-only regional routes merged. Current main ff980609af28d7aba84a3016b80d9024731845cf; OpenAPI 0.2.0, 18 operations. User handles deployment; no live base URL claimed. Flutter untouched. USYD-86 In Progress; preference PATCH/quiet hours/theme and account integration next. USYD-80/77 remain In Review. Dependabot #33/#37 requested rebase.

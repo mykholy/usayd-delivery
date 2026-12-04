@@ -10,7 +10,7 @@
   },
   "repositories": {
     "usayd-api": {
-      "main_commit": "75401e35ea2576693e37557f0d5d76e099d5926d",
+      "main_commit": "ff980609af28d7aba84a3016b80d9024731845cf",
       "latest_prs": [
         {
           "number": 18,
@@ -428,6 +428,45 @@
           },
           "scope": "Partial offline contract artifact intake; no SDK generation, mock server, observed consumer response parity or release approval."
         }
+      ],
+      "handoff_prs": [
+        {
+          "number": 43,
+          "merged": true,
+          "head": "7e7afc6fda4106a5944572c2c48d9c941646dba6",
+          "merge_commit": "f8e548be2b25122aebc0e4349dde748fe3c74c7e",
+          "checks": [
+            47393029504,
+            47393028987,
+            47393029008
+          ],
+          "scope": "Laravel 13.44.1 security fix"
+        },
+        {
+          "number": 42,
+          "merged": true,
+          "head": "8d2e920951d510c9ad0116bd439ab66b233b4d17",
+          "merge_commit": "0204d8e7af08f3976c8dfd3dcfdc73763be17984",
+          "checks": [
+            47393467328,
+            47393467276,
+            47393467404
+          ],
+          "scope": "Postman/mobile HTTP handoff"
+        },
+        {
+          "number": 44,
+          "merged": true,
+          "head": "6f4422b2cdf237904c5680675522a7fa14fd8111",
+          "merge_commit": "ff980609af28d7aba84a3016b80d9024731845cf",
+          "checks": [
+            47400153561,
+            47400153438,
+            47400153155
+          ],
+          "jira": "USYD-86",
+          "scope": "read-only preference and timezone routes; In Progress"
+        }
       ]
     },
     "usayd-web": {
@@ -594,12 +633,13 @@
     "USYD-71 legal/DPO retention approval and real AWS deployment gates",
     "USYD-64 coordination review",
     "USYD-65 owner content/licensing approval",
-    "USYD-77 real deployment deferred by owner",
+    "USYD-77 owner will deploy API personally; no staging evidence yet.",
     "USYD-78 named specialist approvers unassigned; owner confirmation 2026-11-27",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
     "USYD-109 merged foundation increment; licensed fonts and complete component/visual/axe evidence pending.",
-    "USYD-110 merged guest preferences increment; actual /api/v1/me/preferences not implemented and account/region sync pending.",
-    "API PRs #33/#37 require fresh rebase and CI."
+    "USYD-110 guest preferences and GET /api/v1/me/preferences now implemented; account PATCH, quiet hours, theme sync and region screen remain pending.",
+    "API PRs #33/#37 require fresh rebase and CI.",
+    "USYD-86 In Progress; PR #44 read-only slice merged; PATCH preferences and full I18N contract remain pending."
   ],
   "infrastructure": {
     "provisioning": "deferred by owner",
