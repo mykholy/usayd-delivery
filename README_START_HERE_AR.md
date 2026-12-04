@@ -41,3 +41,7 @@
 
 ## Current verified update — 2026-12-01
 USYD-54 Done by owner attestation; USYD-81 Done after Web PR #1 merged at bb755346805371ec9ac46ce37175cf642b6cda24. Exact-head Web CI 46625324517, local deterministic review 46625324533, Automated Quality Gate V2 46625324591 all green. Owner authorized automated engineering review and protected merge without routine human approval. Earlier dated status notes are historical. See [live state](automation/LIVE_DELIVERY_STATE.json) for current progress.
+
+
+## تحديث 4 ديسمبر 2026
+تم دمج API PR #41 وWeb PRs #2/#3. راجع [الحالة الموثقة](automation/LIVE_DELIVERY_STATE.json) لنطاق S00–S03، وعدد التاسكات والحواجز المتبقية. Flutter للقراءة فقط. لا تعتبر الإضافات الجزئية إغلاقاً للتاسك.
