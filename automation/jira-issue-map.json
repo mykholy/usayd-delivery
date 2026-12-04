@@ -227,7 +227,7 @@
       "repository": "usayd-flutter",
       "jira_key": "USYD-72",
       "summary": "[USYD-T0079] Flutter typed API client, token storage and refresh contracts",
-      "status": "In Review",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s01",
       "scope": "flutter-read-only"
@@ -237,7 +237,7 @@
       "repository": "usayd-flutter",
       "jira_key": "USYD-73",
       "summary": "[USYD-T0080] Flutter routing and account permissions",
-      "status": "In Review",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s01",
       "scope": "flutter-read-only"
@@ -247,7 +247,7 @@
       "repository": "usayd-flutter",
       "jira_key": "USYD-74",
       "summary": "[USYD-T0081] Flutter offline queue and encryption scaffolding",
-      "status": "In Review",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s01",
       "scope": "flutter-read-only"
@@ -257,7 +257,7 @@
       "repository": "usayd-flutter",
       "jira_key": "USYD-75",
       "summary": "[USYD-T0082] Flutter testing infrastructure",
-      "status": "In Review",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s01",
       "scope": "flutter-read-only"
@@ -498,7 +498,7 @@
     "USYD-T0083": {
       "jira_key": "USYD-82",
       "summary": "[USYD-T0083] Flutter performance, crash reporting and logs",
-      "status": "To Do",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s02",
       "scope": "flutter-read-only"
@@ -514,7 +514,7 @@
     "USYD-T0603": {
       "jira_key": "USYD-643",
       "summary": "[USYD-T0603] UX-GLOB-017: Flutter Region & Language — Flutter UI",
-      "status": "To Do",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s02",
       "scope": "flutter-read-only"
@@ -522,12 +522,92 @@
     "USYD-T0629": {
       "jira_key": "USYD-669",
       "summary": "[USYD-T0629] UX-MOBILE-000: Flutter Splash (added) — Flutter UI",
-      "status": "To Do",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s02",
       "scope": "flutter-read-only"
+    },
+    "USYD-T0637": {
+      "jira_key": "USYD-677",
+      "summary": "[USYD-T0637] UX-MOBILE-004: Flutter Schedule — Flutter UI",
+      "status": "Done",
+      "status_source": "live Jira",
+      "candidate_sprint": "planned-s03",
+      "scope": "flutter-read-only"
+    },
+    "USYD-T0635": {
+      "jira_key": "USYD-675",
+      "summary": "[USYD-T0635] UX-MOBILE-003: Flutter Classroom — Flutter UI",
+      "status": "Done",
+      "status_source": "live Jira",
+      "candidate_sprint": "planned-s03",
+      "scope": "flutter-read-only"
+    },
+    "USYD-T0633": {
+      "jira_key": "USYD-673",
+      "summary": "[USYD-T0633] UX-MOBILE-002: Flutter Today — Flutter UI",
+      "status": "Done",
+      "status_source": "live Jira",
+      "candidate_sprint": "planned-s03",
+      "scope": "flutter-read-only"
+    },
+    "USYD-T0631": {
+      "jira_key": "USYD-671",
+      "summary": "[USYD-T0631] UX-MOBILE-001: Flutter Login — Flutter UI",
+      "status": "Done",
+      "status_source": "live Jira",
+      "candidate_sprint": "planned-s03",
+      "scope": "flutter-read-only"
+    },
+    "USYD-T0069": {
+      "jira_key": "USYD-114",
+      "summary": "[USYD-T0069] Web accessibility/visual test harness",
+      "status": "To Do",
+      "status_source": "live Jira",
+      "candidate_sprint": "planned-s03",
+      "scope": "non-flutter"
+    },
+    "USYD-T0068": {
+      "jira_key": "USYD-113",
+      "summary": "[USYD-T0068] Web form and validation framework",
+      "status": "To Do",
+      "status_source": "live Jira",
+      "candidate_sprint": "planned-s03",
+      "scope": "non-flutter"
+    },
+    "USYD-T0067": {
+      "jira_key": "USYD-112",
+      "summary": "[USYD-T0067] Web authenticated HTTP and typed OpenAPI SDK",
+      "status": "To Do",
+      "status_source": "live Jira",
+      "candidate_sprint": "planned-s03",
+      "scope": "non-flutter"
+    },
+    "USYD-T0066": {
+      "jira_key": "USYD-111",
+      "summary": "[USYD-T0066] Web App Router public and role layouts",
+      "status": "To Do",
+      "status_source": "live Jira",
+      "candidate_sprint": "planned-s03",
+      "scope": "non-flutter"
+    },
+    "USYD-T0065": {
+      "jira_key": "USYD-110",
+      "summary": "[USYD-T0065] Web Arabic/English RTL, themes and locale switch",
+      "status": "In Progress",
+      "status_source": "live Jira",
+      "candidate_sprint": "planned-s03",
+      "scope": "non-flutter"
+    },
+    "USYD-T0064": {
+      "jira_key": "USYD-109",
+      "summary": "[USYD-T0064] Web design tokens and component primitives",
+      "status": "In Progress",
+      "status_source": "live Jira",
+      "candidate_sprint": "planned-s03",
+      "scope": "non-flutter"
     }
   },
-  "updated_date": "2026-12-01",
+  "updated_date": "2026-12-04",
   "status_source": "Live Jira candidate labels S00-S02; latest evidence in LIVE_DELIVERY_STATE.json. Other historical mappings not independently verified."
 }

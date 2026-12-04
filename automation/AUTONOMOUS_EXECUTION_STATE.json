@@ -1,7 +1,7 @@
 {
-  "updated_date": "2026-12-01",
+  "updated_date": "2026-12-04",
   "authoritative_snapshot": "automation/LIVE_DELIVERY_STATE.json",
-  "scope": "candidate sprint labels S00-S02; Jira statuses read live; Flutter read only",
+  "scope": "candidate sprint labels S00-S03; Jira statuses read live; Flutter read only",
   "jira": {
     "site": "https://mykholy.atlassian.net",
     "project_key": "USYD",
@@ -10,7 +10,7 @@
   },
   "repositories": {
     "usayd-api": {
-      "main_commit": "56cf31a4626b8b70b8d878847da21f872af404bc",
+      "main_commit": "75401e35ea2576693e37557f0d5d76e099d5926d",
       "latest_prs": [
         {
           "number": 18,
@@ -431,8 +431,8 @@
       ]
     },
     "usayd-web": {
-      "status": "USYD-81 Done; PR #1 merged",
-      "main_commit": "bb755346805371ec9ac46ce37175cf642b6cda24",
+      "status": "USYD-54 and USYD-81 Done; Web PR #1 merged. S03 PRs #2 and #3 merged as partial increments, USYD-109 and USYD-110 In Progress.",
+      "main_commit": "eb177e8343c6aac830ab9d989341d0533c588066",
       "pr": {
         "number": 1,
         "url": "https://github.com/mykholy/usayd-web/pull/1",
@@ -458,7 +458,39 @@
           "id": 46625324591,
           "conclusion": "success"
         }
-      }
+      },
+      "foundation_prs": [
+        {
+          "number": 2,
+          "jira": "USYD-109",
+          "state": "closed",
+          "merged": true,
+          "head": "b45e46c12401b1b1d72cbfd10ae014a7f29aeb81",
+          "merge_commit": "be4ed104822ed3440bed8dc4dcc67459d3b85eb8",
+          "checks": [
+            47276720081,
+            47276720102,
+            47276720019
+          ],
+          "status": "In Progress",
+          "scope": "design primitives increment; fonts/full coverage/visual-axe outstanding"
+        },
+        {
+          "number": 3,
+          "jira": "USYD-110",
+          "state": "closed",
+          "merged": true,
+          "head": "eaedad157529c1ad81dee4da91aa6c7ba33d0518",
+          "merge_commit": "eb177e8343c6aac830ab9d989341d0533c588066",
+          "checks": [
+            47277128663,
+            47277128582,
+            47277128588
+          ],
+          "status": "In Progress",
+          "scope": "guest locale/theme; authenticated preference API and region screen pending"
+        }
+      ]
     },
     "usayd-flutter": {
       "scope": "read-only Jira reporting; no implementation or issue changes"
@@ -491,9 +523,9 @@
     "planned-s01": {
       "all": {
         "total": 10,
-        "Done": 5,
+        "Done": 9,
         "In Progress": 0,
-        "In Review": 5,
+        "In Review": 1,
         "To Do": 0
       },
       "non_flutter": {
@@ -505,19 +537,19 @@
       },
       "flutter_read_only": {
         "total": 4,
-        "Done": 0,
+        "Done": 4,
         "In Progress": 0,
-        "In Review": 4,
+        "In Review": 0,
         "To Do": 0
       }
     },
     "planned-s02": {
       "all": {
         "total": 10,
-        "Done": 3,
+        "Done": 6,
         "In Progress": 0,
         "In Review": 3,
-        "To Do": 4
+        "To Do": 1
       },
       "non_flutter": {
         "total": 6,
@@ -528,10 +560,33 @@
       },
       "flutter_read_only": {
         "total": 4,
-        "Done": 0,
+        "Done": 3,
         "In Progress": 0,
         "In Review": 0,
+        "To Do": 1
+      }
+    },
+    "planned-s03": {
+      "all": {
+        "total": 10,
+        "Done": 4,
+        "In Progress": 2,
+        "In Review": 0,
         "To Do": 4
+      },
+      "non_flutter": {
+        "total": 6,
+        "Done": 0,
+        "In Progress": 2,
+        "In Review": 0,
+        "To Do": 4
+      },
+      "flutter_read_only": {
+        "total": 4,
+        "Done": 4,
+        "In Progress": 0,
+        "In Review": 0,
+        "To Do": 0
       }
     }
   },
@@ -542,7 +597,9 @@
     "USYD-77 real deployment deferred by owner",
     "USYD-78 named specialist approvers unassigned; owner confirmation 2026-11-27",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
-    "Delivery PR #1 remains open pending refreshed validation and verified resolution of review findings; last verified run 46588026206 green on prior head."
+    "USYD-109 merged foundation increment; licensed fonts and complete component/visual/axe evidence pending.",
+    "USYD-110 merged guest preferences increment; actual /api/v1/me/preferences not implemented and account/region sync pending.",
+    "API PRs #33/#37 require fresh rebase and CI."
   ],
   "infrastructure": {
     "provisioning": "deferred by owner",
@@ -595,7 +652,7 @@
       }
     ],
     "evidence": "architecture/REPOSITORY_GOVERNANCE_EVIDENCE.md",
-    "web_bootstrap": "USYD-54 Done; USYD-81 Done; Web PR #1 merged on owner-authorized automated engineering gates.",
+    "web_bootstrap": "USYD-54 and USYD-81 Done; Web PR #1 merged. S03 PRs #2 and #3 merged as partial increments, USYD-109 and USYD-110 In Progress.",
     "owner_visibility_decision": "public",
     "owner_ruleset_confirmation": "2026-12-01 explicit owner confirmation of manually configured Rulesets for all repositories; Jira comment 10135; no independent inspection inferred.",
     "delivery_ruleset": {

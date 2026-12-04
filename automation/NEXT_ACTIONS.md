@@ -1,13 +1,8 @@
-# Next actions — verified 2026-12-01
+# Next actions — verified 2026-12-04
 
-Source: [LIVE_DELIVERY_STATE.json](LIVE_DELIVERY_STATE.json). S00–S02 remain open by candidate-label scope.
+Source: [LIVE_DELIVERY_STATE.json](LIVE_DELIVERY_STATE.json). Candidate S00–S03 remain incomplete.
 
-1. USYD-54 Done (owner-attested rulesets). USYD-81 Done: Web PR #1 merged after Web CI, local review and Automated Quality Gate V2 passed. Continue next ready web tasks, including design tokens and localization; preserve task prerequisites.
-2. USYD-77: API PR #30 merged, In Review pending actual staging deployment. Owner deferred infrastructure provisioning.
-3. USYD-71 and USYD-39: storage implementation merged; legal/DPO retention and data-transfer approval remain. No recording/AI activation or destructive lifecycle.
-4. USYD-64 release coordination and USYD-65 authentic content and licensing remain open.
-5. USYD-79 Done; API PR #31 merged. USYD-80 In Review; approved producer artifact and consumer SDK compatibility evidence pending. USYD-78 In Review; cross-team runbook and specialist roles remain open.
-6. USYD-743: API PR #40 merged; offline contract intake partial. Actual generated SDK, mock server and parity still pending (outside S00–S02).
-7. Engineering review and protected merge are owner-authorized without routine human PR approval, using exact-head green CI and local deterministic checks. No fabricated specialist approval; no external AI in Web workflow. Control-plane/dependency/test changes require explicit delivery-agent verification. Flutter remains read only.
-
-Read exact source specs, HTML/Canvas, FR, API, permissions and task before coding. Preserve source hashes; refresh verified snapshots, never replay stale transitions.
+1. S03 Web: PRs #2/#3 merged; USYD-109 fonts/component coverage/visual evidence and USYD-110 authenticated preference contract remain open. USYD-111 layouts, USYD-112 HTTP/typed SDK, USYD-113 forms, USYD-114 accessibility harness next, respecting contract dependencies.
+2. API: PR #41 Predis merged with real tests; #33/#37 requested rebase. USYD-80 approved release artifact/consumer parity remains pending. USYD-743 partial offline intake.
+3. USYD-71 storage legal/DPO/real AWS evidence and USYD-77 actual staging provisioning deferred by owner. USYD-78 operational acceptance, USYD-64 release coordination and USYD-65 authentic content remain open. Owner decisions still outstanding in S00.
+4. Local-only engineering review with protected merge, no fabricated specialist approvals. Flutter read only; do not change mobile code or issue states. Preserve original source hashes.

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "verified_date": "2026-12-01",
-  "scope": "candidate sprint labels S00-S02; Jira statuses read live; Flutter read only",
+  "verified_date": "2026-12-04",
+  "scope": "candidate sprint labels S00-S03; Jira statuses read live; Flutter read only",
   "jira_site": "https://mykholy.atlassian.net",
   "jira_project": "USYD",
-  "jira_source_jql": "project = USYD AND labels in (planned-s00, planned-s01, planned-s02) AND issuetype != Epic",
+  "jira_source_jql": "project = USYD AND issuetype != Epic AND labels in (planned-s00,planned-s01,planned-s02,planned-s03)",
   "sprint_counts": {
     "planned-s00": {
       "all": {
@@ -32,9 +32,9 @@
     "planned-s01": {
       "all": {
         "total": 10,
-        "Done": 5,
+        "Done": 9,
         "In Progress": 0,
-        "In Review": 5,
+        "In Review": 1,
         "To Do": 0
       },
       "non_flutter": {
@@ -46,19 +46,19 @@
       },
       "flutter_read_only": {
         "total": 4,
-        "Done": 0,
+        "Done": 4,
         "In Progress": 0,
-        "In Review": 4,
+        "In Review": 0,
         "To Do": 0
       }
     },
     "planned-s02": {
       "all": {
         "total": 10,
-        "Done": 3,
+        "Done": 6,
         "In Progress": 0,
         "In Review": 3,
-        "To Do": 4
+        "To Do": 1
       },
       "non_flutter": {
         "total": 6,
@@ -69,14 +69,37 @@
       },
       "flutter_read_only": {
         "total": 4,
-        "Done": 0,
+        "Done": 3,
         "In Progress": 0,
         "In Review": 0,
+        "To Do": 1
+      }
+    },
+    "planned-s03": {
+      "all": {
+        "total": 10,
+        "Done": 4,
+        "In Progress": 2,
+        "In Review": 0,
         "To Do": 4
+      },
+      "non_flutter": {
+        "total": 6,
+        "Done": 0,
+        "In Progress": 2,
+        "In Review": 0,
+        "To Do": 4
+      },
+      "flutter_read_only": {
+        "total": 4,
+        "Done": 4,
+        "In Progress": 0,
+        "In Review": 0,
+        "To Do": 0
       }
     }
   },
-  "api_main": "56cf31a4626b8b70b8d878847da21f872af404bc",
+  "api_main": "75401e35ea2576693e37557f0d5d76e099d5926d",
   "api_prs_18_to_30": [
     {
       "number": 18,
@@ -825,7 +848,7 @@
       "jira": "USYD-72",
       "stable_id": "USYD-T0079",
       "summary": "[USYD-T0079] Flutter typed API client, token storage and refresh contracts",
-      "status": "In Review",
+      "status": "Done",
       "sprint": "planned-s01",
       "scope": "flutter-read-only",
       "labels": [
@@ -839,7 +862,7 @@
       "jira": "USYD-73",
       "stable_id": "USYD-T0080",
       "summary": "[USYD-T0080] Flutter routing and account permissions",
-      "status": "In Review",
+      "status": "Done",
       "sprint": "planned-s01",
       "scope": "flutter-read-only",
       "labels": [
@@ -853,7 +876,7 @@
       "jira": "USYD-74",
       "stable_id": "USYD-T0081",
       "summary": "[USYD-T0081] Flutter offline queue and encryption scaffolding",
-      "status": "In Review",
+      "status": "Done",
       "sprint": "planned-s01",
       "scope": "flutter-read-only",
       "labels": [
@@ -867,7 +890,7 @@
       "jira": "USYD-75",
       "stable_id": "USYD-T0082",
       "summary": "[USYD-T0082] Flutter testing infrastructure",
-      "status": "In Review",
+      "status": "Done",
       "sprint": "planned-s01",
       "scope": "flutter-read-only",
       "labels": [
@@ -971,7 +994,7 @@
       "jira": "USYD-82",
       "stable_id": "USYD-T0083",
       "summary": "[USYD-T0083] Flutter performance, crash reporting and logs",
-      "status": "To Do",
+      "status": "Done",
       "sprint": "planned-s02",
       "scope": "flutter-read-only",
       "labels": [
@@ -996,10 +1019,94 @@
       ]
     },
     {
+      "jira": "USYD-109",
+      "stable_id": "USYD-T0064",
+      "summary": "[USYD-T0064] Web design tokens and component primitives",
+      "status": "In Progress",
+      "sprint": "planned-s03",
+      "scope": "non-flutter",
+      "labels": [
+        "planned-s03",
+        "usayd-spec-handoff",
+        "usyd-t0064",
+        "web"
+      ]
+    },
+    {
+      "jira": "USYD-110",
+      "stable_id": "USYD-T0065",
+      "summary": "[USYD-T0065] Web Arabic/English RTL, themes and locale switch",
+      "status": "In Progress",
+      "sprint": "planned-s03",
+      "scope": "non-flutter",
+      "labels": [
+        "planned-s03",
+        "usayd-spec-handoff",
+        "usyd-t0065",
+        "web"
+      ]
+    },
+    {
+      "jira": "USYD-111",
+      "stable_id": "USYD-T0066",
+      "summary": "[USYD-T0066] Web App Router public and role layouts",
+      "status": "To Do",
+      "sprint": "planned-s03",
+      "scope": "non-flutter",
+      "labels": [
+        "planned-s03",
+        "usayd-spec-handoff",
+        "usyd-t0066",
+        "web"
+      ]
+    },
+    {
+      "jira": "USYD-112",
+      "stable_id": "USYD-T0067",
+      "summary": "[USYD-T0067] Web authenticated HTTP and typed OpenAPI SDK",
+      "status": "To Do",
+      "sprint": "planned-s03",
+      "scope": "non-flutter",
+      "labels": [
+        "planned-s03",
+        "usayd-spec-handoff",
+        "usyd-t0067",
+        "web"
+      ]
+    },
+    {
+      "jira": "USYD-113",
+      "stable_id": "USYD-T0068",
+      "summary": "[USYD-T0068] Web form and validation framework",
+      "status": "To Do",
+      "sprint": "planned-s03",
+      "scope": "non-flutter",
+      "labels": [
+        "planned-s03",
+        "usayd-spec-handoff",
+        "usyd-t0068",
+        "web"
+      ]
+    },
+    {
+      "jira": "USYD-114",
+      "stable_id": "USYD-T0069",
+      "summary": "[USYD-T0069] Web accessibility/visual test harness",
+      "status": "To Do",
+      "sprint": "planned-s03",
+      "scope": "non-flutter",
+      "labels": [
+        "planned-s03",
+        "usayd-spec-handoff",
+        "usyd-t0069",
+        "web"
+      ]
+    },
+    {
       "jira": "USYD-643",
       "stable_id": "USYD-T0603",
       "summary": "[USYD-T0603] UX-GLOB-017: Flutter Region & Language — Flutter UI",
-      "status": "To Do",
+      "status": "Done",
       "sprint": "planned-s02",
       "scope": "flutter-read-only",
       "labels": [
@@ -1013,7 +1120,7 @@
       "jira": "USYD-669",
       "stable_id": "USYD-T0629",
       "summary": "[USYD-T0629] UX-MOBILE-000: Flutter Splash (added) — Flutter UI",
-      "status": "To Do",
+      "status": "Done",
       "sprint": "planned-s02",
       "scope": "flutter-read-only",
       "labels": [
@@ -1021,6 +1128,62 @@
         "planned-s02",
         "usayd-spec-handoff",
         "usyd-t0629"
+      ]
+    },
+    {
+      "jira": "USYD-671",
+      "stable_id": "USYD-T0631",
+      "summary": "[USYD-T0631] UX-MOBILE-001: Flutter Login — Flutter UI",
+      "status": "Done",
+      "sprint": "planned-s03",
+      "scope": "flutter-read-only",
+      "labels": [
+        "flutter",
+        "planned-s03",
+        "usayd-spec-handoff",
+        "usyd-t0631"
+      ]
+    },
+    {
+      "jira": "USYD-673",
+      "stable_id": "USYD-T0633",
+      "summary": "[USYD-T0633] UX-MOBILE-002: Flutter Today — Flutter UI",
+      "status": "Done",
+      "sprint": "planned-s03",
+      "scope": "flutter-read-only",
+      "labels": [
+        "flutter",
+        "planned-s03",
+        "usayd-spec-handoff",
+        "usyd-t0633"
+      ]
+    },
+    {
+      "jira": "USYD-675",
+      "stable_id": "USYD-T0635",
+      "summary": "[USYD-T0635] UX-MOBILE-003: Flutter Classroom — Flutter UI",
+      "status": "Done",
+      "sprint": "planned-s03",
+      "scope": "flutter-read-only",
+      "labels": [
+        "flutter",
+        "planned-s03",
+        "usayd-spec-handoff",
+        "usyd-t0635"
+      ]
+    },
+    {
+      "jira": "USYD-677",
+      "stable_id": "USYD-T0637",
+      "summary": "[USYD-T0637] UX-MOBILE-004: Flutter Schedule — Flutter UI",
+      "status": "Done",
+      "sprint": "planned-s03",
+      "scope": "flutter-read-only",
+      "labels": [
+        "flutter",
+        "planned-s03",
+        "usayd-spec-handoff",
+        "usyd-t0637"
       ]
     }
   ],
@@ -1031,7 +1194,9 @@
     "USYD-77 real deployment deferred by owner",
     "USYD-78 named specialist approvers unassigned; owner confirmation 2026-11-27",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
-    "Delivery PR #1 remains open pending refreshed validation and verified resolution of review findings; last verified run 46588026206 green on prior head."
+    "USYD-109 merged foundation increment; licensed fonts and complete component/visual/axe evidence pending.",
+    "USYD-110 merged guest preferences increment; actual /api/v1/me/preferences not implemented and account/region sync pending.",
+    "API PRs #33/#37 require fresh rebase and CI."
   ],
   "infrastructure": {
     "provisioning": "deferred by owner",
@@ -1216,11 +1381,9 @@
     "activation_verified": true,
     "observed_open_prs": [
       33,
-      35,
-      36,
       37
     ],
-    "observed_checks": "PRs #32 and #34 merged after exact-head CI. Remaining rebase requested; recheck latest heads.",
+    "observed_checks": "PR 41 exact-head CI verified; PRs 33/37 require rebase to current main, requested.",
     "merged_verified": [
       {
         "number": 32,
@@ -1233,6 +1396,21 @@
           46551126959,
           46551126960,
           46551126964
+        ]
+      },
+      {
+        "number": 35,
+        "merge_commit": "e18b78188f839a8a9824028a825a00ee13d80858",
+        "evidence": "observed API main parent before PR 41; historical merge"
+      },
+      {
+        "number": 41,
+        "merge_commit": "75401e35ea2576693e37557f0d5d76e099d5926d",
+        "head": "eb9fc8442320d923df7e7f1b995608e042f0a4d3",
+        "checks": [
+          47061990596,
+          47061990597,
+          47061990684
         ]
       }
     ]
@@ -1283,7 +1461,7 @@
       }
     ],
     "evidence": "architecture/REPOSITORY_GOVERNANCE_EVIDENCE.md",
-    "web_bootstrap": "USYD-54 Done; USYD-81 Done; Web PR #1 merged on owner-authorized automated engineering gates.",
+    "web_bootstrap": "USYD-54 and USYD-81 Done; Web PR #1 merged. S03 PRs #2 and #3 merged as partial increments, USYD-109 and USYD-110 In Progress.",
     "owner_visibility_decision": "public",
     "owner_ruleset_confirmation": "2026-12-01 explicit owner confirmation of manually configured Rulesets for all repositories; Jira comment 10135; no independent inspection inferred.",
     "delivery_ruleset": {
@@ -1335,5 +1513,37 @@
       "id": 46625324591,
       "conclusion": "success"
     }
-  }
+  },
+  "web_foundation_prs": [
+    {
+      "number": 2,
+      "jira": "USYD-109",
+      "state": "closed",
+      "merged": true,
+      "head": "b45e46c12401b1b1d72cbfd10ae014a7f29aeb81",
+      "merge_commit": "be4ed104822ed3440bed8dc4dcc67459d3b85eb8",
+      "checks": [
+        47276720081,
+        47276720102,
+        47276720019
+      ],
+      "status": "In Progress",
+      "scope": "design primitives increment; fonts/full coverage/visual-axe outstanding"
+    },
+    {
+      "number": 3,
+      "jira": "USYD-110",
+      "state": "closed",
+      "merged": true,
+      "head": "eaedad157529c1ad81dee4da91aa6c7ba33d0518",
+      "merge_commit": "eb177e8343c6aac830ab9d989341d0533c588066",
+      "checks": [
+        47277128663,
+        47277128582,
+        47277128588
+      ],
+      "status": "In Progress",
+      "scope": "guest locale/theme; authenticated preference API and region screen pending"
+    }
+  ]
 }
