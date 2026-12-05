@@ -1,12 +1,12 @@
-# Jira live reconciliation — 2026-12-04
+# Jira live reconciliation — 2026-12-05
 
-Live connector access for [USYD](https://mykholy.atlassian.net/browse/USYD). Candidate labels S00–S03 returned 62 tasks. [Authoritative snapshot](LIVE_DELIVERY_STATE.json).
+62 candidate S00–S03 tasks verified from live Jira; Flutter read-only status. [Authoritative snapshot](LIVE_DELIVERY_STATE.json).
 
-| Candidate sprint | All Done/total | Non-Flutter Done/total | Flutter Done/total (read only) |
+| Candidate sprint | All Done/total | Non-Flutter Done/total | Flutter Done/total |
 |---|---:|---:|---:|
 | planned-s00 | 12/32 | 8/28 | 4/4 |
 | planned-s01 | 9/10 | 5/6 | 4/4 |
-| planned-s02 | 6/10 | 3/6 | 3/4 |
+| planned-s02 | 7/10 | 3/6 | 4/4 |
 | planned-s03 | 4/10 | 0/6 | 4/4 |
 
-USYD-109 and USYD-110 In Progress with verified merged increments. Flutter statuses read only, no independent mobile test claim. No sprint closure asserted. Do not replay historical transitions.
+Overall Jira count at checkpoint (excluding Epics): 753 tasks; 59 Done, 24 In Progress, 10 In Review, 660 To Do. This project-wide count is separate from the 62 mapped issues. No sprint closure asserted.
