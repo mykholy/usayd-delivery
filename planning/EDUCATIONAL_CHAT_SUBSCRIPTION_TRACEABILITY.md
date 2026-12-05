@@ -18,3 +18,6 @@ Existing tickets verified in Jira; no reimport, no status reset. Owner approved 
 | USYD-621/658/440/441/321/722 | Security & QA | safeguarding console/API/escalation and notification E2E |
 | USYD-713 | QA | end-to-end subscription |
 Implementation order: contract/policy review → API data/policies/REST → transport/outbox/media → mobile/web live integration → security/E2E. Existing mobile mock UI proceeds independently. Do not assign a closed sprint; plan live work against actual sprint capacity. Existing tickets remain in their current status unless evidence supports transition. 
+
+## Verified live Jira update (2026-12-05)
+10 existing issue descriptions updated: USYD-756, 757, 768, 769, 770, 771, 772, 775, 778, 784. Statuses and assignees preserved. New USYD-785 safeguarding policy/moderation gates (full-stack, CRM epic USYD-31); USYD-786 Flutter live chat integration (mobile assignee, MOB epic USYD-33). Both High priority, backlog until scheduled. Eight issue links created: 757 and 785 block 786; 785 relates 757 and 658; 756 relates 786; 757 relates 769; 769 relates 786; 772 relates 756. UI fixture work remains unblocked. No claims of implementation or production readiness.
