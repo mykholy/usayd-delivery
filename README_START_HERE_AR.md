@@ -49,3 +49,10 @@ USYD-54 Done by owner attestation; USYD-81 Done after Web PR #1 merged at bb7553
 
 ## API handoff — 2026-12-04
 API #43 Laravel 13.44.1 security patch, #42 mobile Postman/HTTP smoke, #44 two read-only regional routes merged. Current main ff980609af28d7aba84a3016b80d9024731845cf; OpenAPI 0.2.0, 18 operations. User handles deployment; no live base URL claimed. Flutter untouched. USYD-86 In Progress; preference PATCH/quiet hours/theme and account integration next. USYD-80/77 remain In Review. Dependabot #33/#37 requested rebase.
+
+
+## اعتماد نطاق الشات والاشتراك — 5 ديسمبر 2026
+- [المواصفات المعتمدة للنطاق](management/EDUCATIONAL_CHAT_SUBSCRIPTION_2026-12-05.md)
+- [عقد الشات المقترح المشترك](architecture/CHAT_CONTRACT.md)
+- [ربط تذاكر Jira الحالية](planning/EDUCATIONAL_CHAT_SUBSCRIPTION_TRACEABILITY.md)
+- الإطلاق الفعلي مشروط بالموافقات والاختبارات؛ المصدر الأصلي لم يتغير.
