@@ -506,7 +506,7 @@
     "USYD-T0084": {
       "jira_key": "USYD-83",
       "summary": "[USYD-T0084] Flutter app signing/release checklist",
-      "status": "To Do",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s02",
       "scope": "flutter-read-only"
@@ -608,6 +608,6 @@
       "scope": "non-flutter"
     }
   },
-  "updated_date": "2026-12-04",
+  "updated_date": "2026-12-05",
   "status_source": "Live Jira candidate labels S00-S02; latest evidence in LIVE_DELIVERY_STATE.json. Other historical mappings not independently verified."
 }

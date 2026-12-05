@@ -10,3 +10,7 @@ Source: [LIVE_DELIVERY_STATE.json](LIVE_DELIVERY_STATE.json). Candidate S00–S0
 
 ## API handoff — 2026-12-04
 API #43 Laravel 13.44.1 security patch, #42 mobile Postman/HTTP smoke, #44 two read-only regional routes merged. Current main ff980609af28d7aba84a3016b80d9024731845cf; OpenAPI 0.2.0, 18 operations. User handles deployment; no live base URL claimed. Flutter untouched. USYD-86 In Progress; preference PATCH/quiet hours/theme and account integration next. USYD-80/77 remain In Review. Dependabot #33/#37 requested rebase.
+
+
+## Verified 2026-12-05 update
+API #33 and #45 merged; main d95ea1cbf38ccb857ae3cc7829bf8a502388eb6c. OpenAPI 0.3.0: 19 operations; 184 tests / 1804 assertions; actual HTTP GET/PATCH/GET preferences roundtrip passed. Locale/timezone only, no country/payment/booking changes. USYD-86 and USYD-110 remain In Progress. #37 needs fresh rebase. Owner handles staging deployment. Delivery #4 approved educational chat/subscription scope; BOOK/PAY contracts (USYD-92/99), proposed gaps USYD-771, chat USYD-757 and safeguarding USYD-785 not yet implemented. Preserve approved scope and original sources; Flutter read only.

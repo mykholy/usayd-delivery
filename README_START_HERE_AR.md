@@ -56,3 +56,7 @@ API #43 Laravel 13.44.1 security patch, #42 mobile Postman/HTTP smoke, #44 two r
 - [عقد الشات المقترح المشترك](architecture/CHAT_CONTRACT.md)
 - [ربط تذاكر Jira الحالية](planning/EDUCATIONAL_CHAT_SUBSCRIPTION_TRACEABILITY.md)
 - الإطلاق الفعلي مشروط بالموافقات والاختبارات؛ المصدر الأصلي لم يتغير.
+
+
+## Verified 2026-12-05 update
+API #33 and #45 merged; main d95ea1cbf38ccb857ae3cc7829bf8a502388eb6c. OpenAPI 0.3.0: 19 operations; 184 tests / 1804 assertions; actual HTTP GET/PATCH/GET preferences roundtrip passed. Locale/timezone only, no country/payment/booking changes. USYD-86 and USYD-110 remain In Progress. #37 needs fresh rebase. Owner handles staging deployment. Delivery #4 approved educational chat/subscription scope; BOOK/PAY contracts (USYD-92/99), proposed gaps USYD-771, chat USYD-757 and safeguarding USYD-785 not yet implemented. Preserve approved scope and original sources; Flutter read only.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "verified_date": "2026-12-04",
+  "verified_date": "2026-12-05",
   "scope": "candidate sprint labels S00-S03; Jira statuses read live; Flutter read only",
   "jira_site": "https://mykholy.atlassian.net",
   "jira_project": "USYD",
@@ -55,10 +55,10 @@
     "planned-s02": {
       "all": {
         "total": 10,
-        "Done": 6,
+        "Done": 7,
         "In Progress": 0,
         "In Review": 3,
-        "To Do": 1
+        "To Do": 0
       },
       "non_flutter": {
         "total": 6,
@@ -69,10 +69,10 @@
       },
       "flutter_read_only": {
         "total": 4,
-        "Done": 3,
+        "Done": 4,
         "In Progress": 0,
         "In Review": 0,
-        "To Do": 1
+        "To Do": 0
       }
     },
     "planned-s03": {
@@ -99,7 +99,7 @@
       }
     }
   },
-  "api_main": "ff980609af28d7aba84a3016b80d9024731845cf",
+  "api_main": "d95ea1cbf38ccb857ae3cc7829bf8a502388eb6c",
   "api_prs_18_to_30": [
     {
       "number": 18,
@@ -234,11 +234,11 @@
     }
   ],
   "latest_verified_merged_api_ci": {
-    "pr": 44,
-    "run": 47400153561,
-    "tests": 181,
-    "assertions": 1747,
-    "openapi_operations": 18,
+    "pr": 45,
+    "run": 47569509437,
+    "tests": 184,
+    "assertions": 1804,
+    "openapi_operations": 19,
     "contract_fixtures": 13,
     "s3": "SeaweedFS isolated S3-compatible service",
     "antivirus": "real ClamAV engine synthetic signature",
@@ -248,8 +248,8 @@
     "compatibility_tests": 11,
     "operational_fixtures": 4,
     "contract_publication_and_intake_tests": 20,
-    "contract_version": "0.2.0",
-    "mobile_http_smoke": "passed"
+    "contract_version": "0.3.0",
+    "mobile_http_smoke": "passed, including GET/PATCH/GET preferences roundtrip"
   },
   "issues": [
     {
@@ -1010,7 +1010,7 @@
       "jira": "USYD-83",
       "stable_id": "USYD-T0084",
       "summary": "[USYD-T0084] Flutter app signing/release checklist",
-      "status": "To Do",
+      "status": "Done",
       "sprint": "planned-s02",
       "scope": "flutter-read-only",
       "labels": [
@@ -1197,9 +1197,10 @@
     "USYD-78 named specialist approvers unassigned; owner confirmation 2026-11-27",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
     "USYD-109 merged foundation increment; licensed fonts and complete component/visual/axe evidence pending.",
-    "USYD-110 guest preferences and GET /api/v1/me/preferences now implemented; account PATCH, quiet hours, theme sync and region screen remain pending.",
-    "API PRs #33/#37 require fresh rebase and CI.",
-    "USYD-86 In Progress; PR #44 read-only slice merged; PATCH preferences and full I18N contract remain pending."
+    "USYD-110 guest preferences and account GET/PATCH locale/timezone now implemented; country, quiet hours, theme sync and authenticated client integration pending.",
+    "API PR #37 requires rebase and fresh CI.",
+    "USYD-86 In Progress; PRs #44/#45 merged; country/quiet hours/theme and full I18N contract acceptance pending.",
+    "Educational chat/subscription scope approved in Delivery #4; USYD-92/99/771/757 and safeguarding USYD-785 still open. No production activation."
   ],
   "infrastructure": {
     "provisioning": "deferred by owner",
@@ -1384,10 +1385,9 @@
   "dependabot": {
     "activation_verified": true,
     "observed_open_prs": [
-      33,
       37
     ],
-    "observed_checks": "PRs #33/#37 green on former base; requested rebase after PR #44; fresh checks required.",
+    "observed_checks": "PR #33 merged after exact-head green checks; #37 requested rebase to current main; no merge before fresh CI.",
     "merged_verified": [
       {
         "number": 32,
@@ -1415,6 +1415,16 @@
           47061990596,
           47061990597,
           47061990684
+        ]
+      },
+      {
+        "number": 33,
+        "merge_commit": "759ea4c3bb061383b49aa3f404e7b0df2401bb5b",
+        "head": "532fde15f0af2800558ebad9806337139a53ae2b",
+        "checks": [
+          47400706176,
+          47400706085,
+          47400706179
         ]
       }
     ]
@@ -1587,6 +1597,19 @@
       ],
       "jira": "USYD-86",
       "scope": "read-only preference and timezone routes; In Progress"
+    },
+    {
+      "number": 45,
+      "merged": true,
+      "head": "1d4c20069cc80bf3692c552e5b51916a2ab57469",
+      "merge_commit": "d95ea1cbf38ccb857ae3cc7829bf8a502388eb6c",
+      "checks": [
+        47569509437,
+        47569509435,
+        47569509439
+      ],
+      "jira": "USYD-86",
+      "scope": "own-account locale/timezone PATCH, idempotency, real HTTP roundtrip; In Progress"
     }
   ]
 }
