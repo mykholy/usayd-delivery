@@ -79,16 +79,16 @@
       "all": {
         "total": 10,
         "Done": 4,
-        "In Progress": 2,
+        "In Progress": 3,
         "In Review": 0,
-        "To Do": 4
+        "To Do": 3
       },
       "non_flutter": {
         "total": 6,
         "Done": 0,
-        "In Progress": 2,
+        "In Progress": 3,
         "In Review": 0,
-        "To Do": 4
+        "To Do": 3
       },
       "flutter_read_only": {
         "total": 4,
@@ -99,7 +99,7 @@
       }
     }
   },
-  "api_main": "38f9048dcd053795c0ed994c9b06899f4f820150",
+  "api_main": "64bb2c919670d253f1d49707e7db6a0535f83209",
   "api_prs_18_to_30": [
     {
       "number": 18,
@@ -234,8 +234,8 @@
     }
   ],
   "latest_verified_merged_api_ci": {
-    "pr": 47,
-    "run": 47598158390,
+    "pr": 37,
+    "run": 47598448336,
     "tests": 187,
     "assertions": 1832,
     "openapi_operations": 19,
@@ -1123,7 +1123,7 @@
       "jira": "USYD-113",
       "stable_id": "USYD-T0068",
       "summary": "[USYD-T0068] Web form and validation framework",
-      "status": "To Do",
+      "status": "In Progress",
       "sprint": "planned-s03",
       "scope": "non-flutter",
       "labels": [
@@ -1233,19 +1233,19 @@
     }
   ],
   "blockers": [
-    "USYD-71 PR #46/#47 merged; prefix CI passed and read-only IAM listing probe available. Live listing/object isolation, encryption/public block, scanner and retention evidence pending.",
+    "USYD-71 actual staging listing allowed and production/root denied per operator output; object-level isolation, encryption/public-block, scanner and retention still pending.",
     "USYD-64 staging URLs supplied, actual deployed SHA, health, restore/rollback and cross-client parity pending.",
     "USYD-65 In Progress; owner reports actual content available; consented assets, licensed corpus and copy approval not yet supplied.",
-    "USYD-77 owner attests setup complete; live readiness/deployed SHA and migration/restore evidence not independently observed.",
+    "USYD-77 staging commit and all 14 migrations confirmed by operator; strict HTTP readiness failed, backup/restore and rollout evidence pending.",
     "USYD-78 legal/academic responsibilities assigned by owner on 2026-12-06; finance/security/ops appointments and individual specialist acceptance remain unverified.",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
     "USYD-109 merged foundation increment; licensed fonts and complete component/visual/axe evidence pending.",
     "USYD-110 guest preferences and account GET/PATCH locale/timezone now implemented; country, quiet hours, theme sync and authenticated client integration pending.",
-    "API PR #37 requires rebase and fresh CI.",
     "USYD-86 In Progress; PRs #44/#45 merged; country/quiet hours/theme and full I18N contract acceptance pending.",
     "Educational chat/subscription scope approved in Delivery #4; USYD-92/99/771/757 and safeguarding USYD-785 still open. No production activation.",
     "2026-12-06 owner approved all 21 recommendations. USYD-37/42/48/50/52 decision tasks Done; remaining S00 specialist/market/content gates not inferred.",
-    "AWS and LiveKit credentials disclosed to chat require rotation and secure provisioning; no live credential values used or stored in project repositories."
+    "AWS and LiveKit credentials disclosed to chat require rotation and secure provisioning; no live credential values used or stored in project repositories.",
+    "USYD-113 Web #4 merged; real product forms, RFC7807 mapping and visual/axe integration pending."
   ],
   "infrastructure": {
     "provisioning": "owner reports Staging URLs, AWS bucket and LiveKit account available",
@@ -1260,8 +1260,10 @@
     ],
     "credential_handling": "rotate disclosed keys; no secret values in repositories or Jira",
     "owner_setup_attestation": "2026-12-06 owner states setup complete; actual AWS/health evidence not observed",
-    "staging_health_probe": "external access inconclusive; not an outage finding",
-    "staging_storage_probe": "php artisan usayd:verify-staging-storage"
+    "staging_health_probe": "strict HTTP readiness FAILED in operator output; no successful rerun supplied",
+    "staging_storage_probe": "operator PASS: staging listing allowed, production/root listing denied; listing-only evidence",
+    "staging_deployed_commit": "38f9048dcd053795c0ed994c9b06899f4f820150",
+    "staging_migrations": "14 Ran per operator output"
   },
   "source_baseline": {
     "source_manifest_git_blob": "9d0f943a993954dcbffe7e0dee919929ebb507bf",
@@ -1439,10 +1441,8 @@
   ],
   "dependabot": {
     "activation_verified": true,
-    "observed_open_prs": [
-      37
-    ],
-    "observed_checks": "PR #33 merged after exact-head green checks; #37 requested rebase to current main; no merge before fresh CI.",
+    "observed_open_prs": [],
+    "observed_checks": "PR #37 merged after exact-head green CI; no open API PR at checkpoint.",
     "merged_verified": [
       {
         "number": 32,
@@ -1480,6 +1480,16 @@
           47400706176,
           47400706085,
           47400706179
+        ]
+      },
+      {
+        "number": 37,
+        "merge_commit": "64bb2c919670d253f1d49707e7db6a0535f83209",
+        "head": "2cffdf788612b7a84816fcceee616c11c38ebcd9",
+        "checks": [
+          47598448336,
+          47598448307,
+          47598448308
         ]
       }
     ]
@@ -1613,6 +1623,21 @@
       ],
       "status": "In Progress",
       "scope": "guest locale/theme; authenticated preference API and region screen pending"
+    },
+    {
+      "number": 4,
+      "jira": "USYD-113",
+      "state": "closed",
+      "merged": true,
+      "head": "b16ba0b4983196b43d5c0bb4e4cd9dd499027383",
+      "merge_commit": "dd3269d1849d8934097fc4c0bf9a58b817a550e1",
+      "checks": [
+        47671364152,
+        47671364407,
+        47671364075
+      ],
+      "status": "In Progress",
+      "scope": "typed localized form validation and first-invalid focus foundation; 14 Playwright tests passed; full product form integration and visual/axe acceptance pending"
     }
   ],
   "api_handoff_prs": [

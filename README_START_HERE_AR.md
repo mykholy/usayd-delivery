@@ -68,3 +68,7 @@ Owner approved 21 recommendations in merged Delivery #6; USYD-37/42/48/50/52 Don
 
 ## 2026-12-06 — staging verification checkpoint
 Owner confirms setup complete. API PR #47 merged at 38f9048dcd053795c0ed994c9b06899f4f820150; 187 tests / 1832 assertions; read-only `php artisan usayd:verify-staging-storage` available after deployment, with explicit prefix listing checks, mocked CI only. External health URLs could not be accessed by the review tool. No live credentials used. Jira 18 issues labeled with owner decision / specialist or external evidence distinctions; statuses unchanged. USYD-71/64/77/78 updated; no sprint closure asserted. Continue feature development with sensitive production flags off.
+
+
+## 2026-12-06 — actual staging listing & project-wide status
+Operator provided real staging S3 listing PASS (own prefix allowed, production/root denied); 14 migrations Ran, deployed SHA 38f9048d; HTTP readiness previously FAILED, no successful rerun. API #37 merged at 64bb2c919670d253f1d49707e7db6a0535f83209 (187 tests/1832 assertions). Web #4 merged at dd3269d1849d8934097fc4c0bf9a58b817a550e1 (14 Playwright tests, lint/typecheck/build/unit green), USYD-113 In Progress. Full candidate sprint snapshot: automation/ALL_SPRINT_STATUS_2026-12-06.md, 775 tasks/64 Done, 68 unmapped; no Flutter mutations or unverified production claims.
