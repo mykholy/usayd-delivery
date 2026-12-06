@@ -531,12 +531,31 @@
           "jira": "USYD-77",
           "scope": "read-only deployed contract smoke, exact-head CI and review passed, false-PASS regression fixed; live staging pending",
           "merge_commit": "ad5e63be13ae2e7eb5eaaada6add95d9a4356ee9"
+        },
+        {
+          "number": 50,
+          "jira": "USYD-77",
+          "merged": false,
+          "head": "75de8b385609a18634f63536b18b4b37fac73b1c",
+          "checks": [
+            47695531495,
+            47695531488,
+            47695531587
+          ],
+          "scope": "isolated first-party session/CSRF HTTP smoke; CI child missing APP_KEY diagnosed and fixed using ephemeral CI-only key; exact-head CI green, CodeRabbit processing at checkpoint; live acceptance pending",
+          "ci_evidence": {
+            "job": 146227514312,
+            "phpunit_tests": 188,
+            "phpunit_assertions": 1842,
+            "new_python_tests": 4,
+            "session_checkpoints": 10
+          }
         }
       ]
     },
     "usayd-web": {
-      "status": "USYD-109/110/111/112/113 In Progress; USYD-114 Done; Web #2–#9 merged increments",
-      "main_commit": "402983fa29c2046b46699bebfe28ee3eff9329e6",
+      "status": "USYD-109/110/111/112/113 In Progress; USYD-114 Done; Web #2–#10 merged increments",
+      "main_commit": "76a76a9bcede096ad63217f5694fac3154ae09f6",
       "pr": {
         "number": 1,
         "url": "https://github.com/mykholy/usayd-web/pull/1",
@@ -684,6 +703,21 @@
           ],
           "status": "In Progress",
           "scope": "server-only typed regional PATCH, idempotency, exact implemented contract pin, six unit tests; 28/28 total unit tests verified job 146209415355; no actual session/CSRF or live integration"
+        },
+        {
+          "number": 10,
+          "jira": "USYD-112",
+          "state": "closed",
+          "merged": true,
+          "head": "f14d71000f047dffae992d1ef47418dda98c1785",
+          "merge_commit": "76a76a9bcede096ad63217f5694fac3154ae09f6",
+          "checks": [
+            47695109552,
+            47695109570,
+            47695109574
+          ],
+          "status": "In Progress",
+          "scope": "complete implemented v0.3.0 contract pin, exact SHA256, 19 operations and consumed schema parity; 32/32 Web unit tests; no authenticated browser integration"
         }
       ]
     },
@@ -799,9 +833,10 @@
     "Owner-approved S00 direction records all closed by explicit scope split (Delivery #10); five linked successor gates USYD-809–813 remain To Do; original specialist acceptance and safe defaults retained.",
     "AWS and LiveKit credentials disclosed to chat require rotation and secure provisioning; no live credential values used or stored in project repositories.",
     "USYD-113 Web #4/#8 merged; RFC7807 mapping available, actual authenticated forms and visual/axe integration pending.",
-    "USYD-112 Web #5/#9 merged typed GET and regional PATCH boundaries; full SDK, authenticated session/CSRF and live integration pending.",
+    "USYD-112 Web #5/#9/#10 merged typed GET/PATCH and complete contract intake; authenticated browser session/CSRF and full SDK still pending.",
     "USYD-111 Web #7 merged: authenticated role route/session, real screen implementation and visual acceptance pending.",
-    "USYD-77 API #49 merged with green CI; actual staging operator output and restore/rollback remain pending."
+    "USYD-77 API #49 merged with green CI; actual staging operator output and restore/rollback remain pending.",
+    "USYD-77 API #50 CI-only cookie/CSRF smoke passed; final review/merge and actual staging acceptance remain pending."
   ],
   "infrastructure": {
     "provisioning": "owner reports Staging URLs, AWS bucket and LiveKit account available",
