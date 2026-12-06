@@ -593,15 +593,15 @@
     "planned-s00": {
       "all": {
         "total": 32,
-        "Done": 17,
-        "In Progress": 14,
+        "Done": 30,
+        "In Progress": 1,
         "In Review": 1,
         "To Do": 0
       },
       "non_flutter": {
         "total": 28,
-        "Done": 13,
-        "In Progress": 14,
+        "Done": 26,
+        "In Progress": 1,
         "In Review": 1,
         "To Do": 0
       },
@@ -685,16 +685,16 @@
   },
   "blockers": [
     "USYD-71 actual staging listing allowed and production/root denied per operator output; object-level isolation, encryption/public-block, scanner and retention still pending.",
-    "USYD-64 staging URLs supplied, actual deployed SHA, health, restore/rollback and cross-client parity pending.",
+    "USYD-64 release coordination remains In Review; owner attests staging works, actual cross-client integration and release/rollback evidence incomplete.",
     "USYD-65 In Progress; owner reports actual content available; consented assets, licensed corpus and copy approval not yet supplied.",
-    "USYD-77 staging commit and all 14 migrations confirmed by operator; strict HTTP readiness failed, backup/restore and rollout evidence pending.",
+    "USYD-77 owner reports staging working, earlier operator output confirms deployed SHA and 14 migrations; strict HTTP rerun evidence and rollback/restore acceptance not supplied.",
     "USYD-78 legal/academic responsibilities assigned by owner on 2026-12-06; finance/security/ops appointments and individual specialist acceptance remain unverified.",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
     "USYD-109 merged foundation increment; licensed fonts and complete component/visual/axe evidence pending.",
     "USYD-110 guest preferences and account GET/PATCH locale/timezone now implemented; country, quiet hours, theme sync and authenticated client integration pending.",
     "USYD-86 In Progress; PRs #44/#45 merged; country/quiet hours/theme and full I18N contract acceptance pending.",
     "Educational chat/subscription scope approved in Delivery #4; USYD-92/99/771/757 and safeguarding USYD-785 still open. No production activation.",
-    "2026-12-06 owner approved all 21 recommendations. USYD-37/42/48/50/52 decision tasks Done; remaining S00 specialist/market/content gates not inferred.",
+    "Owner-approved S00 direction records all closed by explicit scope split (Delivery #10); five linked successor gates USYD-809–813 remain To Do; original specialist acceptance and safe defaults retained.",
     "AWS and LiveKit credentials disclosed to chat require rotation and secure provisioning; no live credential values used or stored in project repositories.",
     "USYD-113 Web #4 merged; real product forms, RFC7807 mapping and visual/axe integration pending."
   ],
@@ -710,8 +710,8 @@
       "production/"
     ],
     "credential_handling": "rotate disclosed keys; no secret values in repositories or Jira",
-    "owner_setup_attestation": "2026-12-06 owner states setup complete; actual AWS/health evidence not observed",
-    "staging_health_probe": "strict HTTP readiness FAILED in operator output; no successful rerun supplied",
+    "owner_setup_attestation": "2026-12-06 owner reconfirms staging server works; no fresh detailed test output",
+    "staging_health_probe": "owner attests working; prior explicit strict HTTP check FAILED; successful rerun not observed",
     "staging_storage_probe": "operator PASS: staging listing allowed, production/root listing denied; listing-only evidence",
     "staging_deployed_commit": "38f9048dcd053795c0ed994c9b06899f4f820150",
     "staging_migrations": "14 Ran per operator output"
