@@ -99,7 +99,7 @@
       }
     }
   },
-  "api_main": "ad5e63be13ae2e7eb5eaaada6add95d9a4356ee9",
+  "api_main": "0927a2ff6b8625f87a1dce91147da00cf7fc2e45",
   "api_prs_18_to_30": [
     {
       "number": 18,
@@ -1248,7 +1248,7 @@
     "USYD-112 Web #5/#9/#10 merged typed GET/PATCH and complete contract intake; authenticated browser session/CSRF and full SDK still pending.",
     "USYD-111 Web #7 merged: authenticated role route/session, real screen implementation and visual acceptance pending.",
     "USYD-77 API #49 merged with green CI; actual staging operator output and restore/rollback remain pending.",
-    "USYD-77 API #50 CI-only cookie/CSRF smoke passed; final review/merge and actual staging acceptance remain pending."
+    "USYD-77 API #50 merged; isolated cookie/CSRF smoke passed, actual staging and recovery acceptance remain pending."
   ],
   "infrastructure": {
     "provisioning": "owner reports Staging URLs, AWS bucket and LiveKit account available",
@@ -1840,21 +1840,22 @@
     {
       "number": 50,
       "jira": "USYD-77",
-      "merged": false,
+      "merged": true,
       "head": "75de8b385609a18634f63536b18b4b37fac73b1c",
       "checks": [
         47695531495,
         47695531488,
         47695531587
       ],
-      "scope": "isolated first-party session/CSRF HTTP smoke; CI child missing APP_KEY diagnosed and fixed using ephemeral CI-only key; exact-head CI green, CodeRabbit processing at checkpoint; live acceptance pending",
+      "scope": "isolated first-party session/CSRF HTTP smoke; CI-only encryption key fix; exact-head CI and CodeRabbit review passed; deployed staging acceptance pending",
       "ci_evidence": {
         "job": 146227514312,
         "phpunit_tests": 188,
         "phpunit_assertions": 1842,
         "new_python_tests": 4,
         "session_checkpoints": 10
-      }
+      },
+      "merge_commit": "0927a2ff6b8625f87a1dce91147da00cf7fc2e45"
     }
   ],
   "producer_contract_build_candidate": {
