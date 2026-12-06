@@ -530,7 +530,38 @@
           ],
           "jira": "USYD-77",
           "scope": "read-only deployed contract smoke, exact-head CI and review passed, false-PASS regression fixed; live staging pending",
-          "merge_commit": "ad5e63be13ae2e7eb5eaaada6add95d9a4356ee9"
+          "merge_commit": "ad5e63be13ae2e7eb5eaaada6add95d9a4356ee9",
+          "verified_ci": {
+            "pr": 49,
+            "run": 47687321590,
+            "tests": 188,
+            "assertions": 1842,
+            "openapi_operations": 19,
+            "contract_fixtures": 13,
+            "s3": "SeaweedFS isolated S3-compatible service",
+            "antivirus": "real ClamAV engine synthetic signature",
+            "release_readiness_tests": 10,
+            "release_readiness": "passed isolated production-mode API",
+            "review_threads_resolved": 1,
+            "compatibility_tests": 11,
+            "operational_fixtures": 4,
+            "contract_publication_and_intake_tests": 20,
+            "contract_version": "0.3.0",
+            "mobile_http_smoke": "passed, including GET/PATCH/GET preferences roundtrip",
+            "s3_prefix_integration": "passed in isolated S3-compatible CI; actual AWS not verified",
+            "staging_iam_probe_tests": "passed mocked success/denial/guard; not executed on real AWS",
+            "staging_object_roundtrip": "mocked CI passed; real operator run pending",
+            "read_only_contract_smoke": "10 checks passed in isolated CI; five regression unit tests passed; deployed staging not verified",
+            "phpunit_evidence": {
+              "job_id": 146201679316,
+              "run_id": 47687321590,
+              "head": "8df14bff1697010da580ad344a5a39fc907e7835",
+              "merge_commit": "ad5e63be13ae2e7eb5eaaada6add95d9a4356ee9",
+              "verified_log_line": "2026-12-06T18:47:52.0876171Z Tests: 188 passed (1842 assertions)",
+              "read_only_unit_tests": 5,
+              "read_only_http_checks": 10
+            }
+          }
         },
         {
           "number": 50,
