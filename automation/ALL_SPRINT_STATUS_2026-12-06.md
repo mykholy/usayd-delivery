@@ -7,7 +7,7 @@ Source: paginated live Jira query `project = USYD AND issuetype != Epic ORDER BY
 | S00 | Future | 32 | 30 | 1 | 1 | 0 | 2 |
 | S01 | Active | 10 | 9 | 0 | 1 | 0 | 1 |
 | S02 | Active | 10 | 7 | 0 | 3 | 0 | 3 |
-| S03 | Future | 10 | 4 | 3 | 0 | 3 | 6 |
+| S03 | Future | 10 | 4 | 4 | 0 | 2 | 6 |
 | S04 | Future | 10 | 4 | 0 | 0 | 6 | 6 |
 | S05 | Future | 13 | 4 | 0 | 0 | 9 | 9 |
 | S06 | Future | 13 | 4 | 0 | 0 | 9 | 9 |
@@ -97,10 +97,14 @@ Source: paginated live Jira query `project = USYD AND issuetype != Epic ORDER BY
 | S90 | Future | 2 | 0 | 0 | 0 | 2 | 2 |
 | S91 | Future | 0 | 0 | 0 | 0 | 0 | 0 |
 | Unmapped (no planned label) | Not classified | 73 | 13 | 15 | 5 | 40 | 60 |
-| Total | — | 780 | 77 | 21 | 10 | 672 | 703 |
+| Total | — | 780 | 77 | 22 | 10 | 671 | 703 |
 
 Flutter label: 104 total, 36 Done; non-Flutter label: 676 total, 41 Done. Counts are label-based, not verified assignee workload. 73 unmapped includes five new pre-launch gates and newly added chat, subscription, mobile visual and fiqh scope; no reassignment made. Owner approval/implementation evidence remains independent of sprint status.
 
 
 ## 2026-12-06 — owner decision scope closure
 Delivery #10 merged at 0a46d6f08af08466733bd04177e7a39296893a4c; thirteen owner direction records now Done after documented explicit scope split and actual Jira links to five open release gates USYD-809–813. No original acceptance requirement waived. S00 30/32, S01 9/10. USYD-64/65/71 remain open for actual execution evidence. Owner reports server working, prior strict health rerun not supplied. No sprint closure or production activation asserted. See management/S00_DECISION_CLOSURE_AND_RELEASE_GATES_2026-12-06.md.
+
+
+## 2026-12-06 — storage, content and typed API increments
+API #48 merged e65b5b7d2dbb1652dfea2a9ac0c66a1f830d2a57 (188 tests / 1842 assertions); default listing remains read-only, optional synthetic staging object roundtrip needs actual operator execution. Web #5 merged b02e24dcf7fb69780ad30c83031c7e0ba5ad749d; USYD-112 In Progress, typed read boundary and pinned 0.3.0 excerpt. Delivery #12 merged 53f2102a4d99231db289941fddac56b75b8266fe; 40 content slots in 11 screens inventoried and coordinated staging checklist prepared; no actual approvals inferred. S00 30/32, S01 9/10, S02 7/10, S03 4/10. No new Done; no sprint closure. Owner deploys; Flutter untouched.
