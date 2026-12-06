@@ -79,16 +79,16 @@
       "all": {
         "total": 10,
         "Done": 4,
-        "In Progress": 3,
+        "In Progress": 4,
         "In Review": 0,
-        "To Do": 3
+        "To Do": 2
       },
       "non_flutter": {
         "total": 6,
         "Done": 0,
-        "In Progress": 3,
+        "In Progress": 4,
         "In Review": 0,
-        "To Do": 3
+        "To Do": 2
       },
       "flutter_read_only": {
         "total": 4,
@@ -99,7 +99,7 @@
       }
     }
   },
-  "api_main": "64bb2c919670d253f1d49707e7db6a0535f83209",
+  "api_main": "e65b5b7d2dbb1652dfea2a9ac0c66a1f830d2a57",
   "api_prs_18_to_30": [
     {
       "number": 18,
@@ -234,10 +234,10 @@
     }
   ],
   "latest_verified_merged_api_ci": {
-    "pr": 37,
-    "run": 47598448336,
-    "tests": 187,
-    "assertions": 1832,
+    "pr": 48,
+    "run": 47674822548,
+    "tests": 188,
+    "assertions": 1842,
     "openapi_operations": 19,
     "contract_fixtures": 13,
     "s3": "SeaweedFS isolated S3-compatible service",
@@ -251,7 +251,8 @@
     "contract_version": "0.3.0",
     "mobile_http_smoke": "passed, including GET/PATCH/GET preferences roundtrip",
     "s3_prefix_integration": "passed in isolated S3-compatible CI; actual AWS not verified",
-    "staging_iam_probe_tests": "passed mocked success/denial/guard; not executed on real AWS"
+    "staging_iam_probe_tests": "passed mocked success/denial/guard; not executed on real AWS",
+    "staging_object_roundtrip": "mocked CI passed; real operator run pending"
   },
   "issues": [
     {
@@ -1097,7 +1098,7 @@
       "jira": "USYD-112",
       "stable_id": "USYD-T0067",
       "summary": "[USYD-T0067] Web authenticated HTTP and typed OpenAPI SDK",
-      "status": "To Do",
+      "status": "In Progress",
       "sprint": "planned-s03",
       "scope": "non-flutter",
       "labels": [
@@ -1221,9 +1222,9 @@
     }
   ],
   "blockers": [
-    "USYD-71 actual staging listing allowed and production/root denied per operator output; object-level isolation, encryption/public-block, scanner and retention still pending.",
-    "USYD-64 release coordination remains In Review; owner attests staging works, actual cross-client integration and release/rollback evidence incomplete.",
-    "USYD-65 In Progress; owner reports actual content available; consented assets, licensed corpus and copy approval not yet supplied.",
+    "USYD-71 actual listing PASS; #48 opt-in object roundtrip now available, real run, cross-prefix object policy, public block, scanner and retention still pending.",
+    "USYD-64 coordinated acceptance checklist merged Delivery #12; owner reports staging works; actual cross-client/rollback evidence incomplete.",
+    "USYD-65 exact 40 CONTENT_REQUIRED slots in 11 screens inventoried in Delivery #12; actual approved assets/rights not supplied.",
     "USYD-77 owner reports staging working, earlier operator output confirms deployed SHA and 14 migrations; strict HTTP rerun evidence and rollback/restore acceptance not supplied.",
     "USYD-78 legal/academic responsibilities assigned by owner on 2026-12-06; finance/security/ops appointments and individual specialist acceptance remain unverified.",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
@@ -1233,7 +1234,8 @@
     "Educational chat/subscription scope approved in Delivery #4; USYD-92/99/771/757 and safeguarding USYD-785 still open. No production activation.",
     "Owner-approved S00 direction records all closed by explicit scope split (Delivery #10); five linked successor gates USYD-809–813 remain To Do; original specialist acceptance and safe defaults retained.",
     "AWS and LiveKit credentials disclosed to chat require rotation and secure provisioning; no live credential values used or stored in project repositories.",
-    "USYD-113 Web #4 merged; real product forms, RFC7807 mapping and visual/axe integration pending."
+    "USYD-113 Web #4 merged; real product forms, RFC7807 mapping and visual/axe integration pending.",
+    "USYD-112 Web #5 merged typed read-only boundary; full SDK, authenticated session/CSRF and live integration pending."
   ],
   "infrastructure": {
     "provisioning": "owner reports Staging URLs, AWS bucket and LiveKit account available",
@@ -1626,6 +1628,22 @@
       ],
       "status": "In Progress",
       "scope": "typed localized form validation and first-invalid focus foundation; 14 Playwright tests passed; full product form integration and visual/axe acceptance pending"
+    },
+    {
+      "number": 5,
+      "jira": "USYD-112",
+      "state": "closed",
+      "merged": true,
+      "head": "1c005c460a30f82158ed18f5a0e6d9776e994fb9",
+      "merge_commit": "b02e24dcf7fb69780ad30c83031c7e0ba5ad749d",
+      "checks": [
+        47674460339,
+        47674460337,
+        47674460345,
+        47674588250
+      ],
+      "status": "In Progress",
+      "scope": "typed read-only boundary pinned to API 0.3.0, actual auth/session/CSRF, durable full SDK and cross-client parity pending"
     }
   ],
   "api_handoff_prs": [
@@ -1704,6 +1722,19 @@
       ],
       "jira": "USYD-71",
       "scope": "read-only staging S3 listing probe; mocked tests passed; actual operator run pending"
+    },
+    {
+      "number": 48,
+      "merged": true,
+      "head": "a3a1652392f9d3f5db0f7b494fc40e879dee9b20",
+      "merge_commit": "e65b5b7d2dbb1652dfea2a9ac0c66a1f830d2a57",
+      "checks": [
+        47674822548,
+        47674822589,
+        47674822494
+      ],
+      "jira": "USYD-71",
+      "scope": "opt-in staging synthetic object check with encryption and cleanup; live run pending"
     }
   ]
 }
