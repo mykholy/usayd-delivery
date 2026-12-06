@@ -99,7 +99,7 @@
       }
     }
   },
-  "api_main": "e65b5b7d2dbb1652dfea2a9ac0c66a1f830d2a57",
+  "api_main": "ad5e63be13ae2e7eb5eaaada6add95d9a4356ee9",
   "api_prs_18_to_30": [
     {
       "number": 18,
@@ -234,8 +234,8 @@
     }
   ],
   "latest_verified_merged_api_ci": {
-    "pr": 48,
-    "run": 47674822548,
+    "pr": 49,
+    "run": 47687321590,
     "tests": 188,
     "assertions": 1842,
     "openapi_operations": 19,
@@ -252,7 +252,8 @@
     "mobile_http_smoke": "passed, including GET/PATCH/GET preferences roundtrip",
     "s3_prefix_integration": "passed in isolated S3-compatible CI; actual AWS not verified",
     "staging_iam_probe_tests": "passed mocked success/denial/guard; not executed on real AWS",
-    "staging_object_roundtrip": "mocked CI passed; real operator run pending"
+    "staging_object_roundtrip": "mocked CI passed; real operator run pending",
+    "read_only_contract_smoke": "10 checks passed in isolated CI; five regression unit tests passed; deployed staging not verified"
   },
   "issues": [
     {
@@ -1237,7 +1238,7 @@
     "USYD-113 Web #4 merged; real product forms, RFC7807 mapping and visual/axe integration pending.",
     "USYD-112 Web #5 merged typed read-only boundary; full SDK, authenticated session/CSRF and live integration pending.",
     "USYD-111 Web #7 merged: authenticated role route/session, real screen implementation and visual acceptance pending.",
-    "USYD-77 API #49 green CI; actual staging operator output and restore/rollback remain pending."
+    "USYD-77 API #49 merged with green CI; actual staging operator output and restore/rollback remain pending."
   ],
   "infrastructure": {
     "provisioning": "owner reports Staging URLs, AWS bucket and LiveKit account available",
@@ -1770,15 +1771,16 @@
     },
     {
       "number": 49,
-      "merged": false,
-      "head": "a99cc73f4c3d6903f0cdd97a414c56c1af17b8aa",
+      "merged": true,
+      "head": "8df14bff1697010da580ad344a5a39fc907e7835",
       "checks": [
-        47677682613,
-        47677682600,
-        47677682644
+        47687321590,
+        47687321563,
+        47687321549
       ],
       "jira": "USYD-77",
-      "scope": "read-only deployed contract smoke, exact-head CI passed; pending merge and actual staging evidence at checkpoint"
+      "scope": "read-only deployed contract smoke, exact-head CI and review passed, false-PASS regression fixed; live staging pending",
+      "merge_commit": "ad5e63be13ae2e7eb5eaaada6add95d9a4356ee9"
     }
   ]
 }
