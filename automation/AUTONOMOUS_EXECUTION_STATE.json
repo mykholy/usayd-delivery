@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-05",
+  "updated_date": "2026-12-06",
   "authoritative_snapshot": "automation/LIVE_DELIVERY_STATE.json",
   "scope": "candidate sprint labels S00-S03; Jira statuses read live; Flutter read only",
   "jira": {
@@ -10,7 +10,7 @@
   },
   "repositories": {
     "usayd-api": {
-      "main_commit": "d95ea1cbf38ccb857ae3cc7829bf8a502388eb6c",
+      "main_commit": "16322fbb6792b1deb04e3fbfcd21dee9cf4d130b",
       "latest_prs": [
         {
           "number": 18,
@@ -479,6 +479,19 @@
           ],
           "jira": "USYD-86",
           "scope": "own-account locale/timezone PATCH, idempotency, real HTTP roundtrip; In Progress"
+        },
+        {
+          "number": 46,
+          "merged": true,
+          "head": "0a7c5ec9b9f7df7564db7672e64b108220d0e3da",
+          "merge_commit": "16322fbb6792b1deb04e3fbfcd21dee9cf4d130b",
+          "checks": [
+            47595553490,
+            47595553523,
+            47595553572
+          ],
+          "jira": "USYD-71",
+          "scope": "S3 adapter root prefix and isolated integration verification; actual AWS/retention pending"
         }
       ]
     },
@@ -552,17 +565,17 @@
     "planned-s00": {
       "all": {
         "total": 32,
-        "Done": 12,
-        "In Progress": 18,
+        "Done": 17,
+        "In Progress": 14,
         "In Review": 1,
-        "To Do": 1
+        "To Do": 0
       },
       "non_flutter": {
         "total": 28,
-        "Done": 8,
-        "In Progress": 18,
+        "Done": 13,
+        "In Progress": 14,
         "In Review": 1,
-        "To Do": 1
+        "To Do": 0
       },
       "flutter_read_only": {
         "total": 4,
@@ -643,31 +656,41 @@
     }
   },
   "blockers": [
-    "USYD-71 legal/DPO retention approval and real AWS deployment gates",
-    "USYD-64 coordination review",
-    "USYD-65 owner content/licensing approval",
-    "USYD-77 owner will deploy API personally; no staging evidence yet.",
-    "USYD-78 named specialist approvers unassigned; owner confirmation 2026-11-27",
+    "USYD-71 PR #46 merged, S3 prefix CI passed; actual IAM cross-prefix denial, encryption/public access, scanner and legal retention approval pending.",
+    "USYD-64 staging URLs supplied, actual deployed SHA, health, restore/rollback and cross-client parity pending.",
+    "USYD-65 In Progress; owner reports actual content available; consented assets, licensed corpus and copy approval not yet supplied.",
+    "USYD-77 owner reports staging URLs; live readiness and deployment evidence not verified.",
+    "USYD-78 legal/academic responsibilities assigned by owner on 2026-12-06; finance/security/ops appointments and individual specialist acceptance remain unverified.",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
     "USYD-109 merged foundation increment; licensed fonts and complete component/visual/axe evidence pending.",
     "USYD-110 guest preferences and account GET/PATCH locale/timezone now implemented; country, quiet hours, theme sync and authenticated client integration pending.",
     "API PR #37 requires rebase and fresh CI.",
     "USYD-86 In Progress; PRs #44/#45 merged; country/quiet hours/theme and full I18N contract acceptance pending.",
-    "Educational chat/subscription scope approved in Delivery #4; USYD-92/99/771/757 and safeguarding USYD-785 still open. No production activation."
+    "Educational chat/subscription scope approved in Delivery #4; USYD-92/99/771/757 and safeguarding USYD-785 still open. No production activation.",
+    "2026-12-06 owner approved all 21 recommendations. USYD-37/42/48/50/52 decision tasks Done; remaining S00 specialist/market/content gates not inferred.",
+    "AWS and LiveKit credentials disclosed to chat require rotation and secure provisioning; no live credential values used or stored in project repositories."
   ],
   "infrastructure": {
-    "provisioning": "deferred by owner",
+    "provisioning": "owner reports Staging URLs, AWS bucket and LiveKit account available",
     "candidate_region": "eu-central-1",
-    "status": "provisional; verify legal residency, health, latency and workload pricing before purchase"
+    "status": "owner-approved region; actual residency, IAM isolation, encryption, deployment and health remain unverified",
+    "deployment_responsibility": "owner",
+    "staging_api": "https://usayd-api-staging.mavvix.com",
+    "staging_web": "https://usayd-web-staging.mavvix.com",
+    "s3_environment_prefixes": [
+      "staging/",
+      "production/"
+    ],
+    "credential_handling": "rotate disclosed keys; no secret values in repositories or Jira"
   },
   "staffing": {
-    "confirmed_by_owner": "2026-11-27",
-    "legal_dpo": "UNASSIGNED",
-    "academic": "UNASSIGNED",
+    "confirmed_by_owner": "2026-12-06",
+    "legal_dpo": "Legal responsibility assigned by owner; formal DPO role and competence not independently verified",
+    "academic": "Assigned by owner; per-decision academic signoff pending",
     "finance": "UNASSIGNED",
     "independent_technical_security": "UNASSIGNED",
     "operations_support": "UNASSIGNED",
-    "specialist_signoff": "not granted"
+    "specialist_signoff": "No individual specialist approvals verified; see management/OWNER_DECISION_REGISTER_2026-12-06.md"
   },
   "governance": {
     "verified_date": "2026-12-01",

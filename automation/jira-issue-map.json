@@ -137,7 +137,7 @@
       "repository": "cross-repo",
       "jira_key": "USYD-65",
       "summary": "[USYD-T0707] Approve owner content slots and authentic media",
-      "status": "To Do",
+      "status": "In Progress",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -289,7 +289,7 @@
     "USYD-T0004": {
       "jira_key": "USYD-37",
       "summary": "[USYD-T0004] D-42: Separate admin/teacher endpoints from public ones",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -329,7 +329,7 @@
     "USYD-T0009": {
       "jira_key": "USYD-42",
       "summary": "[USYD-T0009] D-24: Duplicate routes → canonical implementations",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -377,7 +377,7 @@
     "USYD-T0015": {
       "jira_key": "USYD-48",
       "summary": "[USYD-T0015] O-10: Funding amount and tranche",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -393,7 +393,7 @@
     "USYD-T0017": {
       "jira_key": "USYD-50",
       "summary": "[USYD-T0017] D-27: KPI definitions on executive dashboard",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -409,7 +409,7 @@
     "USYD-T0019": {
       "jira_key": "USYD-52",
       "summary": "[USYD-T0019] D-43: Badges via existing achievements op",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -608,6 +608,6 @@
       "scope": "non-flutter"
     }
   },
-  "updated_date": "2026-12-05",
+  "updated_date": "2026-12-06",
   "status_source": "Live Jira candidate labels S00-S02; latest evidence in LIVE_DELIVERY_STATE.json. Other historical mappings not independently verified."
 }

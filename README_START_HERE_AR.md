@@ -60,3 +60,7 @@ API #43 Laravel 13.44.1 security patch, #42 mobile Postman/HTTP smoke, #44 two r
 
 ## Verified 2026-12-05 update
 API #33 and #45 merged; main d95ea1cbf38ccb857ae3cc7829bf8a502388eb6c. OpenAPI 0.3.0: 19 operations; 184 tests / 1804 assertions; actual HTTP GET/PATCH/GET preferences roundtrip passed. Locale/timezone only, no country/payment/booking changes. USYD-86 and USYD-110 remain In Progress. #37 needs fresh rebase. Owner handles staging deployment. Delivery #4 approved educational chat/subscription scope; BOOK/PAY contracts (USYD-92/99), proposed gaps USYD-771, chat USYD-757 and safeguarding USYD-785 not yet implemented. Preserve approved scope and original sources; Flutter read only.
+
+
+## Verified 2026-12-06 update
+Owner approved 21 recommendations in merged Delivery #6; USYD-37/42/48/50/52 Done, USYD-65 In Progress. API #46 merged at 16322fbb6792b1deb04e3fbfcd21dee9cf4d130b with S3 prefix CI and no secret values. Staging URLs supplied, actual readiness not verified. Rotate disclosed credentials; validate isolated IAM/real AWS and legal retention, gather individually approved specialist evidence. See management/OWNER_DECISION_REGISTER_2026-12-06.md. S00 17/32, S01 9/10. Continue business API development without enabling unapproved production features. Flutter read only.
