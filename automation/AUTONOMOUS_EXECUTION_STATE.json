@@ -535,8 +535,8 @@
       ]
     },
     "usayd-web": {
-      "status": "USYD-109/110/111/112/113 In Progress; USYD-114 Done; Web #2–#7 merged increments",
-      "main_commit": "e608da5fddcbc91e10a0f6d67c5b92d71221f6ca",
+      "status": "USYD-109/110/111/112/113 In Progress; USYD-114 Done; Web #2–#8 merged increments",
+      "main_commit": "a1286ee85be09f3f2001b4d406f5ac34723ed9df",
       "pr": {
         "number": 1,
         "url": "https://github.com/mykholy/usayd-web/pull/1",
@@ -654,6 +654,21 @@
           ],
           "status": "In Progress",
           "scope": "shell foundation and safe localized error/404, no protected route activation; CodeRabbit quota unavailable, deterministic review passed"
+        },
+        {
+          "number": 8,
+          "jira": "USYD-113",
+          "state": "closed",
+          "merged": true,
+          "head": "db20ddaaf37906a9e33c4bae38c52381a1391f8d",
+          "merge_commit": "a1286ee85be09f3f2001b4d406f5ac34723ed9df",
+          "checks": [
+            47687572014,
+            47687571978,
+            47687571994
+          ],
+          "status": "In Progress",
+          "scope": "localized safe RFC7807 mapping, duplicate preference values rejected; authenticated forms not wired"
         }
       ]
     },
@@ -768,7 +783,7 @@
     "Educational chat/subscription scope approved in Delivery #4; USYD-92/99/771/757 and safeguarding USYD-785 still open. No production activation.",
     "Owner-approved S00 direction records all closed by explicit scope split (Delivery #10); five linked successor gates USYD-809–813 remain To Do; original specialist acceptance and safe defaults retained.",
     "AWS and LiveKit credentials disclosed to chat require rotation and secure provisioning; no live credential values used or stored in project repositories.",
-    "USYD-113 Web #4 merged; real product forms, RFC7807 mapping and visual/axe integration pending.",
+    "USYD-113 Web #4/#8 merged; RFC7807 mapping available, actual authenticated forms and visual/axe integration pending.",
     "USYD-112 Web #5 merged typed read-only boundary; full SDK, authenticated session/CSRF and live integration pending.",
     "USYD-111 Web #7 merged: authenticated role route/session, real screen implementation and visual acceptance pending.",
     "USYD-77 API #49 merged with green CI; actual staging operator output and restore/rollback remain pending."

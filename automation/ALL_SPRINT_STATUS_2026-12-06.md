@@ -116,3 +116,5 @@ Live Jira label snapshot S00 30/32, S01 9/10, S02 7/10, S03 5/10 (five remaining
 
 ## 2026-12-06 — review corrections and API smoke merge
 API #49 fixed premature PASS logging, added two regression checks, and merged at ad5e63be13ae2e7eb5eaaada6add95d9a4356ee9 after exact-head CI 47687321590, security 47687321563 and independent review 47687321549; CodeRabbit reviewed the corrected head with no unresolved threads. USYD-77 remains In Review pending actual staging and recovery evidence. Delivery mirror and Jira mapping synchronized. Web #8 (USYD-113) RFC7807 form mapper and duplicate preference submission rejection passed Web CI 47687572014; PR was open when this checkpoint was prepared. No Flutter or production changes.
+
+Web #8 subsequently merged at a1286ee85be09f3f2001b4d406f5ac34723ed9df after exact-head Web CI 47687572014, independent review 47687571978, Automated Quality Gate V2 47687571994 and CodeRabbit review with no unresolved findings. USYD-113 remains In Progress pending product form integration.
