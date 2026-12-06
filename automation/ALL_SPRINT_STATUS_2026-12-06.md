@@ -1,0 +1,102 @@
+# All candidate sprint status — 2026-12-06
+
+Source: paginated live Jira query `project = USYD AND issuetype != Epic ORDER BY key ASC`, 775 unique rows, and board 1 sprint list, 92 entries. Counts are by candidate `planned-sXX` label, NOT asserted actual membership of the Jira Sprint custom field. S03 status updated after USYD-113 transition. S91 exists but no candidate-labeled issue found. S01/S02 active; all others future. No sprint closed. Flutter read-only.
+
+| Sprint | Board state | Total | Done | In Progress | In Review | To Do | Remaining |
+|---|---|---:|---:|---:|---:|---:|---:|
+| S00 | Future | 32 | 17 | 14 | 1 | 0 | 15 |
+| S01 | Active | 10 | 9 | 0 | 1 | 0 | 1 |
+| S02 | Active | 10 | 7 | 0 | 3 | 0 | 3 |
+| S03 | Future | 10 | 4 | 3 | 0 | 3 | 6 |
+| S04 | Future | 10 | 4 | 0 | 0 | 6 | 6 |
+| S05 | Future | 13 | 4 | 0 | 0 | 9 | 9 |
+| S06 | Future | 13 | 4 | 0 | 0 | 9 | 9 |
+| S07 | Future | 12 | 0 | 1 | 0 | 11 | 12 |
+| S08 | Future | 13 | 2 | 0 | 0 | 11 | 11 |
+| S09 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
+| S10 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S11 | Future | 12 | 0 | 0 | 0 | 12 | 12 |
+| S12 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S13 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S14 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S15 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S16 | Future | 9 | 0 | 0 | 0 | 9 | 9 |
+| S17 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S18 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
+| S19 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S20 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S21 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S22 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S23 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S24 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S25 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S26 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
+| S27 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S28 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S29 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S30 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S31 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
+| S32 | Future | 9 | 0 | 0 | 0 | 9 | 9 |
+| S33 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
+| S34 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S35 | Future | 9 | 0 | 0 | 0 | 9 | 9 |
+| S36 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S37 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S38 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S39 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
+| S40 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
+| S41 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S42 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S43 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S44 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S45 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S46 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S47 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
+| S48 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S49 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S50 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S51 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S52 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S53 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S54 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
+| S55 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S56 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S57 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
+| S58 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S59 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S60 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S61 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S62 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S63 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S64 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S65 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S66 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S67 | Future | 9 | 0 | 0 | 0 | 9 | 9 |
+| S68 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S69 | Future | 9 | 0 | 0 | 0 | 9 | 9 |
+| S70 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
+| S71 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S72 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
+| S73 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S74 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S75 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S76 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S77 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S78 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S79 | Future | 8 | 0 | 0 | 0 | 8 | 8 |
+| S80 | Future | 7 | 0 | 0 | 0 | 7 | 7 |
+| S81 | Future | 12 | 0 | 0 | 0 | 12 | 12 |
+| S82 | Future | 4 | 0 | 0 | 0 | 4 | 4 |
+| S83 | Future | 4 | 0 | 0 | 0 | 4 | 4 |
+| S84 | Future | 4 | 0 | 0 | 0 | 4 | 4 |
+| S85 | Future | 4 | 0 | 0 | 0 | 4 | 4 |
+| S86 | Future | 4 | 0 | 0 | 0 | 4 | 4 |
+| S87 | Future | 4 | 0 | 1 | 0 | 3 | 4 |
+| S88 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
+| S89 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
+| S90 | Future | 2 | 0 | 0 | 0 | 2 | 2 |
+| S91 | Future | 0 | 0 | 0 | 0 | 0 | 0 |
+| Unmapped (no planned label) | Not classified | 68 | 13 | 15 | 5 | 35 | 55 |
+| Total | — | 775 | 64 | 34 | 10 | 667 | 711 |
+
+Flutter label: 104 total, 36 Done; non-Flutter label: 671 total, 28 Done. Counts are label-based, not verified assignee workload. 68 unmapped includes newly added chat, subscription, mobile visual and fiqh scope; no reassignment made. Owner approval/implementation evidence remains independent of sprint status.

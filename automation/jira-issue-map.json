@@ -570,7 +570,7 @@
     "USYD-T0068": {
       "jira_key": "USYD-113",
       "summary": "[USYD-T0068] Web form and validation framework",
-      "status": "To Do",
+      "status": "In Progress",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s03",
       "scope": "non-flutter"
