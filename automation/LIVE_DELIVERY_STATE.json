@@ -99,7 +99,7 @@
       }
     }
   },
-  "api_main": "16322fbb6792b1deb04e3fbfcd21dee9cf4d130b",
+  "api_main": "38f9048dcd053795c0ed994c9b06899f4f820150",
   "api_prs_18_to_30": [
     {
       "number": 18,
@@ -234,10 +234,10 @@
     }
   ],
   "latest_verified_merged_api_ci": {
-    "pr": 46,
-    "run": 47595553490,
-    "tests": 184,
-    "assertions": 1808,
+    "pr": 47,
+    "run": 47598158390,
+    "tests": 187,
+    "assertions": 1832,
     "openapi_operations": 19,
     "contract_fixtures": 13,
     "s3": "SeaweedFS isolated S3-compatible service",
@@ -250,7 +250,8 @@
     "contract_publication_and_intake_tests": 20,
     "contract_version": "0.3.0",
     "mobile_http_smoke": "passed, including GET/PATCH/GET preferences roundtrip",
-    "s3_prefix_integration": "passed in isolated S3-compatible CI; actual AWS not verified"
+    "s3_prefix_integration": "passed in isolated S3-compatible CI; actual AWS not verified",
+    "staging_iam_probe_tests": "passed mocked success/denial/guard; not executed on real AWS"
   },
   "issues": [
     {
@@ -263,9 +264,11 @@
       "labels": [
         "acceptance-evidence-pending",
         "docs",
+        "owner-decision-approved",
         "owner-direction-recorded",
         "planned-s00",
         "specialist-approval-required",
+        "specialist-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0001"
       ]
@@ -280,9 +283,11 @@
       "labels": [
         "acceptance-evidence-pending",
         "docs",
+        "owner-decision-approved",
         "owner-direction-recorded",
         "planned-s00",
         "specialist-approval-required",
+        "specialist-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0002"
       ]
@@ -297,9 +302,11 @@
       "labels": [
         "acceptance-evidence-pending",
         "docs",
+        "owner-decision-approved",
         "owner-direction-recorded",
         "planned-s00",
         "specialist-approval-required",
+        "specialist-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0003"
       ]
@@ -331,9 +338,12 @@
       "labels": [
         "acceptance-evidence-pending",
         "docs",
+        "external-verification-pending",
+        "owner-decision-approved",
         "owner-delegated",
         "owner-direction-recorded",
         "planned-s00",
+        "specialist-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0005"
       ]
@@ -348,9 +358,11 @@
       "labels": [
         "acceptance-evidence-pending",
         "docs",
+        "owner-decision-approved",
         "owner-direction-recorded",
         "planned-s00",
         "specialist-approval-required",
+        "specialist-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0006"
       ]
@@ -365,9 +377,11 @@
       "labels": [
         "acceptance-evidence-pending",
         "docs",
+        "owner-decision-approved",
         "owner-direction-recorded",
         "planned-s00",
         "specialist-approval-required",
+        "specialist-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0007"
       ]
@@ -382,9 +396,11 @@
       "labels": [
         "acceptance-evidence-pending",
         "docs",
+        "owner-decision-approved",
         "owner-direction-recorded",
         "planned-s00",
         "specialist-approval-required",
+        "specialist-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0008"
       ]
@@ -416,9 +432,11 @@
       "labels": [
         "acceptance-evidence-pending",
         "docs",
+        "owner-decision-approved",
         "owner-direction-recorded",
         "planned-s00",
         "specialist-approval-required",
+        "specialist-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0010"
       ]
@@ -433,9 +451,11 @@
       "labels": [
         "acceptance-evidence-pending",
         "docs",
+        "owner-decision-approved",
         "owner-direction-recorded",
         "planned-s00",
         "specialist-approval-required",
+        "specialist-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0011"
       ]
@@ -450,9 +470,11 @@
       "labels": [
         "acceptance-evidence-pending",
         "docs",
+        "owner-decision-approved",
         "owner-delegated",
         "owner-direction-recorded",
         "planned-s00",
+        "specialist-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0012"
       ]
@@ -467,9 +489,11 @@
       "labels": [
         "acceptance-evidence-pending",
         "docs",
+        "owner-decision-approved",
         "owner-direction-recorded",
         "planned-s00",
         "specialist-approval-required",
+        "staffing-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0013"
       ]
@@ -484,9 +508,11 @@
       "labels": [
         "acceptance-evidence-pending",
         "docs",
+        "owner-decision-approved",
         "owner-direction-recorded",
         "planned-s00",
         "specialist-approval-required",
+        "specialist-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0014"
       ]
@@ -551,9 +577,11 @@
       "labels": [
         "acceptance-evidence-pending",
         "docs",
+        "owner-decision-approved",
         "owner-direction-recorded",
         "planned-s00",
         "specialist-approval-required",
+        "specialist-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0018"
       ]
@@ -740,6 +768,8 @@
       "scope": "non-flutter",
       "labels": [
         "docs",
+        "external-verification-pending",
+        "owner-decision-approved",
         "planned-s00",
         "release-review-required",
         "usayd-spec-handoff",
@@ -755,7 +785,9 @@
       "scope": "non-flutter",
       "labels": [
         "docs",
+        "external-verification-pending",
         "owner-approval-required",
+        "owner-decision-approved",
         "planned-s00",
         "usayd-spec-handoff",
         "usyd-t0707"
@@ -840,13 +872,16 @@
       "scope": "non-flutter",
       "labels": [
         "api",
+        "external-verification-pending",
         "merged-verified",
+        "owner-decision-approved",
         "owner-direction-recorded",
         "planned-s01",
         "production-provisioning-deferred",
         "retention-approval-pending",
         "s3-dependency-resolved",
         "specialist-approval-required",
+        "specialist-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0032"
       ]
@@ -932,6 +967,7 @@
       "labels": [
         "api",
         "deployment-evidence-pending",
+        "external-verification-pending",
         "merged-verified",
         "owner-direction-recorded",
         "planned-s02",
@@ -950,7 +986,9 @@
       "scope": "non-flutter",
       "labels": [
         "docs",
+        "external-verification-pending",
         "planned-s02",
+        "specialist-evidence-pending",
         "usayd-spec-handoff",
         "usyd-t0035"
       ]
@@ -1195,10 +1233,10 @@
     }
   ],
   "blockers": [
-    "USYD-71 PR #46 merged, S3 prefix CI passed; actual IAM cross-prefix denial, encryption/public access, scanner and legal retention approval pending.",
+    "USYD-71 PR #46/#47 merged; prefix CI passed and read-only IAM listing probe available. Live listing/object isolation, encryption/public block, scanner and retention evidence pending.",
     "USYD-64 staging URLs supplied, actual deployed SHA, health, restore/rollback and cross-client parity pending.",
     "USYD-65 In Progress; owner reports actual content available; consented assets, licensed corpus and copy approval not yet supplied.",
-    "USYD-77 owner reports staging URLs; live readiness and deployment evidence not verified.",
+    "USYD-77 owner attests setup complete; live readiness/deployed SHA and migration/restore evidence not independently observed.",
     "USYD-78 legal/academic responsibilities assigned by owner on 2026-12-06; finance/security/ops appointments and individual specialist acceptance remain unverified.",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
     "USYD-109 merged foundation increment; licensed fonts and complete component/visual/axe evidence pending.",
@@ -1220,7 +1258,10 @@
       "staging/",
       "production/"
     ],
-    "credential_handling": "rotate disclosed keys; no secret values in repositories or Jira"
+    "credential_handling": "rotate disclosed keys; no secret values in repositories or Jira",
+    "owner_setup_attestation": "2026-12-06 owner states setup complete; actual AWS/health evidence not observed",
+    "staging_health_probe": "external access inconclusive; not an outage finding",
+    "staging_storage_probe": "php artisan usayd:verify-staging-storage"
   },
   "source_baseline": {
     "source_manifest_git_blob": "9d0f943a993954dcbffe7e0dee919929ebb507bf",
@@ -1637,6 +1678,19 @@
       ],
       "jira": "USYD-71",
       "scope": "S3 adapter root prefix and isolated integration verification; actual AWS/retention pending"
+    },
+    {
+      "number": 47,
+      "merged": true,
+      "head": "7f8db53c1c18e2adb25542643f69ea38591db0f3",
+      "merge_commit": "38f9048dcd053795c0ed994c9b06899f4f820150",
+      "checks": [
+        47598158390,
+        47598158397,
+        47598158477
+      ],
+      "jira": "USYD-71",
+      "scope": "read-only staging S3 listing probe; mocked tests passed; actual operator run pending"
     }
   ]
 }

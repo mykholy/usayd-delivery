@@ -64,3 +64,7 @@ API #33 and #45 merged; main d95ea1cbf38ccb857ae3cc7829bf8a502388eb6c. OpenAPI 0
 
 ## Verified 2026-12-06 update
 Owner approved 21 recommendations in merged Delivery #6; USYD-37/42/48/50/52 Done, USYD-65 In Progress. API #46 merged at 16322fbb6792b1deb04e3fbfcd21dee9cf4d130b with S3 prefix CI and no secret values. Staging URLs supplied, actual readiness not verified. Rotate disclosed credentials; validate isolated IAM/real AWS and legal retention, gather individually approved specialist evidence. See management/OWNER_DECISION_REGISTER_2026-12-06.md. S00 17/32, S01 9/10. Continue business API development without enabling unapproved production features. Flutter read only.
+
+
+## 2026-12-06 — staging verification checkpoint
+Owner confirms setup complete. API PR #47 merged at 38f9048dcd053795c0ed994c9b06899f4f820150; 187 tests / 1832 assertions; read-only `php artisan usayd:verify-staging-storage` available after deployment, with explicit prefix listing checks, mocked CI only. External health URLs could not be accessed by the review tool. No live credentials used. Jira 18 issues labeled with owner decision / specialist or external evidence distinctions; statuses unchanged. USYD-71/64/77/78 updated; no sprint closure asserted. Continue feature development with sensitive production flags off.
