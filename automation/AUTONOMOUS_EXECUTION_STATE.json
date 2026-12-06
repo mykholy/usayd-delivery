@@ -691,17 +691,17 @@
     "planned-s03": {
       "all": {
         "total": 10,
-        "Done": 4,
-        "In Progress": 4,
+        "Done": 5,
+        "In Progress": 5,
         "In Review": 0,
-        "To Do": 2
+        "To Do": 0
       },
       "non_flutter": {
         "total": 6,
-        "Done": 0,
-        "In Progress": 4,
+        "Done": 1,
+        "In Progress": 5,
         "In Review": 0,
-        "To Do": 2
+        "To Do": 0
       },
       "flutter_read_only": {
         "total": 4,
@@ -726,7 +726,9 @@
     "Owner-approved S00 direction records all closed by explicit scope split (Delivery #10); five linked successor gates USYD-809–813 remain To Do; original specialist acceptance and safe defaults retained.",
     "AWS and LiveKit credentials disclosed to chat require rotation and secure provisioning; no live credential values used or stored in project repositories.",
     "USYD-113 Web #4 merged; real product forms, RFC7807 mapping and visual/axe integration pending.",
-    "USYD-112 Web #5 merged typed read-only boundary; full SDK, authenticated session/CSRF and live integration pending."
+    "USYD-112 Web #5 merged typed read-only boundary; full SDK, authenticated session/CSRF and live integration pending.",
+    "USYD-111 Web #7 merged: authenticated role route/session, real screen implementation and visual acceptance pending.",
+    "USYD-77 API #49 green CI; actual staging operator output and restore/rollback remain pending."
   ],
   "infrastructure": {
     "provisioning": "owner reports Staging URLs, AWS bucket and LiveKit account available",
