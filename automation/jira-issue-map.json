@@ -265,7 +265,7 @@
     "USYD-T0001": {
       "jira_key": "USYD-34",
       "summary": "[USYD-T0001] O-01: Legal entity and eligible markets",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -273,7 +273,7 @@
     "USYD-T0002": {
       "jira_key": "USYD-35",
       "summary": "[USYD-T0002] O-04: Minors: who may enrol and how guardians are verified",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -281,7 +281,7 @@
     "USYD-T0003": {
       "jira_key": "USYD-36",
       "summary": "[USYD-T0003] O-06: Licensed Quran text source and academic authority",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -297,7 +297,7 @@
     "USYD-T0005": {
       "jira_key": "USYD-38",
       "summary": "[USYD-T0005] O-03: In-app video vendor (P0)",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -305,7 +305,7 @@
     "USYD-T0006": {
       "jira_key": "USYD-39",
       "summary": "[USYD-T0006] O-05: Recording and AI processing purposes/consent",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -313,7 +313,7 @@
     "USYD-T0007": {
       "jira_key": "USYD-40",
       "summary": "[USYD-T0007] O-07: Competition prizes",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -321,7 +321,7 @@
     "USYD-T0008": {
       "jira_key": "USYD-41",
       "summary": "[USYD-T0008] O-08: Payroll contract forms and minimum-wage rules",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -337,7 +337,7 @@
     "USYD-T0010": {
       "jira_key": "USYD-43",
       "summary": "[USYD-T0010] D-35: Default age ranges for app styles",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -345,7 +345,7 @@
     "USYD-T0011": {
       "jira_key": "USYD-44",
       "summary": "[USYD-T0011] D-39: Break-glass access policy",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -353,7 +353,7 @@
     "USYD-T0012": {
       "jira_key": "USYD-45",
       "summary": "[USYD-T0012] O-02: Pricing, renewal and refund policy",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -361,7 +361,7 @@
     "USYD-T0013": {
       "jira_key": "USYD-46",
       "summary": "[USYD-T0013] O-09: Support hours and staffing",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -369,7 +369,7 @@
     "USYD-T0014": {
       "jira_key": "USYD-47",
       "summary": "[USYD-T0014] D-44: Brand tagline alluding to the narration about Usayd; any hadith text/reference on public pages",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"
@@ -401,7 +401,7 @@
     "USYD-T0018": {
       "jira_key": "USYD-51",
       "summary": "[USYD-T0018] D-36: Kids badges catalogue",
-      "status": "In Progress",
+      "status": "Done",
       "status_source": "live Jira",
       "candidate_sprint": "planned-s00",
       "scope": "non-flutter"

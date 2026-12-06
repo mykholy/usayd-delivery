@@ -26,3 +26,7 @@ Owner confirms setup complete. API PR #47 merged at 38f9048dcd053795c0ed994c9b06
 
 ## 2026-12-06 — actual staging listing & project-wide status
 Operator provided real staging S3 listing PASS (own prefix allowed, production/root denied); 14 migrations Ran, deployed SHA 38f9048d; HTTP readiness previously FAILED, no successful rerun. API #37 merged at 64bb2c919670d253f1d49707e7db6a0535f83209 (187 tests/1832 assertions). Web #4 merged at dd3269d1849d8934097fc4c0bf9a58b817a550e1 (14 Playwright tests, lint/typecheck/build/unit green), USYD-113 In Progress. Full candidate sprint snapshot: automation/ALL_SPRINT_STATUS_2026-12-06.md, 775 tasks/64 Done, 68 unmapped; no Flutter mutations or unverified production claims.
+
+
+## 2026-12-06 — owner decision scope closure
+Delivery #10 merged at 0a46d6f08af08466733bd04177e7a39296893a4c; thirteen owner direction records now Done after documented explicit scope split and actual Jira links to five open release gates USYD-809–813. No original acceptance requirement waived. S00 30/32, S01 9/10. USYD-64/65/71 remain open for actual execution evidence. Owner reports server working, prior strict health rerun not supplied. No sprint closure or production activation asserted. See management/S00_DECISION_CLOSURE_AND_RELEASE_GATES_2026-12-06.md.

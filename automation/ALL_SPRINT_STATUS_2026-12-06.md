@@ -1,10 +1,10 @@
 # All candidate sprint status — 2026-12-06
 
-Source: paginated live Jira query `project = USYD AND issuetype != Epic ORDER BY key ASC`, 775 unique rows, and board 1 sprint list, 92 entries. Counts are by candidate `planned-sXX` label, NOT asserted actual membership of the Jira Sprint custom field. S03 status updated after USYD-113 transition. S91 exists but no candidate-labeled issue found. S01/S02 active; all others future. No sprint closed. Flutter read-only.
+Source: paginated live Jira query `project = USYD AND issuetype != Epic ORDER BY key ASC`, 775 unique rows at original snapshot; five successor gate tasks added in subsequent closure sync, and board 1 sprint list, 92 entries. Counts are by candidate `planned-sXX` label, NOT asserted actual membership of the Jira Sprint custom field. S03 status updated after USYD-113 transition. S91 exists but no candidate-labeled issue found. S01/S02 active; all others future. No sprint closed. Flutter read-only.
 
 | Sprint | Board state | Total | Done | In Progress | In Review | To Do | Remaining |
 |---|---|---:|---:|---:|---:|---:|---:|
-| S00 | Future | 32 | 17 | 14 | 1 | 0 | 15 |
+| S00 | Future | 32 | 30 | 1 | 1 | 0 | 2 |
 | S01 | Active | 10 | 9 | 0 | 1 | 0 | 1 |
 | S02 | Active | 10 | 7 | 0 | 3 | 0 | 3 |
 | S03 | Future | 10 | 4 | 3 | 0 | 3 | 6 |
@@ -96,7 +96,11 @@ Source: paginated live Jira query `project = USYD AND issuetype != Epic ORDER BY
 | S89 | Future | 6 | 0 | 0 | 0 | 6 | 6 |
 | S90 | Future | 2 | 0 | 0 | 0 | 2 | 2 |
 | S91 | Future | 0 | 0 | 0 | 0 | 0 | 0 |
-| Unmapped (no planned label) | Not classified | 68 | 13 | 15 | 5 | 35 | 55 |
-| Total | — | 775 | 64 | 34 | 10 | 667 | 711 |
+| Unmapped (no planned label) | Not classified | 73 | 13 | 15 | 5 | 40 | 60 |
+| Total | — | 780 | 77 | 21 | 10 | 672 | 703 |
 
-Flutter label: 104 total, 36 Done; non-Flutter label: 671 total, 28 Done. Counts are label-based, not verified assignee workload. 68 unmapped includes newly added chat, subscription, mobile visual and fiqh scope; no reassignment made. Owner approval/implementation evidence remains independent of sprint status.
+Flutter label: 104 total, 36 Done; non-Flutter label: 676 total, 41 Done. Counts are label-based, not verified assignee workload. 73 unmapped includes five new pre-launch gates and newly added chat, subscription, mobile visual and fiqh scope; no reassignment made. Owner approval/implementation evidence remains independent of sprint status.
+
+
+## 2026-12-06 — owner decision scope closure
+Delivery #10 merged at 0a46d6f08af08466733bd04177e7a39296893a4c; thirteen owner direction records now Done after documented explicit scope split and actual Jira links to five open release gates USYD-809–813. No original acceptance requirement waived. S00 30/32, S01 9/10. USYD-64/65/71 remain open for actual execution evidence. Owner reports server working, prior strict health rerun not supplied. No sprint closure or production activation asserted. See management/S00_DECISION_CLOSURE_AND_RELEASE_GATES_2026-12-06.md.
