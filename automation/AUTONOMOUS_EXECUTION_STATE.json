@@ -10,7 +10,7 @@
   },
   "repositories": {
     "usayd-api": {
-      "main_commit": "e65b5b7d2dbb1652dfea2a9ac0c66a1f830d2a57",
+      "main_commit": "ad5e63be13ae2e7eb5eaaada6add95d9a4356ee9",
       "latest_prs": [
         {
           "number": 18,
@@ -518,12 +518,25 @@
           ],
           "jira": "USYD-71",
           "scope": "opt-in staging synthetic object check with encryption and cleanup; live run pending"
+        },
+        {
+          "number": 49,
+          "merged": true,
+          "head": "8df14bff1697010da580ad344a5a39fc907e7835",
+          "checks": [
+            47687321590,
+            47687321563,
+            47687321549
+          ],
+          "jira": "USYD-77",
+          "scope": "read-only deployed contract smoke, exact-head CI and review passed, false-PASS regression fixed; live staging pending",
+          "merge_commit": "ad5e63be13ae2e7eb5eaaada6add95d9a4356ee9"
         }
       ]
     },
     "usayd-web": {
-      "status": "USYD-109/110/112/113 In Progress; Web #2–#5 merged increments",
-      "main_commit": "b02e24dcf7fb69780ad30c83031c7e0ba5ad749d",
+      "status": "USYD-109/110/111/112/113 In Progress; USYD-114 Done; Web #2–#8 merged increments",
+      "main_commit": "a1286ee85be09f3f2001b4d406f5ac34723ed9df",
       "pr": {
         "number": 1,
         "url": "https://github.com/mykholy/usayd-web/pull/1",
@@ -611,6 +624,51 @@
           ],
           "status": "In Progress",
           "scope": "typed read-only boundary pinned to API 0.3.0, actual auth/session/CSRF, durable full SDK and cross-client parity pending"
+        },
+        {
+          "number": 6,
+          "jira": "USYD-114",
+          "state": "closed",
+          "merged": true,
+          "head": "1acc2cfaafad0318c8efa601692c33241b90fc89",
+          "merge_commit": "0e729a5473dad7203017a5acd254618dd4ed55b9",
+          "checks": [
+            47676236529,
+            47676236496,
+            47676236553
+          ],
+          "status": "Done",
+          "scope": "axe/Playwright matrix 16 combinations per project, existing route only; later screen acceptance separate"
+        },
+        {
+          "number": 7,
+          "jira": "USYD-111",
+          "state": "closed",
+          "merged": true,
+          "head": "dd7a4f9609dc0ee874ebe99819ef28314fcab172",
+          "merge_commit": "e608da5fddcbc91e10a0f6d67c5b92d71221f6ca",
+          "checks": [
+            47677533826,
+            47677533811,
+            47677533949
+          ],
+          "status": "In Progress",
+          "scope": "shell foundation and safe localized error/404, no protected route activation; CodeRabbit quota unavailable, deterministic review passed"
+        },
+        {
+          "number": 8,
+          "jira": "USYD-113",
+          "state": "closed",
+          "merged": true,
+          "head": "db20ddaaf37906a9e33c4bae38c52381a1391f8d",
+          "merge_commit": "a1286ee85be09f3f2001b4d406f5ac34723ed9df",
+          "checks": [
+            47687572014,
+            47687571978,
+            47687571994
+          ],
+          "status": "In Progress",
+          "scope": "localized safe RFC7807 mapping, duplicate preference values rejected; authenticated forms not wired"
         }
       ]
     },
@@ -691,17 +749,17 @@
     "planned-s03": {
       "all": {
         "total": 10,
-        "Done": 4,
-        "In Progress": 4,
+        "Done": 5,
+        "In Progress": 5,
         "In Review": 0,
-        "To Do": 2
+        "To Do": 0
       },
       "non_flutter": {
         "total": 6,
-        "Done": 0,
-        "In Progress": 4,
+        "Done": 1,
+        "In Progress": 5,
         "In Review": 0,
-        "To Do": 2
+        "To Do": 0
       },
       "flutter_read_only": {
         "total": 4,
@@ -725,8 +783,10 @@
     "Educational chat/subscription scope approved in Delivery #4; USYD-92/99/771/757 and safeguarding USYD-785 still open. No production activation.",
     "Owner-approved S00 direction records all closed by explicit scope split (Delivery #10); five linked successor gates USYD-809–813 remain To Do; original specialist acceptance and safe defaults retained.",
     "AWS and LiveKit credentials disclosed to chat require rotation and secure provisioning; no live credential values used or stored in project repositories.",
-    "USYD-113 Web #4 merged; real product forms, RFC7807 mapping and visual/axe integration pending.",
-    "USYD-112 Web #5 merged typed read-only boundary; full SDK, authenticated session/CSRF and live integration pending."
+    "USYD-113 Web #4/#8 merged; RFC7807 mapping available, actual authenticated forms and visual/axe integration pending.",
+    "USYD-112 Web #5 merged typed read-only boundary; full SDK, authenticated session/CSRF and live integration pending.",
+    "USYD-111 Web #7 merged: authenticated role route/session, real screen implementation and visual acceptance pending.",
+    "USYD-77 API #49 merged with green CI; actual staging operator output and restore/rollback remain pending."
   ],
   "infrastructure": {
     "provisioning": "owner reports Staging URLs, AWS bucket and LiveKit account available",

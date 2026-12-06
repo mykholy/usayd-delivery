@@ -7,7 +7,7 @@ Source: paginated live Jira query `project = USYD AND issuetype != Epic ORDER BY
 | S00 | Future | 32 | 30 | 1 | 1 | 0 | 2 |
 | S01 | Active | 10 | 9 | 0 | 1 | 0 | 1 |
 | S02 | Active | 10 | 7 | 0 | 3 | 0 | 3 |
-| S03 | Future | 10 | 4 | 4 | 0 | 2 | 6 |
+| S03 | Future | 10 | 5 | 5 | 0 | 0 | 5 |
 | S04 | Future | 10 | 4 | 0 | 0 | 6 | 6 |
 | S05 | Future | 13 | 4 | 0 | 0 | 9 | 9 |
 | S06 | Future | 13 | 4 | 0 | 0 | 9 | 9 |
@@ -97,9 +97,9 @@ Source: paginated live Jira query `project = USYD AND issuetype != Epic ORDER BY
 | S90 | Future | 2 | 0 | 0 | 0 | 2 | 2 |
 | S91 | Future | 0 | 0 | 0 | 0 | 0 | 0 |
 | Unmapped (no planned label) | Not classified | 73 | 13 | 15 | 5 | 40 | 60 |
-| Total | — | 780 | 77 | 22 | 10 | 671 | 703 |
+| Total | — | 780 | 78 | 23 | 10 | 669 | 702 |
 
-Flutter label: 104 total, 36 Done; non-Flutter label: 676 total, 41 Done. Counts are label-based, not verified assignee workload. 73 unmapped includes five new pre-launch gates and newly added chat, subscription, mobile visual and fiqh scope; no reassignment made. Owner approval/implementation evidence remains independent of sprint status.
+Flutter label: 104 total, 36 Done; non-Flutter label: 676 total, 42 Done. Counts are label-based, not verified assignee workload. 73 unmapped includes five new pre-launch gates and newly added chat, subscription, mobile visual and fiqh scope; no reassignment made. Owner approval/implementation evidence remains independent of sprint status.
 
 
 ## 2026-12-06 — owner decision scope closure
@@ -108,3 +108,13 @@ Delivery #10 merged at 0a46d6f08af08466733bd04177e7a39296893a4c; thirteen owner 
 
 ## 2026-12-06 — storage, content and typed API increments
 API #48 merged e65b5b7d2dbb1652dfea2a9ac0c66a1f830d2a57 (188 tests / 1842 assertions); default listing remains read-only, optional synthetic staging object roundtrip needs actual operator execution. Web #5 merged b02e24dcf7fb69780ad30c83031c7e0ba5ad749d; USYD-112 In Progress, typed read boundary and pinned 0.3.0 excerpt. Delivery #12 merged 53f2102a4d99231db289941fddac56b75b8266fe; 40 content slots in 11 screens inventoried and coordinated staging checklist prepared; no actual approvals inferred. S00 30/32, S01 9/10, S02 7/10, S03 4/10. No new Done; no sprint closure. Owner deploys; Flutter untouched.
+
+
+## 2026-12-06 — accessibility, layout and deployed-contract evidence
+Live Jira label snapshot S00 30/32, S01 9/10, S02 7/10, S03 5/10 (five remaining In Progress). USYD-114 Done after Web #6 merge 0e729a5473dad7203017a5acd254618dd4ed55b9, 16 axe/Playwright combinations per project. Web #7 merged e608da5fddcbc91e10a0f6d67c5b92d71221f6ca; USYD-111 In Progress, reusable layout shells and actual localized 404/error boundary, no activated role routes. Web CI and deterministic review passed; CodeRabbit quota unavailable on #7. API #49 head a99cc73f4c3d6903f0cdd97a414c56c1af17b8aa green API CI/security/deterministic review, open at checkpoint; USYD-77 In Review, ten credential-free GET checks in two languages against isolated API, actual staging output not obtained. USYD-80 static match of 3 operations and 4 schemas verified earlier; signed release/consumer evidence still outstanding. IAM USYD-84 depends on USYD-80. Booking/payment/chat contracts and safeguarding decisions remain separate; no invented endpoints, no production or Flutter changes. Prioritize real session and approved contract work, not artificial closure.
+
+
+## 2026-12-06 — review corrections and API smoke merge
+API #49 fixed premature PASS logging, added two regression checks, and merged at ad5e63be13ae2e7eb5eaaada6add95d9a4356ee9 after exact-head CI 47687321590, security 47687321563 and independent review 47687321549; CodeRabbit reviewed the corrected head with no unresolved threads. USYD-77 remains In Review pending actual staging and recovery evidence. Delivery mirror and Jira mapping synchronized. Web #8 (USYD-113) RFC7807 form mapper and duplicate preference submission rejection passed Web CI 47687572014; PR was open when this checkpoint was prepared. No Flutter or production changes.
+
+Web #8 subsequently merged at a1286ee85be09f3f2001b4d406f5ac34723ed9df after exact-head Web CI 47687572014, independent review 47687571978, Automated Quality Gate V2 47687571994 and CodeRabbit review with no unresolved findings. USYD-113 remains In Progress pending product form integration.
