@@ -253,7 +253,16 @@
     "s3_prefix_integration": "passed in isolated S3-compatible CI; actual AWS not verified",
     "staging_iam_probe_tests": "passed mocked success/denial/guard; not executed on real AWS",
     "staging_object_roundtrip": "mocked CI passed; real operator run pending",
-    "read_only_contract_smoke": "10 checks passed in isolated CI; five regression unit tests passed; deployed staging not verified"
+    "read_only_contract_smoke": "10 checks passed in isolated CI; five regression unit tests passed; deployed staging not verified",
+    "phpunit_evidence": {
+      "job_id": 146201679316,
+      "run_id": 47687321590,
+      "head": "8df14bff1697010da580ad344a5a39fc907e7835",
+      "merge_commit": "ad5e63be13ae2e7eb5eaaada6add95d9a4356ee9",
+      "verified_log_line": "2026-12-06T18:47:52.0876171Z Tests: 188 passed (1842 assertions)",
+      "read_only_unit_tests": 5,
+      "read_only_http_checks": 10
+    }
   },
   "issues": [
     {
