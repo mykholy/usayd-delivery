@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "owner_direction_date": "2026-12-07",
+  "purpose": "implementation defaults; not runtime seed or public publication approval for unverified facts",
+  "academy": {
+    "name_ar": "أكاديمية أُسَيْد",
+    "name_en": "Usayd Academy",
+    "domain": "usaydacademy.com",
+    "legal_entity_country": "EG",
+    "legal_identity_status": "owner_reported; registration details not independently verified"
+  },
+  "programs": [
+    {
+      "key": "quran_memorization",
+      "ar": "حفظ القرآن الكريم",
+      "en": "Quran memorization"
+    },
+    {
+      "key": "tajweed",
+      "ar": "تصحيح التلاوة والتجويد",
+      "en": "Recitation and Tajweed"
+    },
+    {
+      "key": "arabic",
+      "ar": "تعليم اللغة العربية",
+      "en": "Arabic language"
+    }
+  ],
+  "pricing": {
+    "state": "owner_delegated_initial_draft",
+    "billing_period": "month",
+    "duration_minutes": 30,
+    "format": "one_to_one",
+    "market_prices": [
+      {
+        "market": "EG",
+        "currency": "EGP",
+        "minor_unit": 2,
+        "plans": [
+          {
+            "sessions": 4,
+            "amount_minor": 29900
+          },
+          {
+            "sessions": 8,
+            "amount_minor": 54900
+          },
+          {
+            "sessions": 12,
+            "amount_minor": 74900
+          }
+        ]
+      },
+      {
+        "market": "SA",
+        "currency": "SAR",
+        "minor_unit": 2,
+        "plans": [
+          {
+            "sessions": 4,
+            "amount_minor": 5900
+          },
+          {
+            "sessions": 8,
+            "amount_minor": 9900
+          },
+          {
+            "sessions": 12,
+            "amount_minor": 13900
+          }
+        ]
+      }
+    ],
+    "other_markets": "separate price books; not automatically FX converted or activated",
+    "trial_minutes": 20,
+    "renewal": "explicit opt-in only",
+    "reschedule_notice_hours": 12,
+    "teacher_cancel": "replacement session or restored credit",
+    "refund": "draft: refund eligible unused paid lessons at effective paid per-session rate after required legal and finance review; statutory rights prevail",
+    "checkout_enabled": false,
+    "minimum_target_contribution_margin_percent": 30,
+    "actual_unit_cost_verified": false
+  },
+  "quran": {
+    "publisher": "King Fahd Glorious Quran Printing Complex",
+    "riwaya": "Hafs an Asim",
+    "official_reference": "https://qurancomplex.gov.sa/",
+    "printing_reference": "https://qurancomplex.gov.sa/mushaf-printing",
+    "format_preference": "official Unicode JSON or XML",
+    "corpus_imported": false,
+    "source_version": null,
+    "sha256": null,
+    "offline_redistribution_verified": false,
+    "publish": false,
+    "admin_editable_text": false
+  },
+  "content": {
+    "admin_editable": [
+      "brand copy",
+      "program descriptions",
+      "teacher profile and media references",
+      "market price books",
+      "policy drafts",
+      "testimonials and their approval status"
+    ],
+    "teacher_profiles": [],
+    "testimonials": [],
+    "unverified_examples": "staging-only, explicitly labelled synthetic, no real-person claims",
+    "public_testimonials_enabled": false,
+    "public_teacher_claims_enabled": false,
+    "legal_copy_status": "draft",
+    "required_controls": [
+      "draft/published state",
+      "RBAC",
+      "audit trail",
+      "versioned revisions",
+      "AR/EN",
+      "private media consent/rights evidence",
+      "no overwriting booked price or paid quote",
+      "prevent publishing synthetic records"
+    ]
+  }
+}
