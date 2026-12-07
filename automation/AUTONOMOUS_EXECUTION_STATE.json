@@ -852,10 +852,10 @@
     }
   },
   "blockers": [
-    "USYD-71 actual listing PASS; #48 opt-in object roundtrip now available, real run, cross-prefix object policy, public block, scanner and retention still pending. Carried into active S02.",
-    "USYD-64 coordinated acceptance checklist merged Delivery #12; owner reports staging works; actual cross-client/rollback evidence incomplete. Carried into active S02.",
-    "USYD-65 exact 40 CONTENT_REQUIRED slots in 11 screens inventoried in Delivery #12; actual approved assets/rights not supplied. Carried into active S02.",
-    "USYD-77 owner reports staging working, earlier operator output confirms deployed SHA and 14 migrations; strict HTTP rerun evidence and rollback/restore acceptance not supplied.",
+    "USYD-71 actual AWS listing and synthetic write/read/encryption/cleanup PASS; cross-prefix object policy, public block, scanner and retention still pending. Carried into active S02.",
+    "USYD-64 actual API SHA and curl health verified; coordinated web/mobile acceptance, strict contract and rollback evidence incomplete. Carried into active S02.",
+    "USYD-65 owner-delegated editable development defaults merged Delivery #18; actual 40 publication slots remain gated, not a development blocker. Carried into active S02.",
+    "USYD-77 actual deployed SHA, 14 migrations, CLI DB/Redis and curl AR/EN healthy; Python strict health/contract fails; diagnose client differential, restore/rollback pending.",
     "USYD-78 legal/academic responsibilities assigned by owner on 2026-12-06; finance/security/ops appointments and individual specialist acceptance remain unverified.",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
     "USYD-109 merged foundation increment; licensed fonts and complete component/visual/axe evidence pending.",
@@ -867,13 +867,13 @@
     "USYD-113 Web #4/#8 merged; RFC7807 mapping available, actual authenticated forms and visual/axe integration pending.",
     "USYD-112 Web #5/#9/#10 merged typed GET/PATCH and complete contract intake; authenticated browser session/CSRF and full SDK still pending.",
     "USYD-111 Web #7 merged: authenticated role route/session, real screen implementation and visual acceptance pending.",
-    "USYD-77 API #49 merged with green CI; actual staging operator output and restore/rollback remain pending.",
-    "USYD-77 API #50 merged; isolated cookie/CSRF smoke passed, actual staging and recovery acceptance remain pending."
+    "USYD-77 API #49 merged; actual strict deployed contract still fails before first checkpoint despite curl health success.",
+    "USYD-77 API #50 merged and deployed; isolated cookie/CSRF passed, real browser and recovery acceptance pending."
   ],
   "infrastructure": {
     "provisioning": "owner reports Staging URLs, AWS bucket and LiveKit account available",
     "candidate_region": "eu-central-1",
-    "status": "owner-approved region; actual residency, IAM isolation, encryption, deployment and health remain unverified",
+    "status": "actual API deployment, healthy curl and staging synthetic AWS encryption/write/read/cleanup verified by operator; strict Python smoke, object-level IAM/public-block, retention and recovery pending",
     "deployment_responsibility": "owner",
     "staging_api": "https://usayd-api-staging.mavvix.com",
     "staging_web": "https://usayd-web-staging.mavvix.com",
@@ -882,11 +882,11 @@
       "production/"
     ],
     "credential_handling": "rotate disclosed keys; no secret values in repositories or Jira",
-    "owner_setup_attestation": "2026-12-06 owner reconfirms staging server works; no fresh detailed test output",
-    "staging_health_probe": "owner attests working; prior explicit strict HTTP check FAILED; successful rerun not observed",
-    "staging_storage_probe": "operator PASS: staging listing allowed, production/root listing denied; listing-only evidence",
-    "staging_deployed_commit": "38f9048dcd053795c0ed994c9b06899f4f820150",
-    "staging_migrations": "14 Ran per operator output"
+    "owner_setup_attestation": "2026-12-07 operator supplied actual deployed SHA, migrations, CLI dependencies and HTTP/S3 outputs",
+    "staging_health_probe": "2026-12-07 14:47:10 UTC curl AR/EN both HTTP 200 healthy DB/Redis; local Nginx and direct kernel 200 at 14:44:18 UTC; Python readiness and contract still fail before first checkpoint",
+    "staging_storage_probe": "2026-12-07 actual AWS staging listing PASS, production/root listing denied; synthetic object write/read/encryption/cleanup request PASS; object-level cross-prefix/public block/retention remain unverified",
+    "staging_deployed_commit": "0927a2ff6b8625f87a1dce91147da00cf7fc2e45",
+    "staging_migrations": "14/14 Ran per 2026-12-07 operator output"
   },
   "staffing": {
     "confirmed_by_owner": "2026-12-06",
