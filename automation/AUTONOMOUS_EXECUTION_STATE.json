@@ -595,12 +595,19 @@
             47795052108
           ],
           "scope": "automatic staging release verification runbook only; deployment identity of new main unverified; older actual staging SHA 0927a2ff... retained"
+        },
+        {
+          "number": 52,
+          "jira": "USYD-87",
+          "merged": false,
+          "head": "f319d1c2f869b0ddafe0ab2db10584588db3230b",
+          "scope": "GEO review candidate, two public GET proposals and 13 operation classifications, no runtime activation; CI not yet observed, prerequisite USYD-80 and independent technical review pending"
         }
       ]
     },
     "usayd-web": {
-      "status": "USYD-109/110/111/112/113 In Progress; USYD-114 and USYD-117 Done; Web #11 independent authentication approval pending; #12 merged",
-      "main_commit": "f2ce31aa8168f410c00024c425a43eac09680ca4",
+      "status": "Web #12/13/14 merged; USYD-117 Done, USYD-115/514 In Progress; Web #11 independent authentication approval and strict base pending",
+      "main_commit": "3bc6a5b2b0885ff4941b7e5f4edbffeae207d870",
       "pr": {
         "number": 1,
         "url": "https://github.com/mykholy/usayd-web/pull/1",
@@ -784,6 +791,42 @@
             "e2e_job": 146839124385,
             "jira_comment": "10363"
           }
+        },
+        {
+          "number": 13,
+          "jira": "USYD-115",
+          "state": "closed",
+          "merged": true,
+          "head": "77b6a92fffc09286c361a4f5f23fc731b3184e25",
+          "merge_commit": "056916c6eadd602fa329ccba15a8a8599ec3d9f3",
+          "checks": [
+            47888892723,
+            47888892593,
+            47888892698
+          ],
+          "status": "In Progress",
+          "scope": "localized prelaunch SEO, robots/sitemap/canonical candidate, 40 unit and 62 browser tests; public catalogue/search and publication pending; CodeRabbit quota unavailable"
+        },
+        {
+          "number": 14,
+          "jira": "USYD-514",
+          "state": "closed",
+          "merged": true,
+          "head": "776ec957fee188279c5aca1f9a632788f023dcb3",
+          "merge_commit": "3bc6a5b2b0885ff4941b7e5f4edbffeae207d870",
+          "checks": [
+            47892140508,
+            47892140439,
+            47892140855,
+            47892452173
+          ],
+          "status": "In Progress",
+          "scope": "actual responsive AR/EN informational prelaunch home with 40/40 unit, 66/66 Playwright, exact-head CodeRabbit review; catalogue/prices/booking/public activation pending",
+          "evidence": {
+            "unit_job": 146884952024,
+            "e2e_job": 146884951425,
+            "jira_comment": "10367"
+          }
         }
       ]
     },
@@ -899,10 +942,11 @@
     "Owner-approved S00 direction records all closed by explicit scope split (Delivery #10); five linked successor gates USYD-809–813 remain To Do; original specialist acceptance and safe defaults retained.",
     "AWS and LiveKit credentials disclosed to chat require rotation and secure provisioning; no live credential values used or stored in project repositories.",
     "USYD-113 Web #4/#8 merged; RFC7807 mapping available, actual authenticated forms and visual/axe integration pending.",
-    "USYD-112 Web #5/#9/#10 merged; Web #11 exact-head CI and reviews green, independent human authentication approval pending; real authenticated integration/full SDK outstanding.",
+    "USYD-112 Web #11 remains open for independent authentication approval and must be brought up to current main before merge; real authenticated integration/full SDK outstanding.",
     "USYD-111 Web #7 merged: authenticated role route/session, real screen implementation and visual acceptance pending.",
     "USYD-77 API #49 merged; deployed contract 10/10 passes via curl with unchanged validators; urllib client still receives Cloudflare 403.",
-    "USYD-77 API #50 merged and deployed; isolated cookie/CSRF passed, real browser and recovery acceptance pending."
+    "USYD-77 API #50 merged and deployed; isolated cookie/CSRF passed, real browser and recovery acceptance pending.",
+    "USYD-87 GEO contract candidate API #52 open; no approved signed baseline or runtime markets/pricing routes; USYD-406/407 remain pending."
   ],
   "infrastructure": {
     "provisioning": "owner reports Staging URLs, AWS bucket and LiveKit account available",
