@@ -852,9 +852,9 @@
     }
   },
   "blockers": [
-    "USYD-71 actual listing PASS; #48 opt-in object roundtrip now available, real run, cross-prefix object policy, public block, scanner and retention still pending.",
-    "USYD-64 coordinated acceptance checklist merged Delivery #12; owner reports staging works; actual cross-client/rollback evidence incomplete.",
-    "USYD-65 exact 40 CONTENT_REQUIRED slots in 11 screens inventoried in Delivery #12; actual approved assets/rights not supplied.",
+    "USYD-71 actual listing PASS; #48 opt-in object roundtrip now available, real run, cross-prefix object policy, public block, scanner and retention still pending. Carried into active S02.",
+    "USYD-64 coordinated acceptance checklist merged Delivery #12; owner reports staging works; actual cross-client/rollback evidence incomplete. Carried into active S02.",
+    "USYD-65 exact 40 CONTENT_REQUIRED slots in 11 screens inventoried in Delivery #12; actual approved assets/rights not supplied. Carried into active S02.",
     "USYD-77 owner reports staging working, earlier operator output confirms deployed SHA and 14 migrations; strict HTTP rerun evidence and rollback/restore acceptance not supplied.",
     "USYD-78 legal/academic responsibilities assigned by owner on 2026-12-06; finance/security/ops appointments and individual specialist acceptance remain unverified.",
     "USYD-743 PR #40 merged; approved producer artifact, generated SDK, mock server and actual consumer parity remain pending.",
@@ -960,5 +960,64 @@
       "scope": "non-flutter",
       "pr": 40
     }
-  ]
+  ],
+  "actual_board_closeout": {
+    "verified_on": "2026-12-07",
+    "board_id": 1,
+    "sprints": [
+      {
+        "id": 1,
+        "name": "S00 — Foundation & Owner Decisions",
+        "state": "closed",
+        "completed_at": "2026-12-07T14:11:01.279Z",
+        "total": 32,
+        "done": 30,
+        "unfinished": 2,
+        "administrative_start": "2026-12-07T14:10:16.845Z"
+      },
+      {
+        "id": 2,
+        "name": "S01",
+        "state": "closed",
+        "completed_at": "2026-12-07T14:10:16.845Z",
+        "total": 11,
+        "done": 10,
+        "unfinished": 1,
+        "extra_completed_issue": "USYD-746"
+      },
+      {
+        "id": 3,
+        "name": "S02",
+        "state": "active",
+        "total": 47,
+        "done": 32,
+        "in_progress_category": 10,
+        "to_do": 5
+      }
+    ],
+    "carryover": [
+      {
+        "jira": "USYD-64",
+        "from": 1,
+        "to": 3,
+        "status": "In Review",
+        "comment": "10341"
+      },
+      {
+        "jira": "USYD-65",
+        "from": 1,
+        "to": 3,
+        "status": "In Progress",
+        "comment": "10342"
+      },
+      {
+        "jira": "USYD-71",
+        "from": 2,
+        "to": 3,
+        "status": "In Review",
+        "comment": "10343"
+      }
+    ],
+    "note": "Administrative closure explicitly requested by owner. Original planned labels and issue statuses preserved; historical sprint records retain incomplete work. Not 100% completion."
+  }
 }
