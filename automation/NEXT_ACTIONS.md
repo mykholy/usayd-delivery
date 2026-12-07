@@ -58,3 +58,7 @@ API #50 subsequently merged 0927a2ff6b8625f87a1dce91147da00cf7fc2e45 after exact
 
 ## 2026-12-07 — administrative S00/S01 closure
 S00 and S01 are Closed in Jira; actual historical completion 30/32 and 10/11 respectively. USYD-64/65/71 carried to active S02 with unchanged states and planned labels. S02 actual board 32/47 Done. See management/S00_S01_CLOSEOUT_2026-12-07.md for evidence and operator checks. Do not interpret closure as completed acceptance or public launch.
+
+
+## 2026-12-07 — actual staging recovery evidence
+Operator supplied deployed API 0927a2ff6b8625f87a1dce91147da00cf7fc2e45, 14/14 migrations Ran, CLI DB/Redis PASS and active Redis/Nginx. At 14:44:18 UTC public Cloudflare HTTPS, local Nginx HTTPS and Laravel kernel health returned 200 with database/redis connected. At 14:47:10 UTC curl AR/EN returned healthy HTTP 200. Python strict readiness and ten-check contract smoke still FAILED before first checkpoint; client differential not established. AWS staging listing allowed, production/root listing denied, and explicit synthetic object write/read/encryption/cleanup request PASS; earlier cleanup failure not reproduced. No production object accessed; cross-prefix object IAM, bucket public access, scanner freshness, retention and isolated recovery still separate gates. USYD-64/71/77 remain In Review; Jira comments 10354–10356. No changes to AWS or server performed by assistant. Do not weaken readiness or bypass WAF; compare authorized HTTP clients and inspect edge security events if needed.
