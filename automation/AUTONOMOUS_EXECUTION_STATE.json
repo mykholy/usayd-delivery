@@ -10,7 +10,7 @@
   },
   "repositories": {
     "usayd-api": {
-      "main_commit": "0927a2ff6b8625f87a1dce91147da00cf7fc2e45",
+      "main_commit": "d6c06e4b5a522bb61ff82c2f631384d4e4e1a0cb",
       "latest_prs": [
         {
           "number": 18,
@@ -582,12 +582,25 @@
             "session_checkpoints": 10
           },
           "merge_commit": "0927a2ff6b8625f87a1dce91147da00cf7fc2e45"
+        },
+        {
+          "number": 51,
+          "jira": "USYD-77",
+          "merged": true,
+          "head": "29b46ad456a9f398ea7441b040f87acc294d2347",
+          "merge_commit": "d6c06e4b5a522bb61ff82c2f631384d4e4e1a0cb",
+          "checks": [
+            47795052010,
+            47795052126,
+            47795052108
+          ],
+          "scope": "automatic staging release verification runbook only; deployment identity of new main unverified; older actual staging SHA 0927a2ff... retained"
         }
       ]
     },
     "usayd-web": {
-      "status": "USYD-109/110/111/112/113 In Progress; USYD-114 Done; Web #2–#10 merged increments",
-      "main_commit": "76a76a9bcede096ad63217f5694fac3154ae09f6",
+      "status": "USYD-109/110/111/112/113 In Progress; USYD-114 and USYD-117 Done; Web #11 independent authentication approval pending; #12 merged",
+      "main_commit": "f2ce31aa8168f410c00024c425a43eac09680ca4",
       "pr": {
         "number": 1,
         "url": "https://github.com/mykholy/usayd-web/pull/1",
@@ -750,6 +763,27 @@
           ],
           "status": "In Progress",
           "scope": "complete implemented v0.3.0 contract pin, exact SHA256, 19 operations and consumed schema parity; 32/32 Web unit tests; no authenticated browser integration"
+        },
+        {
+          "number": 12,
+          "jira": "USYD-117",
+          "state": "closed",
+          "merged": true,
+          "head": "8545074184e99aa59c28208954c4de61af803af8",
+          "merge_commit": "f2ce31aa8168f410c00024c425a43eac09680ca4",
+          "checks": [
+            47879223552,
+            47879223632,
+            47879223811,
+            47879690229
+          ],
+          "status": "Done",
+          "scope": "responsive data display primitives, 37/37 unit and 60/60 Playwright including eight AR/EN light/dark desktop/mobile axe fixtures; actual product screens separate",
+          "evidence": {
+            "unit_job": 146839125078,
+            "e2e_job": 146839124385,
+            "jira_comment": "10363"
+          }
         }
       ]
     },
@@ -865,7 +899,7 @@
     "Owner-approved S00 direction records all closed by explicit scope split (Delivery #10); five linked successor gates USYD-809–813 remain To Do; original specialist acceptance and safe defaults retained.",
     "AWS and LiveKit credentials disclosed to chat require rotation and secure provisioning; no live credential values used or stored in project repositories.",
     "USYD-113 Web #4/#8 merged; RFC7807 mapping available, actual authenticated forms and visual/axe integration pending.",
-    "USYD-112 Web #5/#9/#10 merged typed GET/PATCH and complete contract intake; authenticated browser session/CSRF and full SDK still pending.",
+    "USYD-112 Web #5/#9/#10 merged; Web #11 exact-head CI and reviews green, independent human authentication approval pending; real authenticated integration/full SDK outstanding.",
     "USYD-111 Web #7 merged: authenticated role route/session, real screen implementation and visual acceptance pending.",
     "USYD-77 API #49 merged; deployed contract 10/10 passes via curl with unchanged validators; urllib client still receives Cloudflare 403.",
     "USYD-77 API #50 merged and deployed; isolated cookie/CSRF passed, real browser and recovery acceptance pending."
@@ -1020,5 +1054,33 @@
       }
     ],
     "note": "Administrative closure explicitly requested by owner. Original planned labels and issue statuses preserved; historical sprint records retain incomplete work. Not 100% completion."
+  },
+  "current_project_snapshot": {
+    "date": "2026-12-07",
+    "jira_query": "project=USYD AND issuetype != Epic",
+    "total": 780,
+    "Done": 79,
+    "In Progress": 23,
+    "In Review": 10,
+    "remaining": 701,
+    "remaining_by_label": {
+      "api": 427,
+      "web": 160,
+      "flutter": 68
+    },
+    "labels_may_overlap": true,
+    "active_s02": {
+      "total": 47,
+      "Done": 32,
+      "in_progress_category": 10,
+      "ToDo": 5
+    },
+    "original_plan": {
+      "candidate_sprints": 91,
+      "original_tasks": 707,
+      "fullstack_points": 1588,
+      "flutter_points": 145
+    },
+    "note": "Jira count snapshot; scope and story point totals differ from current project. No forecast commitment."
   }
 }
