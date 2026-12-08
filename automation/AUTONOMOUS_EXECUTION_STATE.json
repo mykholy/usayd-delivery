@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-06",
+  "updated_date": "2026-12-08",
   "authoritative_snapshot": "automation/LIVE_DELIVERY_STATE.json",
   "scope": "candidate sprint labels S00-S03; Jira statuses read live; Flutter read only",
   "jira": {
@@ -963,15 +963,15 @@
       "all": {
         "total": 10,
         "Done": 5,
-        "In Progress": 5,
-        "In Review": 0,
+        "In Progress": 4,
+        "In Review": 1,
         "To Do": 0
       },
       "non_flutter": {
         "total": 6,
         "Done": 1,
-        "In Progress": 5,
-        "In Review": 0,
+        "In Progress": 4,
+        "In Review": 1,
         "To Do": 0
       },
       "flutter_read_only": {
@@ -1003,7 +1003,8 @@
     "USYD-77 API #50 merged and deployed; isolated cookie/CSRF passed, real browser and recovery acceptance pending.",
     "USYD-87 GEO contract candidate API #52 open; no approved signed baseline or runtime markets/pricing routes; USYD-406/407 remain pending.",
     "USYD-119 immutable staging revision evidence pending; Web #17 verifier merged.",
-    "USYD-528 Web #18 closed login presentation open, credential collection disabled; IAM integration and independent approval outstanding."
+    "USYD-528 closed login improvements Web #23 open; no credentials or runtime activation. Independent IAM and staging acceptance pending.",
+    "USYD-80 API #54 merged; actual main candidate matches Web pinned bytes, durable approved release and actual consumer integration remain open."
   ],
   "infrastructure": {
     "provisioning": "owner reports Staging URLs, AWS bucket and LiveKit account available",
@@ -1034,14 +1035,29 @@
     "specialist_signoff": "No individual specialist approvals verified; see management/OWNER_DECISION_REGISTER_2026-12-06.md"
   },
   "governance": {
-    "verified_date": "2026-12-01",
+    "verified_date": "2026-12-08",
     "repositories": [
       {
         "name": "usayd-api",
         "default_branch": "main",
         "main_exists": true,
         "owner_permission": "admin",
-        "live_rulesets": "owner-confirmed; not directly inspected",
+        "live_rulesets": {
+          "id": 28216518,
+          "required": [
+            "api-quality",
+            "dependency-security",
+            "independent-ai-review"
+          ],
+          "active": true,
+          "strict": true,
+          "require_pr": true,
+          "require_thread_resolution": true,
+          "required_approvals": 0,
+          "bypass_actors": [],
+          "current_user_can_bypass": "never",
+          "verified_date": "2026-12-08"
+        },
         "visibility": "public"
       },
       {
@@ -1049,7 +1065,21 @@
         "default_branch": "main",
         "main_exists": true,
         "owner_permission": "admin",
-        "live_rulesets": "owner-confirmed; not directly inspected",
+        "live_rulesets": {
+          "id": 28216787,
+          "required": [
+            "web-quality",
+            "web-e2e"
+          ],
+          "active": true,
+          "strict": true,
+          "require_pr": true,
+          "require_thread_resolution": true,
+          "required_approvals": 0,
+          "bypass_actors": [],
+          "current_user_can_bypass": "never",
+          "verified_date": "2026-12-08"
+        },
         "visibility": "public"
       },
       {
@@ -1065,7 +1095,20 @@
         "default_branch": "main",
         "main_exists": true,
         "owner_permission": "admin",
-        "live_rulesets": "Active main, visible core settings verified; nested settings collapsed",
+        "live_rulesets": {
+          "id": 28216946,
+          "required": [
+            "delivery-integrity"
+          ],
+          "active": true,
+          "strict": true,
+          "require_pr": true,
+          "require_thread_resolution": true,
+          "required_approvals": 0,
+          "bypass_actors": [],
+          "current_user_can_bypass": "never",
+          "verified_date": "2026-12-08"
+        },
         "visibility": "public"
       }
     ],
@@ -1082,7 +1125,10 @@
       "require_pr": true,
       "require_status_checks": true,
       "block_force_push": true,
-      "nested_settings": "not visible; owner attestation for status checks"
+      "nested_settings": "verified directly: strict delivery-integrity, thread resolution, zero routine approvals, no bypass",
+      "required_checks": [
+        "delivery-integrity"
+      ]
     },
     "engineering_review": "Owner authorized automated engineering review and protected merge without routine human PR approval on 2026-12-01; no external AI required in web review; specialist release approvals unchanged."
   },
@@ -1183,5 +1229,71 @@
       "flutter_points": 145
     },
     "note": "Jira count snapshot; scope and story point totals differ from current project. No forecast commitment."
+  },
+  "dec08_verified_checkpoint": {
+    "date": "2026-12-08",
+    "merges": [
+      {
+        "repo": "usayd-web",
+        "pr": 22,
+        "head": "9c52094cd54204acb6b0881694823fbd9a503d46",
+        "merge": "6233a4f0eefc3c89442343c3b2fae980fecd3586",
+        "ci": 48055027749,
+        "main_ci": 48067655097,
+        "main_ci_status": "success",
+        "jira": "USYD-111"
+      },
+      {
+        "repo": "usayd-api",
+        "pr": 54,
+        "head": "a3b8c1c753dc8892d2ae2113ada57c80a2f60e94",
+        "merge": "82a90fa0a91ed5a2fa7e80c9f02062ff0018f9e8",
+        "ci": 48063167177,
+        "main_ci": 48067668213,
+        "main_ci_status": "success",
+        "jira": "USYD-80"
+      },
+      {
+        "repo": "usayd-web",
+        "pr": 24,
+        "head": "d6522606fea2fa7b09006070b85900beb8125af0",
+        "merge": "28d693d5526a26a472be5d7be1a95ca22890f48d",
+        "ci": 48067957130,
+        "main_ci": 48068846084,
+        "main_ci_status": "not yet confirmed at checkpoint",
+        "jira": "USYD-109"
+      }
+    ],
+    "pending": [
+      {
+        "repo": "usayd-web",
+        "pr": 21,
+        "head": "c33b70c730889f0fcc285fd15c7aff5472b2fb49",
+        "ci": 48069067822,
+        "condition": "fresh full CI/review and protected merge"
+      },
+      {
+        "repo": "usayd-web",
+        "pr": 23,
+        "head": "410b8b4f751969befc3d541d4cdaa95bee680bea",
+        "ci": 48069033795,
+        "condition": "fresh full CI/review; closed UI only"
+      },
+      {
+        "repo": "usayd-web",
+        "pr": 11,
+        "head": "5ec4d08f48dd1728b36cae38b126ee505a290229",
+        "ci": 48069057382,
+        "condition": "independent security approval and real browser/staging acceptance"
+      },
+      {
+        "repo": "usayd-api",
+        "pr": 52,
+        "head": "47f6b9bd774479f14d8bab1a3d41a502e6aa7b94",
+        "ci": 48067953394,
+        "condition": "CI passed; contract/market technical approval and USYD-80 pending"
+      }
+    ],
+    "scope": "Protected engineering merges only; no staging/production deployment verification or Flutter modifications. Existing project-wide Jira snapshot retains its earlier date; S00-S03 refreshed live."
   }
 }

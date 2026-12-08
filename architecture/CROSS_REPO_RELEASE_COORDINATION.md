@@ -130,3 +130,7 @@ Prior to promoting any coordinated release, the following smoke test matrix must
 ## 7. Current verification boundary — 2026-11-27
 
 API PR #38 published a candidate implemented contract (16 operations), with version and SHA256 verified in CI. Consumer N/N-1/N-2, actual mobile releases, live smoke tests and deployment rollback are not verified. No specialist approvers appointed; see [cross-team runbook](CROSS_TEAM_OPERATIONS_RUNBOOK.md). AWS provisioning deferred. Keep USYD-64 In Review pending actual coordination evidence; no Flutter changes.
+
+## 8. Verified contract build checkpoint — 2026-12-08
+
+API #54 merged normally at `82a90fa0a91ed5a2fa7e80c9f02062ff0018f9e8`; [main CI](https://github.com/mykholy/usayd-api/actions/runs/48067668213) passed with 26 contract publication/intake tests and 19 implemented operations. Downloaded [candidate artifact](https://github.com/mykholy/usayd-api/actions/runs/48067668213/artifacts/16171177030) and verified the producer SHA, manifest and SHA256 `e2456841204da8b6158924aa0f840150fd6692e970602978ecf0aba9a3cda067`. Git blob `d3e0e4378a2e74a0708b539a22904c92407dee86` matches the exact Web pinned contract bytes. The artifact expires 2027-01-07; this is a verified CI candidate, not a durable signed release. Actual staged authenticated Web/Flutter consumer tests, release approval, rollback and N/N-1/N-2 evidence remain open. No release or feature activation, no Flutter edit. Keep USYD-64 and USYD-80 In Review.
