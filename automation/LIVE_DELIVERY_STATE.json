@@ -2025,7 +2025,7 @@
       "title": "USYD-T0066: accessible shell skip navigation (USYD-111)",
       "state": "open",
       "merged": false,
-      "head": "6c812c88ed3e3241bc9a788212bdfd4a26e9eff3",
+      "head": "8e98b16bd29c7a6eaaca87e0362d5b090f77e237",
       "merge_commit": null,
       "url": "https://github.com/mykholy/usayd-web/pull/27",
       "jira": "USYD-111"
@@ -2451,9 +2451,9 @@
       {
         "repo": "usayd-web",
         "pr": 27,
-        "head": "6c812c88ed3e3241bc9a788212bdfd4a26e9eff3",
-        "ci": 48168973556,
-        "condition": "Localized skip navigation; quality/independent review passed; E2E pending at checkpoint"
+        "head": "8e98b16bd29c7a6eaaca87e0362d5b090f77e237",
+        "ci": null,
+        "condition": "Theme-aware focus contrast review corrected; fresh CI pending"
       }
     ],
     "scope": "Protected engineering merges only; no staging/production deployment verification or Flutter modifications. Existing project-wide Jira snapshot retains its earlier date; S00-S03 refreshed live.",
