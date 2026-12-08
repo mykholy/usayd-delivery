@@ -1984,6 +1984,26 @@
       "merge_commit": "28d693d5526a26a472be5d7be1a95ca22890f48d",
       "url": "https://github.com/mykholy/usayd-web/pull/24",
       "jira": "USYD-109"
+    },
+    {
+      "number": 25,
+      "title": "USYD-T0064: accessible native radio cards (USYD-109)",
+      "state": "open",
+      "merged": false,
+      "head": "1f4713c79b2487e5a7c29675a52a05d6ec63d3fc",
+      "merge_commit": null,
+      "url": "https://github.com/mykholy/usayd-web/pull/25",
+      "jira": "USYD-109"
+    },
+    {
+      "number": 26,
+      "title": "USYD-T0068: accessible form error focus fallback (USYD-113)",
+      "state": "open",
+      "merged": false,
+      "head": "84e56e8dc454240b24c845909904909eea928e0e",
+      "merge_commit": null,
+      "url": "https://github.com/mykholy/usayd-web/pull/26",
+      "jira": "USYD-113"
     }
   ],
   "api_handoff_prs": [
@@ -2341,8 +2361,9 @@
         "head": "72367375deb85c5ccf92399fd0b00a9ddc569f3a",
         "merge": "49945ecc1e2bdec4dcc9e8e4b99378b3a04fa2b3",
         "ci": 48070001503,
-        "main_ci_status": "pending verification",
-        "jira": "USYD-528"
+        "main_ci_status": "success",
+        "jira": "USYD-528",
+        "main_ci": 48105123767
       }
     ],
     "pending": [
@@ -2350,7 +2371,7 @@
         "repo": "usayd-web",
         "pr": 11,
         "head": "1fbff1f62f03c1417062cab29064dfb6dd97ee71",
-        "ci": null,
+        "ci": 48105266519,
         "condition": "independent security approval and real browser/staging acceptance"
       },
       {
@@ -2359,6 +2380,20 @@
         "head": "47f6b9bd774479f14d8bab1a3d41a502e6aa7b94",
         "ci": 48067953394,
         "condition": "CI passed; contract/market technical approval and USYD-80 pending"
+      },
+      {
+        "repo": "usayd-web",
+        "pr": 25,
+        "head": "1f4713c79b2487e5a7c29675a52a05d6ec63d3fc",
+        "ci": 48137191336,
+        "condition": "React JSX fixture and missing H1 corrected after failing E2E; exact-head independent review and quality gate passed; Web CI pending at checkpoint"
+      },
+      {
+        "repo": "usayd-web",
+        "pr": 26,
+        "head": "84e56e8dc454240b24c845909904909eea928e0e",
+        "ci": 48137040812,
+        "condition": "Form error focus and safe summary fallback; independent review and quality gate passed; Web CI pending at checkpoint"
       }
     ],
     "scope": "Protected engineering merges only; no staging/production deployment verification or Flutter modifications. Existing project-wide Jira snapshot retains its earlier date; S00-S03 refreshed live."
