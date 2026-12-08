@@ -1258,7 +1258,7 @@
     "USYD-77 API #50 merged and deployed; isolated cookie/CSRF passed, real browser and recovery acceptance pending.",
     "USYD-87 GEO contract candidate API #52 open; no approved signed baseline or runtime markets/pricing routes; USYD-406/407 remain pending.",
     "USYD-119 immutable staging revision evidence pending; Web #17 verifier merged.",
-    "USYD-528 closed login improvements Web #23 open; no credentials or runtime activation. Independent IAM and staging acceptance pending.",
+    "USYD-528 closed login improvements Web #23 merged; no credentials or runtime activation. Independent IAM and staging acceptance pending.",
     "USYD-80 API #54 merged; actual main candidate matches Web pinned bytes, durable approved release and actual consumer integration remain open."
   ],
   "infrastructure": {
@@ -1910,7 +1910,7 @@
       "title": "USYD-T0067: browser cookie session and CSRF transport (USYD-112)",
       "state": "open",
       "merged": false,
-      "head": "031755c601cf344fbc338aa0ee743d4ac3ae460b",
+      "head": "1fbff1f62f03c1417062cab29064dfb6dd97ee71",
       "merge_commit": null,
       "url": "https://github.com/mykholy/usayd-web/pull/11",
       "jira": "USYD-112"
@@ -1963,12 +1963,17 @@
     {
       "number": 23,
       "title": "USYD-T0493: compact premium closed login experience (USYD-528)",
-      "state": "open",
-      "merged": false,
+      "state": "closed",
+      "merged": true,
       "head": "72367375deb85c5ccf92399fd0b00a9ddc569f3a",
-      "merge_commit": null,
+      "merge_commit": "49945ecc1e2bdec4dcc9e8e4b99378b3a04fa2b3",
       "url": "https://github.com/mykholy/usayd-web/pull/23",
-      "jira": "USYD-528"
+      "jira": "USYD-528",
+      "checks": [
+        48070001503,
+        48070001510,
+        48070001584
+      ]
     },
     {
       "number": 24,
@@ -2153,12 +2158,17 @@
       "jira": "USYD-87",
       "merged": false,
       "head": "47f6b9bd774479f14d8bab1a3d41a502e6aa7b94",
-      "scope": "GEO review candidate with three review fixes, 6 structural readback checks passed, no observed workflow on current head, no approved baseline/runtime activation",
+      "scope": "GEO review candidate; exact head 47f6b9bd774479f14d8bab1a3d41a502e6aa7b94 passed API CI 48067953394, security 48067953433 and independent review 48067953374. USYD-80, independent technical/market approval and runtime activation remain pending.",
       "title": "USYD-T0041: GEO market and pricing contract review candidate (USYD-87)",
       "state": "open",
       "merge_commit": null,
       "url": "https://github.com/mykholy/usayd-api/pull/52",
-      "checkpoint_note": "Head refreshed from live GitHub; older evidence retained in historical notes."
+      "checkpoint_note": "Head refreshed from live GitHub; older evidence retained in historical notes.",
+      "checks": [
+        48067953394,
+        48067953433,
+        48067953374
+      ]
     },
     {
       "number": 53,
@@ -2281,7 +2291,7 @@
     },
     "note": "Jira count snapshot; scope and story point totals differ from current project. No forecast commitment."
   },
-  "web_main": "f044fa6590bc2a8e22d9d92c34d1c8e91928963d",
+  "web_main": "49945ecc1e2bdec4dcc9e8e4b99378b3a04fa2b3",
   "dec08_verified_checkpoint": {
     "date": "2026-12-08",
     "merges": [
@@ -2322,23 +2332,25 @@
         "merge": "f044fa6590bc2a8e22d9d92c34d1c8e91928963d",
         "ci": 48069067822,
         "main_ci": 48069864023,
-        "main_ci_status": "in_progress at checkpoint",
+        "main_ci_status": "success",
         "jira": "USYD-514"
+      },
+      {
+        "repo": "usayd-web",
+        "pr": 23,
+        "head": "72367375deb85c5ccf92399fd0b00a9ddc569f3a",
+        "merge": "49945ecc1e2bdec4dcc9e8e4b99378b3a04fa2b3",
+        "ci": 48070001503,
+        "main_ci_status": "pending verification",
+        "jira": "USYD-528"
       }
     ],
     "pending": [
       {
         "repo": "usayd-web",
-        "pr": 23,
-        "head": "72367375deb85c5ccf92399fd0b00a9ddc569f3a",
-        "ci": 48070001503,
-        "condition": "fresh full CI/review; closed UI only"
-      },
-      {
-        "repo": "usayd-web",
         "pr": 11,
-        "head": "031755c601cf344fbc338aa0ee743d4ac3ae460b",
-        "ci": 48070011459,
+        "head": "1fbff1f62f03c1417062cab29064dfb6dd97ee71",
+        "ci": null,
         "condition": "independent security approval and real browser/staging acceptance"
       },
       {

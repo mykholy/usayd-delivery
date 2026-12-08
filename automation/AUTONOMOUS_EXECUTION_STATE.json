@@ -1003,7 +1003,7 @@
     "USYD-77 API #50 merged and deployed; isolated cookie/CSRF passed, real browser and recovery acceptance pending.",
     "USYD-87 GEO contract candidate API #52 open; no approved signed baseline or runtime markets/pricing routes; USYD-406/407 remain pending.",
     "USYD-119 immutable staging revision evidence pending; Web #17 verifier merged.",
-    "USYD-528 closed login improvements Web #23 open; no credentials or runtime activation. Independent IAM and staging acceptance pending.",
+    "USYD-528 closed login improvements Web #23 merged; no credentials or runtime activation. Independent IAM and staging acceptance pending.",
     "USYD-80 API #54 merged; actual main candidate matches Web pinned bytes, durable approved release and actual consumer integration remain open."
   ],
   "infrastructure": {
@@ -1270,23 +1270,25 @@
         "merge": "f044fa6590bc2a8e22d9d92c34d1c8e91928963d",
         "ci": 48069067822,
         "main_ci": 48069864023,
-        "main_ci_status": "in_progress at checkpoint",
+        "main_ci_status": "success",
         "jira": "USYD-514"
+      },
+      {
+        "repo": "usayd-web",
+        "pr": 23,
+        "head": "72367375deb85c5ccf92399fd0b00a9ddc569f3a",
+        "merge": "49945ecc1e2bdec4dcc9e8e4b99378b3a04fa2b3",
+        "ci": 48070001503,
+        "main_ci_status": "pending verification",
+        "jira": "USYD-528"
       }
     ],
     "pending": [
       {
         "repo": "usayd-web",
-        "pr": 23,
-        "head": "72367375deb85c5ccf92399fd0b00a9ddc569f3a",
-        "ci": 48070001503,
-        "condition": "fresh full CI/review; closed UI only"
-      },
-      {
-        "repo": "usayd-web",
         "pr": 11,
-        "head": "031755c601cf344fbc338aa0ee743d4ac3ae460b",
-        "ci": 48070011459,
+        "head": "1fbff1f62f03c1417062cab29064dfb6dd97ee71",
+        "ci": null,
         "condition": "independent security approval and real browser/staging acceptance"
       },
       {
