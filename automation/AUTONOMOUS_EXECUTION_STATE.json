@@ -1260,30 +1260,33 @@
         "merge": "28d693d5526a26a472be5d7be1a95ca22890f48d",
         "ci": 48067957130,
         "main_ci": 48068846084,
-        "main_ci_status": "not yet confirmed at checkpoint",
+        "main_ci_status": "success",
         "jira": "USYD-109"
+      },
+      {
+        "repo": "usayd-web",
+        "pr": 21,
+        "head": "c33b70c730889f0fcc285fd15c7aff5472b2fb49",
+        "merge": "f044fa6590bc2a8e22d9d92c34d1c8e91928963d",
+        "ci": 48069067822,
+        "main_ci": 48069864023,
+        "main_ci_status": "in_progress at checkpoint",
+        "jira": "USYD-514"
       }
     ],
     "pending": [
       {
         "repo": "usayd-web",
-        "pr": 21,
-        "head": "c33b70c730889f0fcc285fd15c7aff5472b2fb49",
-        "ci": 48069067822,
-        "condition": "fresh full CI/review and protected merge"
-      },
-      {
-        "repo": "usayd-web",
         "pr": 23,
-        "head": "410b8b4f751969befc3d541d4cdaa95bee680bea",
-        "ci": 48069033795,
+        "head": "72367375deb85c5ccf92399fd0b00a9ddc569f3a",
+        "ci": 48070001503,
         "condition": "fresh full CI/review; closed UI only"
       },
       {
         "repo": "usayd-web",
         "pr": 11,
-        "head": "5ec4d08f48dd1728b36cae38b126ee505a290229",
-        "ci": 48069057382,
+        "head": "031755c601cf344fbc338aa0ee743d4ac3ae460b",
+        "ci": 48070011459,
         "condition": "independent security approval and real browser/staging acceptance"
       },
       {
