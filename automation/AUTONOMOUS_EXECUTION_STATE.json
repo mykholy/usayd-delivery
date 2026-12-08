@@ -1282,15 +1282,25 @@
         "main_ci_status": "success",
         "jira": "USYD-528",
         "main_ci": 48105123767
+      },
+      {
+        "repo": "usayd-web",
+        "pr": 25,
+        "head": "1f4713c79b2487e5a7c29675a52a05d6ec63d3fc",
+        "merge": "3582e0d7a530fcbcb30657d7adcf45c7f0282549",
+        "ci": 48137191336,
+        "main_ci": 48154854326,
+        "main_ci_status": "success",
+        "jira": "USYD-109"
       }
     ],
     "pending": [
       {
         "repo": "usayd-web",
         "pr": 11,
-        "head": "1fbff1f62f03c1417062cab29064dfb6dd97ee71",
-        "ci": 48105266519,
-        "condition": "independent security approval and real browser/staging acceptance"
+        "head": "30c5afcd5d337cb5ec34ed1ab06b70afceafbbe9",
+        "ci": 48154989256,
+        "condition": "CI passed; independent security approval and actual staging browser acceptance required"
       },
       {
         "repo": "usayd-api",
@@ -1301,17 +1311,17 @@
       },
       {
         "repo": "usayd-web",
-        "pr": 25,
-        "head": "1f4713c79b2487e5a7c29675a52a05d6ec63d3fc",
-        "ci": 48137191336,
-        "condition": "React JSX fixture and missing H1 corrected after failing E2E; exact-head independent review and quality gate passed; Web CI pending at checkpoint"
+        "pr": 26,
+        "head": "1d7b3980bf6699c577f2aac501d2f6d7a0813eef",
+        "ci": 48156276476,
+        "condition": "Review finding fixed; independent review and quality checks passed, E2E pending at checkpoint"
       },
       {
-        "repo": "usayd-web",
-        "pr": 26,
-        "head": "84e56e8dc454240b24c845909904909eea928e0e",
-        "ci": 48137040812,
-        "condition": "Form error focus and safe summary fallback; independent review and quality gate passed; Web CI pending at checkpoint"
+        "repo": "usayd-api",
+        "pr": 55,
+        "head": "120a42a9625c924524b4b1653121f2ce38f43b7a",
+        "ci": 48156017987,
+        "condition": "API CI/security/independent review passed; proposal only, USYD-80 and technical/market/academic approval pending"
       }
     ],
     "scope": "Protected engineering merges only; no staging/production deployment verification or Flutter modifications. Existing project-wide Jira snapshot retains its earlier date; S00-S03 refreshed live."

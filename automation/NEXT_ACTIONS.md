@@ -92,3 +92,7 @@ Later 2026-12-08: Web #23 merged at 49945ecc1e2bdec4dcc9e8e4b99378b3a04fa2b3 aft
 
 ## 2026-12-08 — form quality checkpoint
 Web #23 main CI 48105123767 passed. Web #25 fixture JSX corrected at d773900; 114 browser cases passed, eight new fixture cases failed only the missing page H1 axe rule. Corrected at 1f4713c7; fresh CI 48137191336 pending. Web #26 focus fallback created at 84e56e8; fresh CI 48137040812 pending. Independent review and quality gate passed on both current heads. USYD-80 remains In Review, blocking CURR USYD-89 and dependent USYD-344/345. No live catalogue or auth activation. Jira comments 10435–10438. No Flutter changes; prior sprint status snapshot remains historical.
+
+
+## 2026-12-08 — radio cards merge and CURR candidate
+Web #25 merged at 3582e0d7a530fcbcb30657d7adcf45c7f0282549; exact CI 48137191336 and main CI 48154854326 passed. Delivery #25 merged 45fb47a0dd5aa1a9858243abbb92248354247394, main CI 48154868069 passed. Web #11 synchronized 30c5afc; CI 48154989256 passed, security/staging approval still pending. Web #26 synchronized and green at cf8690f6, then corrected focus-stealing review finding; new head 1d7b398, E2E pending. API #55 at 120a42a9 prepared CURR public list/detail proposal and nine-operation register, three static tests; API CI 48156017987, independent review and security passed; technical/academic/GEO/USYD-80 approvals pending. No API activation, production change or Flutter modifications. Jira 10439–10443.
