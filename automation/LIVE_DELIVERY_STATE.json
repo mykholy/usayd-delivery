@@ -1910,7 +1910,7 @@
       "title": "USYD-T0067: browser cookie session and CSRF transport (USYD-112)",
       "state": "open",
       "merged": false,
-      "head": "1fbff1f62f03c1417062cab29064dfb6dd97ee71",
+      "head": "30c5afcd5d337cb5ec34ed1ab06b70afceafbbe9",
       "merge_commit": null,
       "url": "https://github.com/mykholy/usayd-web/pull/11",
       "jira": "USYD-112"
@@ -1988,19 +1988,24 @@
     {
       "number": 25,
       "title": "USYD-T0064: accessible native radio cards (USYD-109)",
-      "state": "open",
-      "merged": false,
+      "state": "closed",
+      "merged": true,
       "head": "1f4713c79b2487e5a7c29675a52a05d6ec63d3fc",
-      "merge_commit": null,
+      "merge_commit": "3582e0d7a530fcbcb30657d7adcf45c7f0282549",
       "url": "https://github.com/mykholy/usayd-web/pull/25",
-      "jira": "USYD-109"
+      "jira": "USYD-109",
+      "checks": [
+        48137191336,
+        48137191314,
+        48137191513
+      ]
     },
     {
       "number": 26,
       "title": "USYD-T0068: accessible form error focus fallback (USYD-113)",
       "state": "open",
       "merged": false,
-      "head": "84e56e8dc454240b24c845909904909eea928e0e",
+      "head": "1d7b3980bf6699c577f2aac501d2f6d7a0813eef",
       "merge_commit": null,
       "url": "https://github.com/mykholy/usayd-web/pull/26",
       "jira": "USYD-113"
@@ -2209,6 +2214,21 @@
       "merge_commit": "82a90fa0a91ed5a2fa7e80c9f02062ff0018f9e8",
       "url": "https://github.com/mykholy/usayd-api/pull/54",
       "jira": "USYD-80"
+    },
+    {
+      "number": 55,
+      "title": "USYD-T0043: CURR public catalogue review candidate (USYD-89)",
+      "state": "open",
+      "merged": false,
+      "head": "120a42a9625c924524b4b1653121f2ce38f43b7a",
+      "url": "https://github.com/mykholy/usayd-api/pull/55",
+      "jira": "USYD-89",
+      "checks": [
+        48156017987,
+        48156017926,
+        48156017891
+      ],
+      "scope": "Review candidate only, two public read contracts and nine-operation register; no runtime activation."
     }
   ],
   "producer_contract_build_candidate": {
@@ -2311,7 +2331,7 @@
     },
     "note": "Jira count snapshot; scope and story point totals differ from current project. No forecast commitment."
   },
-  "web_main": "49945ecc1e2bdec4dcc9e8e4b99378b3a04fa2b3",
+  "web_main": "3582e0d7a530fcbcb30657d7adcf45c7f0282549",
   "dec08_verified_checkpoint": {
     "date": "2026-12-08",
     "merges": [
@@ -2364,15 +2384,25 @@
         "main_ci_status": "success",
         "jira": "USYD-528",
         "main_ci": 48105123767
+      },
+      {
+        "repo": "usayd-web",
+        "pr": 25,
+        "head": "1f4713c79b2487e5a7c29675a52a05d6ec63d3fc",
+        "merge": "3582e0d7a530fcbcb30657d7adcf45c7f0282549",
+        "ci": 48137191336,
+        "main_ci": 48154854326,
+        "main_ci_status": "success",
+        "jira": "USYD-109"
       }
     ],
     "pending": [
       {
         "repo": "usayd-web",
         "pr": 11,
-        "head": "1fbff1f62f03c1417062cab29064dfb6dd97ee71",
-        "ci": 48105266519,
-        "condition": "independent security approval and real browser/staging acceptance"
+        "head": "30c5afcd5d337cb5ec34ed1ab06b70afceafbbe9",
+        "ci": 48154989256,
+        "condition": "CI passed; independent security approval and actual staging browser acceptance required"
       },
       {
         "repo": "usayd-api",
@@ -2383,17 +2413,17 @@
       },
       {
         "repo": "usayd-web",
-        "pr": 25,
-        "head": "1f4713c79b2487e5a7c29675a52a05d6ec63d3fc",
-        "ci": 48137191336,
-        "condition": "React JSX fixture and missing H1 corrected after failing E2E; exact-head independent review and quality gate passed; Web CI pending at checkpoint"
+        "pr": 26,
+        "head": "1d7b3980bf6699c577f2aac501d2f6d7a0813eef",
+        "ci": 48156276476,
+        "condition": "Review finding fixed; independent review and quality checks passed, E2E pending at checkpoint"
       },
       {
-        "repo": "usayd-web",
-        "pr": 26,
-        "head": "84e56e8dc454240b24c845909904909eea928e0e",
-        "ci": 48137040812,
-        "condition": "Form error focus and safe summary fallback; independent review and quality gate passed; Web CI pending at checkpoint"
+        "repo": "usayd-api",
+        "pr": 55,
+        "head": "120a42a9625c924524b4b1653121f2ce38f43b7a",
+        "ci": 48156017987,
+        "condition": "API CI/security/independent review passed; proposal only, USYD-80 and technical/market/academic approval pending"
       }
     ],
     "scope": "Protected engineering merges only; no staging/production deployment verification or Flutter modifications. Existing project-wide Jira snapshot retains its earlier date; S00-S03 refreshed live."
