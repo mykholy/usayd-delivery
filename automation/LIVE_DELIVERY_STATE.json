@@ -1246,10 +1246,13 @@
     "Owner-approved S00 direction records all closed by explicit scope split (Delivery #10); five linked successor gates USYD-809–813 remain To Do; original specialist acceptance and safe defaults retained.",
     "AWS and LiveKit credentials disclosed to chat require rotation and secure provisioning; no live credential values used or stored in project repositories.",
     "USYD-113 Web #4/#8 merged; RFC7807 mapping available, actual authenticated forms and visual/axe integration pending.",
-    "USYD-112 Web #5/#9/#10 merged; Web #11 exact-head CI and reviews green, independent human authentication approval pending; real authenticated integration/full SDK outstanding.",
+    "USYD-112 Web #11 remains open for independent authentication approval and must be brought up to current main before merge; real authenticated integration/full SDK outstanding.",
     "USYD-111 Web #7 merged: authenticated role route/session, real screen implementation and visual acceptance pending.",
     "USYD-77 API #49 merged; deployed contract 10/10 passes via curl with unchanged validators; urllib client still receives Cloudflare 403.",
-    "USYD-77 API #50 merged and deployed; isolated cookie/CSRF passed, real browser and recovery acceptance pending."
+    "USYD-77 API #50 merged and deployed; isolated cookie/CSRF passed, real browser and recovery acceptance pending.",
+    "USYD-87 GEO contract candidate API #52 open; no approved signed baseline or runtime markets/pricing routes; USYD-406/407 remain pending.",
+    "USYD-119 immutable staging revision evidence pending; Web #17 verifier merged.",
+    "USYD-528 Web #18 closed login presentation open, credential collection disabled; IAM integration and independent approval outstanding."
   ],
   "infrastructure": {
     "provisioning": "owner reports Staging URLs, AWS bucket and LiveKit account available",
@@ -1755,6 +1758,97 @@
         "e2e_job": 146839124385,
         "jira_comment": "10363"
       }
+    },
+    {
+      "number": 13,
+      "jira": "USYD-115",
+      "state": "closed",
+      "merged": true,
+      "head": "77b6a92fffc09286c361a4f5f23fc731b3184e25",
+      "merge_commit": "056916c6eadd602fa329ccba15a8a8599ec3d9f3",
+      "checks": [
+        47888892723,
+        47888892593,
+        47888892698
+      ],
+      "status": "In Progress",
+      "scope": "localized prelaunch SEO, robots/sitemap/canonical candidate, 40 unit and 62 browser tests; public catalogue/search and publication pending; CodeRabbit quota unavailable"
+    },
+    {
+      "number": 14,
+      "jira": "USYD-514",
+      "state": "closed",
+      "merged": true,
+      "head": "776ec957fee188279c5aca1f9a632788f023dcb3",
+      "merge_commit": "3bc6a5b2b0885ff4941b7e5f4edbffeae207d870",
+      "checks": [
+        47892140508,
+        47892140439,
+        47892140855,
+        47892452173
+      ],
+      "status": "In Progress",
+      "scope": "actual responsive AR/EN informational prelaunch home with 40/40 unit, 66/66 Playwright, exact-head CodeRabbit review; catalogue/prices/booking/public activation pending",
+      "evidence": {
+        "unit_job": 146884952024,
+        "e2e_job": 146884951425,
+        "jira_comment": "10367"
+      }
+    },
+    {
+      "number": 15,
+      "jira": "USYD-515",
+      "state": "closed",
+      "merged": true,
+      "head": "9ef55705ea5efa327f850cb845dd89fa6af2ecf8",
+      "merge_commit": "c75dabd165989755da4538c0a1ca29614dc8aa87",
+      "checks": [
+        47902764248,
+        47902764395,
+        47902764422
+      ],
+      "status": "In Progress",
+      "scope": "planned programs route, 40 unit/74 browser tests; catalogue pending; CodeRabbit quota unavailable"
+    },
+    {
+      "number": 16,
+      "jira": "USYD-516",
+      "state": "closed",
+      "merged": true,
+      "head": "7f3a1de085925a798b52fa05c28755157244690d",
+      "merge_commit": "fd7ff74057090ded6d3e991a01ff24c40c92eef4",
+      "checks": [
+        47918298623,
+        47918298606,
+        47918635818,
+        47920581350
+      ],
+      "status": "In Progress",
+      "scope": "three prelaunch detail routes; 40 unit/82 browser tests, exact head CodeRabbit; actual market/catalogue/price pending"
+    },
+    {
+      "number": 17,
+      "jira": "USYD-119",
+      "state": "closed",
+      "merged": true,
+      "head": "e47f1412962e1e1ef60b421b38bc4d8ff58d13aa",
+      "merge_commit": "980774f7e65913803c4566e30175325f506f9183",
+      "checks": [
+        47929064879,
+        47929064858,
+        47929065455
+      ],
+      "status": "In Progress",
+      "scope": "read-only seven-route verifier, 43 unit/82 browser tests; immutable deployed revision pending; CodeRabbit quota unavailable"
+    },
+    {
+      "number": 18,
+      "jira": "USYD-528",
+      "state": "open",
+      "merged": false,
+      "head": "225323a4edfccef83dfb0c9b06d3572879062768",
+      "status": "In Progress",
+      "scope": "closed login presentation; no credential input/session/submit; CI and independent review pending"
     }
   ],
   "api_handoff_prs": [
@@ -1923,6 +2017,13 @@
         47795052108
       ],
       "scope": "automatic staging release verification runbook only; deployment identity of new main unverified; older actual staging SHA 0927a2ff... retained"
+    },
+    {
+      "number": 52,
+      "jira": "USYD-87",
+      "merged": false,
+      "head": "18d924196fbc0608c1e140c2f66b50b54cac623f",
+      "scope": "GEO review candidate with three review fixes, 6 structural readback checks passed, no observed workflow on current head, no approved baseline/runtime activation"
     }
   ],
   "producer_contract_build_candidate": {
