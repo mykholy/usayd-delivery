@@ -109,3 +109,7 @@ Verified live Jira: 79/780 non-Epic Done; API/Web-labelled 15/602 Done; 29 launc
 Target Dec 31: aim for closed-gate premium public preview first; adult-only limited pilot only with real IAM, approved market/catalogue, profile/teacher/booking, safe lesson workflow and applicable legal, storage, support, recovery and release gates. Paid checkout, minors, LiveKit recording, AI, full library and GCC expansion excluded unless independently approved and accepted. No production or Flutter edits. See management/DECEMBER_LAUNCH_TARGET_2026-12-07.md; milestones are conditional, not commitments.
 
 Web #27 follow-up: theme-aware focus contrast finding fixed at 8e98b16; fresh CI pending. Previous head evidence remains historical.
+
+
+## 9 Dec core journey — second batch
+API #57/#59 and Web #29 merged; exact heads and current main recorded in `dec09_core_journey` in both live overlays. New API #61 quote arithmetic, Web #33 agenda, Web #34 quote review opened as drafts; USYD-411/537/632 moved to In Progress, comments 10471–10475. Remaining candidates require current-base checks and approval boundaries. No live end-to-end acceptance. The older S00–S03 scoped snapshot is unchanged; core journey tickets are recorded separately.

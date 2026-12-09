@@ -27,3 +27,7 @@ API #60 USYD-361 added explicit server-configured join window, no authorization 
 
 ## Milestone checkpoints (targets, not commitments)
 Day 1–2 contract/identity/market and review candidates; day 2–4 actual schema/service and HTTP slice after approvals, UI components in parallel; day 4–5 integrated payment/hold/schedule and verified teacher assignment; day 5–6 join and report; day 7 full deployed E2E, security, rollback and go/no-go. Evidence required for actual payment, real schedule, meeting and teacher report. If gates remain pending, report precisely which steps work and which do not.
+
+
+## 9 Dec core journey — second batch
+API #57/#59 and Web #29 merged; exact heads and current main recorded in `dec09_core_journey` in both live overlays. New API #61 quote arithmetic, Web #33 agenda, Web #34 quote review opened as drafts; USYD-411/537/632 moved to In Progress, comments 10471–10475. Remaining candidates require current-base checks and approval boundaries. No live end-to-end acceptance. The older S00–S03 scoped snapshot is unchanged; core journey tickets are recorded separately.
