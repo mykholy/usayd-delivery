@@ -34,3 +34,7 @@ API #57/#59 and Web #29 merged; exact heads and current main recorded in `dec09_
 
 
 9 Dec later checkpoint: API #60 join timing and Web #33 schedule agenda also merged after exact-head green CI; current API main 443aded and Web main efe6b43, post-merge runs 48316756802 / 48316774292 in progress. API #61 and #58 previously green; require current-base CI. Web #34 155 passed/1 existing document-title failure; unchanged rerun requested. Jira comments 10476–10481. Scope remains components and domain rules, no real paid flow, meeting or report proven.
+
+
+## 9 Dec application integration batch
+Web #30 and #31 merged normally (1c86a2a, 00900c4), required checks green; last Web main CI in progress, API main 443aded CI/security green. API #62–66 created as draft Application queries/actions (scope, booking transaction port, report writer), all five API CI/security/independent green including booking fix b0de20b. No actual database adapter, HTTP route, transactional MySQL test or production activation. Web #35 stacked on #11 adds interactive login and own profile verification, unmounted; lint corrected a74d444, governance denies non-main target, retarget after independent IAM approval. Web #32/34 resynchronized; fresh CI required. Five Jira transitioned In Progress, comments 10482–10496. Hourly automation prompt updated toward Dec16 stretch end-to-end and independent batches, not guaranteed. Dec 9 core overlay updated separately from original scoped foundation. Remaining actual release gates unchanged.
