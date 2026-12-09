@@ -1,3 +1,9 @@
+# 9 Dec owner-prioritized execution — week-one core journey
+
+Read [WEEK_ONE_CORE_LAUNCH_2026-12-09.md](../management/WEEK_ONE_CORE_LAUNCH_2026-12-09.md) first for current priorities. Target Dec 16 (stretch); actual subscription, schedule, secure meeting, teacher report, learner report. Preserve existing source, dependencies, and gates. Select independent concrete slices in batches; do not inflate PR count with empty branches. Draft candidates before dependencies may be reviewed, but no unapproved schema/route/activation. API #57–60 and Web #29–32 created and linked to Jira (10462–10470). Initial six CI passed; remaining checks pending. Existing hourly workflow should use this priority when reading repository instructions. No Flutter changes.
+
+---
+
 # Next actions — verified 2026-12-04
 
 Source: [LIVE_DELIVERY_STATE.json](LIVE_DELIVERY_STATE.json). Candidate S00–S03 remain incomplete.
