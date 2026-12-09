@@ -1292,15 +1292,25 @@
         "main_ci": 48154854326,
         "main_ci_status": "success",
         "jira": "USYD-109"
+      },
+      {
+        "repo": "usayd-web",
+        "pr": 26,
+        "head": "1d7b3980bf6699c577f2aac501d2f6d7a0813eef",
+        "merge": "8cddb2481a2ddcf24e94a3dea3164479a8941cf3",
+        "ci": 48156276476,
+        "main_ci": 48168373439,
+        "main_ci_status": "success",
+        "jira": "USYD-113"
       }
     ],
     "pending": [
       {
         "repo": "usayd-web",
         "pr": 11,
-        "head": "30c5afcd5d337cb5ec34ed1ab06b70afceafbbe9",
-        "ci": 48154989256,
-        "condition": "CI passed; independent security approval and actual staging browser acceptance required"
+        "head": "929f6abce3518fe1630dd0bcef55f42e0f7dbf3e",
+        "ci": 48168787765,
+        "condition": "Exact-head CI passed; independent security approval and staging browser acceptance pending"
       },
       {
         "repo": "usayd-api",
@@ -1310,20 +1320,75 @@
         "condition": "CI passed; contract/market technical approval and USYD-80 pending"
       },
       {
-        "repo": "usayd-web",
-        "pr": 26,
-        "head": "1d7b3980bf6699c577f2aac501d2f6d7a0813eef",
-        "ci": 48156276476,
-        "condition": "Review finding fixed; independent review and quality checks passed, E2E pending at checkpoint"
-      },
-      {
         "repo": "usayd-api",
         "pr": 55,
-        "head": "120a42a9625c924524b4b1653121f2ce38f43b7a",
-        "ci": 48156017987,
-        "condition": "API CI/security/independent review passed; proposal only, USYD-80 and technical/market/academic approval pending"
+        "head": "f10654087a20e3d7fa322cc41491e55b6240da73",
+        "ci": 48168690244,
+        "condition": "Four review findings corrected; CI/security/independent review passed. Technical/academic/GEO and USYD-80 approvals pending"
+      },
+      {
+        "repo": "usayd-web",
+        "pr": 27,
+        "head": "8e98b16bd29c7a6eaaca87e0362d5b090f77e237",
+        "ci": null,
+        "condition": "Theme-aware focus contrast review corrected; fresh CI pending"
       }
     ],
-    "scope": "Protected engineering merges only; no staging/production deployment verification or Flutter modifications. Existing project-wide Jira snapshot retains its earlier date; S00-S03 refreshed live."
+    "scope": "Protected engineering merges only; no staging/production deployment verification or Flutter modifications. Existing project-wide Jira snapshot retains its earlier date; S00-S03 refreshed live.",
+    "launch_readiness": {
+      "date": "2026-12-08",
+      "jira_non_epic": {
+        "total": 780,
+        "done": 79,
+        "remaining": 701
+      },
+      "web_or_api": {
+        "total": 602,
+        "done": 15,
+        "remaining": 587
+      },
+      "critical_filter": {
+        "label": "launch-dec2026-critical",
+        "total": 29,
+        "Done": 0,
+        "In Review": 5,
+        "In Progress": 10,
+        "To Do": 14,
+        "note": "Before cycle 9 progress/15 todo; USYD-89 transition confirmed."
+      },
+      "active_sprint": {
+        "total": 48,
+        "Done": 32,
+        "In Review": 7,
+        "In Progress": 4,
+        "To Do": 5
+      },
+      "candidate_foundation": {
+        "S00": [
+          30,
+          32
+        ],
+        "S01": [
+          9,
+          10
+        ],
+        "S02": [
+          7,
+          10
+        ],
+        "S03": [
+          5,
+          10
+        ]
+      },
+      "target": "2026-12-31 Cairo; controlled adult pilot conditional on actual acceptance, no guaranteed paid release",
+      "jira_comments": [
+        10444,
+        10445,
+        10446,
+        10447,
+        10448
+      ]
+    }
   }
 }
