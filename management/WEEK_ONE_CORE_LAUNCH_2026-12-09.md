@@ -31,3 +31,6 @@ Day 1–2 contract/identity/market and review candidates; day 2–4 actual schem
 
 ## 9 Dec core journey — second batch
 API #57/#59 and Web #29 merged; exact heads and current main recorded in `dec09_core_journey` in both live overlays. New API #61 quote arithmetic, Web #33 agenda, Web #34 quote review opened as drafts; USYD-411/537/632 moved to In Progress, comments 10471–10475. Remaining candidates require current-base checks and approval boundaries. No live end-to-end acceptance. The older S00–S03 scoped snapshot is unchanged; core journey tickets are recorded separately.
+
+
+9 Dec later checkpoint: API #60 join timing and Web #33 schedule agenda also merged after exact-head green CI; current API main 443aded and Web main efe6b43, post-merge runs 48316756802 / 48316774292 in progress. API #61 and #58 previously green; require current-base CI. Web #34 155 passed/1 existing document-title failure; unchanged rerun requested. Jira comments 10476–10481. Scope remains components and domain rules, no real paid flow, meeting or report proven.

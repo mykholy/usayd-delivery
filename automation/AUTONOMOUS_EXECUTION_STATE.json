@@ -10,7 +10,7 @@
   },
   "repositories": {
     "usayd-api": {
-      "main_commit": "68e7106b94f7cf49bc3464188db97af519b62c50",
+      "main_commit": "443aded90ab603dcd402b0a70c5d099b5611bb5c",
       "latest_prs": [
         {
           "number": 18,
@@ -607,7 +607,7 @@
     },
     "usayd-web": {
       "status": "Web #15/16/17 merged; #18 closed login visual open, #11 independent IAM approval pending; catalogue and deployment acceptance remain outstanding",
-      "main_commit": "b61bf0186188ce24e4a4051419a4c0a8689eaf0f",
+      "main_commit": "efe6b43adcaa8fb7a3be19639744ae6de7540a12",
       "pr": {
         "number": 1,
         "url": "https://github.com/mykholy/usayd-web/pull/1",
@@ -1395,8 +1395,8 @@
     "date": "2026-12-09",
     "scope": "Separate core journey overlay outside S00-S03; not a completed release or revised foundation sprint count.",
     "target": "2026-12-16 stretch; 2026-12-31 fallback, conditional on actual approvals and E2E",
-    "api_main": "68e7106b94f7cf49bc3464188db97af519b62c50",
-    "web_main": "b61bf0186188ce24e4a4051419a4c0a8689eaf0f",
+    "api_main": "443aded90ab603dcd402b0a70c5d099b5611bb5c",
+    "web_main": "efe6b43adcaa8fb7a3be19639744ae6de7540a12",
     "prs": [
       {
         "repo": "usayd-api",
@@ -1438,61 +1438,61 @@
         "repo": "usayd-api",
         "number": 58,
         "jira": "USYD-99",
-        "head": "a6565fca19cb0d98df42378592da88d6e97bd5bc",
+        "head": "dacdc2a2372853f543c7e18dc06cede8e2b4fc30",
         "merged": false,
         "merge_commit": null,
         "scope": "Subscription lifecycle",
         "url": "https://github.com/mykholy/usayd-api/pull/58",
         "jira_status": "In Progress",
-        "evidence": "Previous exact-head checks green; rebase may be required; not merged"
+        "evidence": "Exact-head required checks passed at previous base; resynchronize to current main before merge"
       },
       {
         "repo": "usayd-api",
         "number": 60,
         "jira": "USYD-361",
-        "head": "acba25fd62d85f40b230a27cdcb5be12ffe947be",
-        "merged": false,
-        "merge_commit": null,
+        "head": "bc1d383dd87b2326697e5738c0f3fece1bb98495",
+        "merged": true,
+        "merge_commit": "443aded90ab603dcd402b0a70c5d099b5611bb5c",
         "scope": "Join window",
         "url": "https://github.com/mykholy/usayd-api/pull/60",
         "jira_status": "In Progress",
-        "evidence": "Previous exact-head checks green; rebase may be required; not merged"
+        "evidence": "Exact-head required checks passed; normal protected merge confirmed; post-merge CI pending at checkpoint"
       },
       {
         "repo": "usayd-web",
         "number": 30,
         "jira": "USYD-539",
-        "head": "748286336c3039c8ac78c03dfa9195d730ad87e3",
+        "head": "416a3e0263a9658b73ad1a8969019d3fc9d7dd31",
         "merged": false,
         "merge_commit": null,
         "scope": "Lesson detail",
         "url": "https://github.com/mykholy/usayd-web/pull/30",
         "jira_status": "In Progress",
-        "evidence": "Previous exact-head checks green; rebase may be required; not merged"
+        "evidence": "Quality/independent passed; fresh E2E pending at previous base; resynchronize to current main before merge"
       },
       {
         "repo": "usayd-web",
         "number": 31,
         "jira": "USYD-574",
-        "head": "1f578db2c08ae54eb78caeaad90bc6fb6db1130f",
+        "head": "7e21f62923a6ebffaf0969ba2ad829605e57bcd9",
         "merged": false,
         "merge_commit": null,
         "scope": "Teacher report fields",
         "url": "https://github.com/mykholy/usayd-web/pull/31",
         "jira_status": "In Progress",
-        "evidence": "Previous exact-head checks green; rebase may be required; not merged"
+        "evidence": "Quality/independent passed; fresh E2E pending at previous base; resynchronize to current main before merge"
       },
       {
         "repo": "usayd-web",
         "number": 32,
         "jira": "USYD-541",
-        "head": "928b0e210b48bf593eb5e6a0d169533a05ac7520",
+        "head": "e630893f4774eb50f7e325cd9a6ac018e14c0042",
         "merged": false,
         "merge_commit": null,
         "scope": "Learner report",
         "url": "https://github.com/mykholy/usayd-web/pull/32",
         "jira_status": "In Progress",
-        "evidence": "Previous exact-head checks green; rebase may be required; not merged"
+        "evidence": "Quality/independent passed; fresh E2E pending at previous base; resynchronize to current main before merge"
       },
       {
         "repo": "usayd-api",
@@ -1504,19 +1504,19 @@
         "scope": "Quote arithmetic",
         "url": "https://github.com/mykholy/usayd-api/pull/61",
         "jira_status": "In Progress",
-        "evidence": "New draft; CI not yet verified"
+        "evidence": "Exact-head required checks passed at previous base; resynchronize to current main before merge"
       },
       {
         "repo": "usayd-web",
         "number": 33,
         "jira": "USYD-537",
         "head": "89622d66d4903a5508670a21da5e1d25a46af54f",
-        "merged": false,
-        "merge_commit": null,
+        "merged": true,
+        "merge_commit": "efe6b43adcaa8fb7a3be19639744ae6de7540a12",
         "scope": "Lesson agenda",
         "url": "https://github.com/mykholy/usayd-web/pull/33",
         "jira_status": "In Progress",
-        "evidence": "New draft; CI not yet verified"
+        "evidence": "Exact-head required checks passed; normal protected merge confirmed; post-merge CI pending at checkpoint"
       },
       {
         "repo": "usayd-web",
@@ -1528,7 +1528,7 @@
         "scope": "Checkout review",
         "url": "https://github.com/mykholy/usayd-web/pull/34",
         "jira_status": "In Progress",
-        "evidence": "New draft; CI not yet verified"
+        "evidence": "155 browser tests passed, one existing public-navigation document-title assertion failed; unchanged rerun in progress; draft"
       }
     ],
     "jira_comments": [
@@ -1545,7 +1545,13 @@
       10472,
       10473,
       10474,
-      10475
+      10475,
+      10476,
+      10477,
+      10478,
+      10479,
+      10480,
+      10481
     ],
     "other_verified_merges": [
       {
@@ -1570,6 +1576,38 @@
       "Legal market/commercial/merchant/provider approval",
       "Real persistent booking, entitlement, lesson and report APIs; deployed E2E"
     ],
-    "note": "Do not treat candidate components or domain unit tests as runtime proof. Existing Dec 8 checkpoint historical."
+    "note": "Do not treat candidate components or domain unit tests as runtime proof. Existing Dec 8 checkpoint historical.",
+    "main_ci": [
+      {
+        "repo": "usayd-api",
+        "run": 48316756802,
+        "status": "in_progress"
+      },
+      {
+        "repo": "usayd-web",
+        "run": 48316774292,
+        "status": "in_progress"
+      }
+    ],
+    "additional_pending": [
+      {
+        "repo": "usayd-api",
+        "number": 52,
+        "head": "34b0271c93c394581eb258d4ec26129a6e7094df",
+        "condition": "approval pending; base refresh needed"
+      },
+      {
+        "repo": "usayd-api",
+        "number": 55,
+        "head": "f2024fa9728eaaea6a05333ca617a2fa308303de",
+        "condition": "approval pending; base refresh needed"
+      },
+      {
+        "repo": "usayd-web",
+        "number": 11,
+        "head": "ef17fe68e888971bee47ad082a31947aadb6df1e",
+        "condition": "security and actual staging acceptance pending; base refresh needed"
+      }
+    ]
   }
 }
