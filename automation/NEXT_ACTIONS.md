@@ -1,3 +1,9 @@
+# 9 Dec owner-prioritized execution — week-one core journey
+
+Read [WEEK_ONE_CORE_LAUNCH_2026-12-09.md](../management/WEEK_ONE_CORE_LAUNCH_2026-12-09.md) first for current priorities. Target Dec 16 (stretch); actual subscription, schedule, secure meeting, teacher report, learner report. Preserve existing source, dependencies, and gates. Select independent concrete slices in batches; do not inflate PR count with empty branches. Draft candidates before dependencies may be reviewed, but no unapproved schema/route/activation. API #57–60 and Web #29–32 created and linked to Jira (10462–10470). Initial six CI passed; remaining checks pending. Existing hourly workflow should use this priority when reading repository instructions. No Flutter changes.
+
+---
+
 # Next actions — verified 2026-12-04
 
 Source: [LIVE_DELIVERY_STATE.json](LIVE_DELIVERY_STATE.json). Candidate S00–S03 remain incomplete.
@@ -103,3 +109,14 @@ Verified live Jira: 79/780 non-Epic Done; API/Web-labelled 15/602 Done; 29 launc
 Target Dec 31: aim for closed-gate premium public preview first; adult-only limited pilot only with real IAM, approved market/catalogue, profile/teacher/booking, safe lesson workflow and applicable legal, storage, support, recovery and release gates. Paid checkout, minors, LiveKit recording, AI, full library and GCC expansion excluded unless independently approved and accepted. No production or Flutter edits. See management/DECEMBER_LAUNCH_TARGET_2026-12-07.md; milestones are conditional, not commitments.
 
 Web #27 follow-up: theme-aware focus contrast finding fixed at 8e98b16; fresh CI pending. Previous head evidence remains historical.
+
+
+## 9 Dec core journey — second batch
+API #57/#59 and Web #29 merged; exact heads and current main recorded in `dec09_core_journey` in both live overlays. New API #61 quote arithmetic, Web #33 agenda, Web #34 quote review opened as drafts; USYD-411/537/632 moved to In Progress, comments 10471–10475. Remaining candidates require current-base checks and approval boundaries. No live end-to-end acceptance. The older S00–S03 scoped snapshot is unchanged; core journey tickets are recorded separately.
+
+
+9 Dec later checkpoint: API #60 join timing and Web #33 schedule agenda also merged after exact-head green CI; current API main 443aded and Web main efe6b43, post-merge runs 48316756802 / 48316774292 in progress. API #61 and #58 previously green; require current-base CI. Web #34 155 passed/1 existing document-title failure; unchanged rerun requested. Jira comments 10476–10481. Scope remains components and domain rules, no real paid flow, meeting or report proven.
+
+
+## 9 Dec application integration batch
+Web #30 and #31 merged normally (1c86a2a, 00900c4), required checks green; last Web main CI in progress, API main 443aded CI/security green. API #62–66 created as draft Application queries/actions (scope, booking transaction port, report writer), all five API CI/security/independent green including booking fix b0de20b. No actual database adapter, HTTP route, transactional MySQL test or production activation. Web #35 stacked on #11 adds interactive login and own profile verification, unmounted; lint corrected a74d444, governance denies non-main target, retarget after independent IAM approval. Web #32/34 resynchronized; fresh CI required. Five Jira transitioned In Progress, comments 10482–10496. Hourly automation prompt updated toward Dec16 stretch end-to-end and independent batches, not guaranteed. Dec 9 core overlay updated separately from original scoped foundation. Remaining actual release gates unchanged.
