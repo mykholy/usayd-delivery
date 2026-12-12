@@ -22,10 +22,11 @@ Use an isolated disposable environment with synthetic data only. Record the oper
 
 | Rehearsal | Evidence required |
 |---|---|
-| Data restore | Backup or fixture identifier and recovery point, disposable target confirmation, start/end time, restoration exit result, and a sanitized invariant or checksum proving the recovered data is usable. Include an object round trip only if private objects are in scope. |
+| Data restore (backup proof) | Protected reference to an artifact produced by the relevant approved backup process, its recovery point, disposable target confirmation, start/end time, restore exit result, and a sanitized invariant or checksum proving the recovered data is usable. The process may back up an isolated synthetic source; no production data is needed. Include an object round trip only if private objects are in scope. |
+| Fixture-only practice | Record whether the operator completed the steps using a seeded fixture that did not go through the backup process. Mark backup proof Not run, even when the practice succeeds. |
 | Application rollback | Candidate artifact, prior artifact actually selected, schema and worker compatibility result, restoration duration, and smoke after the switch back. No reverse migration without its own tested data-preservation and approval. |
 | Recovery limits | Owner-approved RPO/RTO and measured outcome, or record Not set. No rehearsal can be called accepted against targets that were not set. |
-| Failure handling | Stop reason, failed checkpoint and owner of the next action. A backup existing without a restore, or a previous SHA listed without switching back, is Not run rather than Pass. |
+| Failure handling | Stop reason, failed checkpoint and owner of the next action. A backup existing without a restore, a fixture-only practice, or a previous SHA listed without switching back is not evidence that the relevant gate passed. |
 
 Keep logs, signed URLs, credentials, account data and receipts out of GitHub and Jira comments. Link only a protected, sanitized evidence record where the operator and checker are authorized to see it.
 
