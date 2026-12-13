@@ -28,6 +28,8 @@ Follow [API release protocol](https://github.com/mykholy/usayd-api/blob/main/doc
 
 ## Governance and evidence checklist
 
+Capture staging identity and the separate restore and rollback proofs in the [staging operational evidence record](STAGING_OPERATIONAL_EVIDENCE.md). An empty record is not acceptance.
+
 See [repository governance checklist](REPOSITORY_GOVERNANCE_EVIDENCE.md) for required protection settings. Live GitHub and Jira evidence supersedes stale reports. Update overlay after every verified PR, keep source unchanged. Report failed or unavailable CI explicitly. Required independent approval is not inferred from automated checks.
 
 Validation of this overlay must include preflight and live-overlay verifier. No production operation is executed by these checks. Delivery CI failure/no steps is still an external blocker; cross-team acceptance must not be marked Done on documentation alone.

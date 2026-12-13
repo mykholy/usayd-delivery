@@ -1696,5 +1696,29 @@
         "condition": "security and actual staging acceptance pending; base refresh needed"
       }
     ]
+  },
+  "dec13_core_journey_checkpoint": {
+    "checked_at": "2026-12-13T09:09:23Z",
+    "web_smoke": "8/8; public closed preview only, deployed SHA unverified",
+    "api_smoke": "GET /api/v1/health returned healthy; deployed SHA unverified",
+    "web_merge": {
+      "pr": 36,
+      "jira": "USYD-119",
+      "sha": "f4796ec2d3fccd9c7436771f69905651b2603b98",
+      "ci": "https://github.com/mykholy/usayd-web/actions/runs/49003386490",
+      "evidence": "Post-merge CI passed; not real auth"
+    },
+    "delivery_merge": {
+      "pr": 29,
+      "jira": "USYD-78",
+      "sha": "fb3e219101b184580587e4c926bfd0787bb11371",
+      "ci": "https://github.com/mykholy/usayd-delivery/actions/runs/49003392142",
+      "evidence": "Post-merge CI passed; no recovery rehearsal or named sign-off"
+    },
+    "booking": {
+      "contract": "USYD-92 In Progress; review decisions in comment 10516",
+      "availability": "USYD-415 To Do; no approved contract or runtime route",
+      "web": "Web #37 green draft, isolated time selection only"
+    }
   }
 }
