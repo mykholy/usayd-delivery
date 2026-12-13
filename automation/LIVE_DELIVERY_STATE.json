@@ -2842,5 +2842,85 @@
       "availability": "USYD-415 To Do; no approved contract or runtime route",
       "web": "Web #37 green draft, isolated time selection only"
     }
+  },
+  "dec13_report_booking_followup": {
+    "date": "2026-12-13",
+    "scope": "Core journey only; original S00–S03 snapshot unchanged",
+    "api_report": {
+      "jira": "USYD-363",
+      "pr": 64,
+      "head": "f334bf980830dde138a2ee852ef982071b318424",
+      "base": "ffe9379746eea3c01ce1c5b841bc2f0fc31a6af1",
+      "commits": [
+        "8cdc00c78faec68f7357ca324545ecefc769ade2",
+        "ba05b11df1b1f78478af1e8b1e6c6591b00543a7"
+      ],
+      "checks": {
+        "api_ci": {
+          "run": 49113318353,
+          "status": "success"
+        },
+        "security": {
+          "run": 49113318234,
+          "status": "success"
+        },
+        "independent_review": {
+          "run": 49113318233,
+          "status": "success"
+        }
+      },
+      "evidence": "Reject blank lesson identifiers; regression coverage for cross-lesson mismatch, invalid actor and blank identifier. Application query only; no HTTP or persistent adapter proof. Remains draft/In Progress.",
+      "jira_comment": 10550
+    },
+    "web_booking": {
+      "jira": "USYD-538",
+      "pr": 37,
+      "head": "43c1741116e704235b21b9e6a23a8126e91b7686",
+      "base": "f4796ec2d3fccd9c7436771f69905651b2603b98",
+      "checks": {
+        "web_ci": {
+          "run": 49113319996,
+          "status": "in_progress"
+        },
+        "independent_review": {
+          "run": 49113320019,
+          "status": "success"
+        },
+        "quality": {
+          "run": 49113320021,
+          "status": "success"
+        }
+      },
+      "evidence": "Current-base synchronization; original four files retained. Presentation only, no availability or hold runtime. Remains draft/In Progress.",
+      "jira_comment": 10551
+    },
+    "api_schedule": {
+      "jira": "USYD-357",
+      "pr": 63,
+      "head": "d066406c2c23631065d93a2437756db13efe825d",
+      "checks": {
+        "api_ci": {
+          "run": 48957218405,
+          "status": "success"
+        },
+        "security": {
+          "run": 48957218390,
+          "status": "success"
+        },
+        "independent_review": {
+          "run": 48957218408,
+          "status": "success"
+        }
+      },
+      "evidence": "Current-base checks green. Independent technical/security approval and runtime persistence/HTTP acceptance still required."
+    },
+    "gates": [
+      "USYD-80 contract acceptance",
+      "USYD-92/415 availability contract and persistence",
+      "IAM independent security and authenticated runtime",
+      "Approved merchant/payment provider and webhook",
+      "Persistent booking/lesson/report APIs and deployed E2E"
+    ],
+    "note": "No production activation, no Flutter changes, no release acceptance or Jira closure."
   }
 }
