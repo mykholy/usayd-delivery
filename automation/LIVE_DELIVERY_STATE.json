@@ -2922,5 +2922,83 @@
       "Persistent booking/lesson/report APIs and deployed E2E"
     ],
     "note": "No production activation, no Flutter changes, no release acceptance or Jira closure."
+  },
+  "dec13_core_followup": {
+    "date": "2026-12-13",
+    "scope": "Core journey checkpoint; no change to original foundation sprint totals.",
+    "jira": {
+      "non_epic_total": 780,
+      "done": 97,
+      "remaining": 683,
+      "critical_before_this_cycle": {
+        "total": 29,
+        "To Do": 12,
+        "In Progress": 12,
+        "In Review": 5
+      },
+      "comments": [
+        10553,
+        10554,
+        10555,
+        10556,
+        10557,
+        10558,
+        10559
+      ]
+    },
+    "api": {
+      "main": "95d7e5093fd24e7735b2124016db04532fde9ae1",
+      "quote": {
+        "pr": 61,
+        "head": "78f7319ce38fc43fdc085368f497c009df93b767",
+        "merged": true,
+        "main_ci": 49123055439,
+        "security": 49123055421,
+        "status": "success"
+      },
+      "subscriptions": {
+        "pr": 62,
+        "head": "31687b7bfec11f4fc959e3175dc32a008da89d5c",
+        "api_ci": 49123441415,
+        "security": 49123441410,
+        "independent": 49123441433,
+        "status": "success",
+        "scope": "draft application query"
+      },
+      "availability": {
+        "pr": 70,
+        "head": "024635accf6cd7b0cc10e8a6b570327fe8d3706e",
+        "jira": "USYD-415",
+        "jira_status": "In Progress",
+        "api_ci": 49123665214,
+        "status": "in_progress",
+        "scope": "draft application query; no live route"
+      }
+    },
+    "web": {
+      "main": "b0d479484b3494b4366a542d668338a95f442f5d",
+      "booking": {
+        "pr": 37,
+        "head": "43c1741116e704235b21b9e6a23a8126e91b7686",
+        "merged": true,
+        "pr_ci": 49113319996,
+        "status": "success",
+        "main_ci_status": "not yet verified",
+        "scope": "presentation only"
+      }
+    },
+    "delivery": {
+      "merged_pr": 30,
+      "main": "4c6c5da56b6ecef2a11ec3f2cd4e1d24c57e1388",
+      "main_ci": 49123062798,
+      "status": "success"
+    },
+    "gates": [
+      "USYD-80/84/112 approved contracts and real browser authentication",
+      "USYD-92/99 persistence and real booking/payment",
+      "USYD-809/811/812/813 owner/specialist approvals",
+      "Deployed authenticated end-to-end acceptance"
+    ],
+    "note": "Batch synchronization exceeded Code Mode call limit; no claim that remaining branches are synchronized. No Flutter, deployment or production activation."
   }
 }
