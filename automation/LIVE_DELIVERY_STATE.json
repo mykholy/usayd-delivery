@@ -3000,5 +3000,33 @@
       "Deployed authenticated end-to-end acceptance"
     ],
     "note": "Batch synchronization exceeded Code Mode call limit; no claim that remaining branches are synchronized. No Flutter, deployment or production activation."
+  },
+  "dec14_consumer_availability_followup": {
+    "date": "2026-12-14",
+    "scope": "Core journey only; preserve foundation and historical counts.",
+    "api": {
+      "consumer_docs": {
+        "pr": 71,
+        "head": "3f23879e79b7b93870a6f116c25b4b99f1bb4eb2",
+        "jira": "USYD-743",
+        "comment": 10561,
+        "checks": "queued at observation",
+        "evidence": "19 operations/17 paths guide, link existing seven-request mobile Postman and isolated HTTP smoke; no SDK acceptance"
+      },
+      "availability": {
+        "pr": 70,
+        "head": "266ba55c99dec942a62cea9e6fe787d498139a7f",
+        "jira": "USYD-415",
+        "comment": 10562,
+        "checks": "queued at observation",
+        "evidence": "Five additional unit regression cases for scoped bounded reads; no HTTP/persistence or runtime acceptance"
+      }
+    },
+    "gates": [
+      "USYD-80/92 independent contract approval",
+      "Persistent booking/payment/lesson/report adapters and HTTP integration",
+      "Approved provider/market and authenticated end-to-end staging acceptance"
+    ],
+    "note": "No runtime activation, deployment, Flutter changes, or new Jira closure."
   }
 }
