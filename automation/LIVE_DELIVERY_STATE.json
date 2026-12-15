@@ -3028,5 +3028,142 @@
       "Approved provider/market and authenticated end-to-end staging acceptance"
     ],
     "note": "No runtime activation, deployment, Flutter changes, or new Jira closure."
+  },
+  "dec15_verified_launch_checkpoint": {
+    "date": "2026-12-15",
+    "scope": "Live Jira and GitHub verification, not deployed runtime acceptance; historical foundation snapshots preserved.",
+    "jira": {
+      "total": 813,
+      "done": 97,
+      "in_progress_category": 49,
+      "to_do": 667,
+      "critical_label": {
+        "total": 29,
+        "done": 0,
+        "in_progress": 12,
+        "in_review": 5,
+        "to_do": 12
+      },
+      "planned_sprints": {
+        "S00": {
+          "done": 30,
+          "total": 32
+        },
+        "S01": {
+          "done": 9,
+          "total": 10
+        },
+        "S02": {
+          "done": 7,
+          "total": 10
+        },
+        "S03": {
+          "done": 5,
+          "total": 10
+        }
+      },
+      "comments": [
+        10587,
+        10588,
+        10589
+      ]
+    },
+    "api": {
+      "main": "2ff1b1abb9a6a6fb582c245dd4425e14a9035f0b",
+      "merged": [
+        {
+          "pr": 67,
+          "head": "cd2b9bfe3e5c071f8955ad7eeb6f37e3f05f24b3",
+          "ci": [
+            49540135713,
+            49540135923,
+            49540135709
+          ],
+          "scope": "Dev dependency update; runtime packages unchanged except published-time metadata; composer plugin-api metadata changed, no plugins present"
+        }
+      ],
+      "post_merge": {
+        "api_ci": {
+          "run": 49572117921,
+          "status": "in_progress"
+        },
+        "security": {
+          "run": 49572117676,
+          "status": "success"
+        }
+      },
+      "open_prs": 10,
+      "replay_fix": {
+        "pr": 73,
+        "head": "b359bd32a0b9f10062aeb203607d6bba1a9a9263",
+        "api_ci": {
+          "run": 49572260911,
+          "status": "in_progress"
+        },
+        "security": {
+          "run": 49572260897,
+          "status": "success"
+        },
+        "review": {
+          "run": 49572262743,
+          "status": "success"
+        },
+        "approval": "independent replay/security acceptance pending"
+      },
+      "availability": {
+        "pr": 70,
+        "head": "02adb68e9c27d33de3e88cee47b5a38c3eabb0fc",
+        "checks": [
+          49540223870,
+          49540223859,
+          49540223890
+        ],
+        "status": "success on previous base; fresh base required",
+        "scope": "draft application query only"
+      }
+    },
+    "web": {
+      "open_prs": 3,
+      "session": {
+        "pr": 11,
+        "head": "6080378c0f77760ff17d2b56313cc2108992d4f2",
+        "checks": [
+          49377364775,
+          49377364381,
+          49377364610
+        ],
+        "status": "success; independent IAM acceptance pending"
+      },
+      "checkout": {
+        "pr": 34,
+        "head": "3a5f9c4cc7b7f2e122088b6b605b153d761d7926",
+        "checks": [
+          49400317983,
+          49400317872,
+          49400317871
+        ],
+        "status": "success; unmounted"
+      },
+      "login": {
+        "pr": 35,
+        "head": "3168665887a39a4aedaf87e960ccfd7e128c5571",
+        "web_ci": 49533640430,
+        "review": 49533640435,
+        "scope_gate": 49533640364,
+        "scope_gate_status": "failure: stacked target is not main"
+      }
+    },
+    "flutter": {
+      "open_prs": 9,
+      "scope": "read only"
+    },
+    "gates": [
+      "USYD-80/84/112 approved contract and browser authentication",
+      "USYD-87/89/90 market, catalogue and teachers",
+      "USYD-92/99 booking and payment contracts; real persistence and HTTP integration",
+      "USYD-809/811/812/813 owner and specialist approval",
+      "Actual staging authenticated end-to-end acceptance"
+    ],
+    "note": "No production deployment, Flutter mutation or new Jira closure. Counts are not MVP readiness percentage."
   }
 }
