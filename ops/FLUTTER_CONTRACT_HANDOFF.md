@@ -2,7 +2,7 @@
 
 **Updated:** `2026-12-27`  
 **Audience:** Mobile owner (`mykholy/usayd-flutter`, read-only from full-stack operator; **zero Flutter code changes made**)  
-**Authoritative live runtime contract on `main`:** `mykholy/usayd-api` @ `7e2d5f1` — [`docs/api/implemented.openapi.json`](../../usayd-api/docs/api/implemented.openapi.json) **`0.5.0`** (`27` paths, `31` operations; CI run `52096024087` `success`).
+**Authoritative live runtime contract on `main`:** `mykholy/usayd-api` @ `7e2d5f1` — [`docs/api/implemented.openapi.json`](https://github.com/mykholy/usayd-api/blob/7e2d5f1/docs/api/implemented.openapi.json) **`0.5.0`** (`27` paths, `31` operations; CI run `52096024087` `success`).
 
 > **Contract governance rule:** Generate and wire mobile HTTP clients **only** from `implemented.openapi.json` (`0.5.0` currently on `main`). Planned/candidate endpoints listed in Section 3 (`0.8.0` target delta) are **NOT** yet merged on `main` and must remain behind fixtures/feature flags until promoted to `implemented.openapi.json`.
 

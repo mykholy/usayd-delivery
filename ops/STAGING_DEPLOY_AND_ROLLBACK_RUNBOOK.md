@@ -101,21 +101,35 @@ php artisan queue:restart
 
 ### Create Encrypted-Ready Logical Backup
 ```bash
-BACKUP_FILE="/tmp/usayd_staging_$(date -u +%Y%m%dT%H%M%SZ).sql"
-mysqldump --single-transaction --routines --triggers --set-gtid-purged=OFF \
-  --databases "${DB_DATABASE}" > "${BACKUP_FILE}"
+set -euo pipefail
+BACKUP_DIR="${BACKUP_DIR:-$HOME/usayd-backups}"; mkdir -p "${BACKUP_DIR}"; chmod 700 "${BACKUP_DIR}"
+BACKUP_FILE="${BACKUP_DIR}/usayd_staging_$(date -u +%Y%m%dT%H%M%SZ).sql"
+if ! mysqldump --single-transaction --routines --triggers --set-gtid-purged=OFF \
+  --databases "${DB_DATABASE}" > "${BACKUP_FILE}"; then
+  rm -f "${BACKUP_FILE}"; echo "mysqldump failed; no backup produced" >&2; exit 1
+fi
+[ -s "${BACKUP_FILE}" ] || { echo "empty backup" >&2; exit 1; }
 sha256sum "${BACKUP_FILE}"
 ```
-Move backup immediately to approved encrypted private backup storage with configured retention; delete local `/tmp` copy afterward.
+Copy the backup to approved encrypted private backup storage with configured retention. Keep the local copy until the restore verification below succeeds, then delete it.
 
 ### Verify Restore into a Separate Disposable Database (Never Overwrite Live DB)
 ```bash
+set -euo pipefail
 RESTORE_DB="${DB_DATABASE}_restore_verify"
 mysql -e "DROP DATABASE IF EXISTS \`${RESTORE_DB}\`; CREATE DATABASE \`${RESTORE_DB}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
-sed "s/\`${DB_DATABASE}\`/\`${RESTORE_DB}\`/g" "${BACKUP_FILE}" | mysql
-# Compare table count, trigger count, and row counts, then drop immediately:
-mysql -e "DROP DATABASE IF EXISTS \`${RESTORE_DB}\`;"
-rm -f "${BACKUP_FILE}"
+# Only rewrite the DB identifiers emitted by mysqldump (CREATE DATABASE / USE lines), never row data.
+sed -E "s/^(CREATE DATABASE .*\`)${DB_DATABASE}(\`)/\1${RESTORE_DB}\2/; s/^USE \`${DB_DATABASE}\`;/USE \`${RESTORE_DB}\`;/" "${BACKUP_FILE}" | mysql
+for DB in "${DB_DATABASE}" "${RESTORE_DB}"; do
+  echo "== ${DB}"
+  mysql -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='${DB}'; SELECT COUNT(*) FROM information_schema.triggers WHERE trigger_schema='${DB}';"
+done
+# Compare per-table row counts above (operator must confirm they match) BEFORE cleanup.
+read -r -p "Counts match? Type yes to drop restore DB and delete local backup: " OK
+if [ "${OK}" = "yes" ]; then
+  mysql -e "DROP DATABASE IF EXISTS \`${RESTORE_DB}\`;"
+  rm -f "${BACKUP_FILE}"
+fi
 ```
 
 ---

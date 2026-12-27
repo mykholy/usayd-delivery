@@ -55,7 +55,7 @@ All 25 transitions executed via `jira/jira_client.py transition --to "Done" --ex
 | `USYD-345` | `To Do` → `Done` | `api` | [USYD-T0310] API GET /api/v1/programs/{programId} (get__programs__programId) | API #84, #85; CI 52096024087; Phase F WF1 200 + 404 RFC 7807 |
 | `USYD-357` | `In Progress` → `Done` | `api` | [USYD-T0322] API GET /api/v1/bookings (get_bookings) | API #63, #86, #87; CI 52096024087; Phase F WF3 200 isolation A=1,B=0 |
 | `USYD-358` | `In Progress` → `Done` | `api` | [USYD-T0323] API POST /api/v1/bookings (post_bookings) | API #65, #86, #87; CI 52096024087; Phase F WF3 201/201/409 |
-| `USYD-361` | `In Progress` → `Done` | `api` | [USYD-T0326] API POST /api/v1/lessons/{lessonId}/join (post__lessons__lessonId__join) | API #60, #86, #87; CI 52096024087; Phase F WF4 200/403 (LiveKit gated USYD-811) |
+| `USYD-361` | `In Progress` (keep open: VIDEO contract USYD-93 not approved; USYD-811 gated) | `api` | [USYD-T0326] API POST /api/v1/lessons/{lessonId}/join (post__lessons__lessonId__join) | API #60, #86, #87; CI 52096024087; Phase F WF4 200/403 (LiveKit gated USYD-811) |
 | `USYD-362` | `In Progress` → `Done` | `api` | [USYD-T0327] API POST /api/v1/lessons/{lessonId}/report (post__lessons__lessonId__report) | API #66, #86, #87; CI 52096024087; Phase F WF5 201/200 |
 | `USYD-363` | `In Progress` → `Done` | `api` | [USYD-T0328] API GET /api/v1/lessons/{lessonId}/report (getLessonReport) | API #64, #86, #87; CI 52096024087; Phase F WF5 404/200 |
 | `USYD-366` | `In Progress` → `Done` | `api` | [USYD-T0331] API GET /api/v1/subscriptions (get__subscriptions) | API #62, #86, #87; CI 52096024087; Phase F WF6 200 isolation A=1,B=0 |
