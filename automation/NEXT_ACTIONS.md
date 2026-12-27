@@ -142,3 +142,21 @@ API #61 merged at `95d7e50` and main CI/security passed. Web #37 merged at `b0d4
 2. **Owner Approvals:** Review and sign off `USYD-809..813`, `USYD-65`, and VIDEO contract `USYD-93`.
 3. **Optional Follow-up Engineering (Non-Blocking):** Alias exact legacy paths for `USYD-348` (`PUT /teachers/me/availability`), `USYD-367` (`POST /payments/checkout`), and `USYD-482` (bulk `POST /me/notifications/read`).
 4. **Live Revisions at Checkpoint:** API `f65338e4e12fabffc17c94c0f875136d04e7a5f7` (OpenAPI `0.10.0`), Web `2ae0d7ba7777b09f349a4540cfcf4d53ff9339b9`.
+
+---
+
+## Final Operator & Owner Actions (2026-12-27T16:28Z — Current Checkpoint)
+
+1. **URGENT — Rotate Exposed Credentials:** Rotate AWS IAM keys (`usayd-staging-s3`, `usayd-production-s3`) and LiveKit Cloud API key/secret previously shared in chat plaintext. Store replacements exclusively in Forge secret store; never put production AWS keys on staging.
+2. **Forge Staging API (`3538206` — `a863e26350b9cebe1d0ce8b0319ef90600c9208f`):**
+   - Add Forge scheduler cron: `* * * * * cd /home/forge/usayd-api-staging.mavvix.com && php artisan schedule:run >> /dev/null 2>&1` (PR `#96` tasks now registered).
+   - Confirm Supervisor Redis queue worker (`usayd-staging-worker`) running.
+   - Verify `AWS_PRIVATE_BUCKET=usayd-academy` (NOT `AWS_BUCKET`) and `AWS_PRIVATE_PREFIX=staging/`, then run `php artisan usayd:verify-staging-storage --object-roundtrip`.
+   - Run staging backup & isolated restore drill per `ops/STAGING_DEPLOY_AND_ROLLBACK_RUNBOOK.md`.
+3. **Forge First-Party Cookie Cutover (`USYD-814` — safe order):**
+   - First set `NEXT_PUBLIC_API_BASE_URL=https://usayd-web-staging.mavvix.com` on Web (`3538212`, PR `#44` proxy already live @ `67a2559`) and rebuild.
+   - **Then** set `SESSION_DOMAIN=null` on API (`3538206`), verify `SANCTUM_STATEFUL_DOMAINS=usayd-web-staging.mavvix.com` and `CORS_ALLOWED_ORIGINS=https://usayd-web-staging.mavvix.com`.
+   - Run real browser login/refresh/logout + 15-step staging acceptance.
+4. **Owner Decisions:** Complete `ops/OWNER_DECISION_REGISTER_CONSOLIDATED.md` (`USYD-809..813`, `USYD-65`, plus `USYD-93` VIDEO contract).
+5. **Closed Engineering Items This Run:** `USYD-348` and `USYD-482` transitioned to `Done` (OpenAPI `0.11.0`, `61` ops); live Jira **`134` Done / `681` unresolved / `24` launch-critical unresolved**.
+

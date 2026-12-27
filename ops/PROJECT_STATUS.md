@@ -80,3 +80,15 @@ Live query against `project = USYD ORDER BY key ASC` returned **815 issues** (`U
 - **Real E2E Acceptance:** **15/15 PASS** (including LiveKit HS256 JWT `roomRecord: false`, HMAC webhook dedup, cancel/reschedule, attendance, report draft->publish, renew/refund/cancel, admin RBAC + `require.reason`, reminders).
 - **Local MySQL Backup/Restore Rehearsal:** **PASS** (`28/28` tables, `2/2` triggers, `4/4` users; local-only — staging drill remains operator action).
 - **Production Verdict:** **NO-GO** (engineering MVP code & E2E complete; blocked on owner gates `USYD-809..813`, `USYD-65`, VIDEO contract `USYD-93`, and staging operator actions).
+
+---
+
+## Final Release Candidate Checkpoint (2026-12-27T16:28Z)
+
+- **API (`mykholy/usayd-api`):** `main` & live staging @ `a863e26350b9cebe1d0ce8b0319ef90600c9208f` (OpenAPI **`0.11.0`**, `61` verified ops, SHA256 `2bf0b1257b15ec9cf3c71051628967ae8e39c422174dbc2e204ec6a023592926`). Merged PRs `#96` (`b9d7d03`, Laravel scheduler) and `#97` (`a863e26`, `USYD-348` & `USYD-482` contract aliases). Staging `/up` `200`, `/api/v1/health` `200` (MySQL + Redis connected), `26/26` migrations Ran, pilot catalog seeded (`EG`, 3 programs, 3 EGP plans), `usayd:verify-staging-storage` listing PASS (object-level roundtrip pending).
+- **Web (`mykholy/usayd-web`):** `main` & live staging @ `a83bb5d4fe7d758adda92b07d85c77c6b2e92bf3` (`verify-staging.mjs` **8/8 PASS** @ `2026-12-27T16:34:15Z`; `robots.txt` `Disallow: /`). PR `#44` (`67a2559`, first-party `/sanctum/csrf-cookie` `204` + `/api/v1/[...path]` `200` proxy verified live) and PR `#45` (`a83bb5d`, `LiveCatalogStrip` on `/programs`, `100/100` unit + `12/12` Playwright/axe) both **MERGED & DEPLOYED**.
+- **Flutter (`mykholy/usayd-flutter`):** `main` @ `ffb133b` — **strictly read-only, untouched**.
+- **Jira (`USYD` live):** **`815` total | `134` Done | `644` To Do | `25` In Progress | `12` In Review** (`681` unresolved = `33` Epics + `648` non-Epics; `5` Highest unresolved: `USYD-71`, `77`, `78`, `80`, `814`; `24` `launch-dec2026-critical` unresolved: `5` In Review, `13` In Progress, `6` To Do). Closed since previous checkpoint: `USYD-348`, `USYD-482`.
+- **Owner Decision Register & Security:** Consolidated in `ops/OWNER_DECISION_REGISTER_CONSOLIDATED.md` — **urgent rotation required** for previously shared AWS IAM keys and LiveKit API key/secret.
+- **Four-Tier Verdicts:** Engineering **GO** · Staging **CONDITIONAL GO** (cron/queue/cookie cutover pending) · Closed Adult-Only Pilot **CONDITIONAL GO** (rotation + LiveKit PoC + S3 roundtrip + staging browser E2E pending) · Public Production **NO-GO** (`USYD-809..813`, `USYD-65`, `USYD-93`).
+

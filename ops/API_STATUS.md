@@ -88,4 +88,16 @@ All 18 Wave 1 & Wave 2 feature/security/contract PRs (`#52`, `#55`, `#58`, `#62�
   - Classroom LiveKit token: pure-PHP HS256 JWT in `POST /api/v1/lessons/{lessonId}/join` (`recording_enabled: false`, `roomRecord: false`). PR `#95` removed `idempotent` middleware from `join` so ephemeral JWTs are never persisted in `idempotency_keys` (caught by real 15-step E2E).
   - Notifications & reminders: `GET /api/v1/me/notifications`, `POST /api/v1/me/notifications/{notificationId}/read` (migration `000022`), `usayd:send-lesson-reminders`.
   - Admin operations CRUD: `GET /api/v1/admin/users`, `GET/POST/PUT /api/v1/admin/programs`, `GET/POST/PUT /api/v1/admin/pricing-plans`, `GET/POST/PUT /api/v1/admin/teachers`, `GET /api/v1/admin/bookings|subscriptions|payments|reports` (`role:admin`, `require.reason` + `AuditEvent` on mutations).
-- **Known unaliased / post-MVP items:** `PUT /api/v1/teachers/me/availability` (`USYD-348`), `POST /api/v1/payments/checkout` (`USYD-367`), bulk `POST /api/v1/me/notifications/read` (`USYD-482`), chat/messaging & Fiqh APIs.
+- **Known unaliased / post-MVP items:** `POST /api/v1/payments/checkout` (`USYD-367`, gated under `USYD-812`), chat/messaging & Fiqh APIs.
+
+---
+
+## OpenAPI 0.11.0 Runtime Update (2026-12-27T16:28Z)
+
+- **Authoritative live revision (staging verified):** `a863e26350b9cebe1d0ce8b0319ef90600c9208f` (`https://usayd-api-staging.mavvix.com/api/v1/health` → `200`, `database: connected`, `redis: connected`).
+- **Implemented contract:** `docs/api/implemented.openapi.json` **`0.11.0`** (`61` operations matching production routes; SHA256 `2bf0b1257b15ec9cf3c71051628967ae8e39c422174dbc2e204ec6a023592926`).
+- **Added since `0.10.0` (PRs `#96`, `#97`):**
+  - **PR `#96` (`b9d7d03`):** Registered Laravel scheduled tasks in `routes/console.php` (`usayd:send-lesson-reminders --minutes=60` every 5 min, `usayd:outbox-worker --once --limit=100` every min, `sanctum:prune-expired --hours=24` daily; all `withoutOverlapping` + `onOneServer`).
+  - **PR `#97` (`a863e26`):** Backward-compatible contract aliases `PUT /api/v1/teachers/me/availability` (`USYD-348` → `Done`, batch 1–20 future UTC slots, `lockForUpdate()` 409 overlap guard) and `POST /api/v1/me/notifications/read` (`USYD-482` → `Done`, user-scoped bulk mark-read).
+- **Remaining intentionally gated:** `POST /api/v1/payments/checkout` (`USYD-367`, gated on `USYD-812`); `LIVEKIT` recording stays **OFF** (`roomRecord: false`).
+

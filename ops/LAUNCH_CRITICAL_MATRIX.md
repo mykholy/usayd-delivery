@@ -50,3 +50,17 @@ All 6 closed critical API implementation items are resolved. The remaining **`24
 - **Highest infra/staging blockers (`4` labeled; `USYD-78` is 5th Highest without label):** `USYD-71`, `USYD-77`, `USYD-80`, `USYD-814`
 - **Contract sign-offs (`7`):** `USYD-84` (IAM), `USYD-87` (GEO), `USYD-88` (PROF), `USYD-89` (CURR), `USYD-90` (TCHR), `USYD-92` (BOOK), `USYD-99` (PAY)
 - **Release/staging Web verification (`7`):** `USYD-64`, `USYD-112`, `USYD-119`, `USYD-514`, `USYD-515`, `USYD-516`, `USYD-528` (exact sum: `6 + 4 + 7 + 7 = 24`).
+
+---
+
+## Final Checkpoint Confirmation (2026-12-27T16:28Z)
+
+- Live query confirmed **`30`** `launch-dec2026-critical` issues (`6` `Done`, **`24` unresolved**: `5` `In Review`, `13` `In Progress`, `6` `To Do`).
+- **Evidence attached without premature closure:**
+  - `USYD-71` (`In Review`): `s3_private` config verified (`AWS_PRIVATE_BUCKET` + `AWS_PRIVATE_PREFIX`), listing-only PASS; `--object-roundtrip`, key rotation, and bucket-level policies remain.
+  - `USYD-77` (`In Review`): PR `#96` scheduler merged & live (`a863e26`), `26/26` migrations Ran, pilot catalog seeded; Forge cron/queue/staging backup drill remain.
+  - `USYD-80` (`In Review`): PR `#97` OpenAPI `0.11.0` (`61` ops, SHA256 `2bf0b125...`) published.
+  - `USYD-814` (`In Progress`): Web PR `#44` first-party proxy live on staging (`67a2559`); `NEXT_PUBLIC_API_BASE_URL` + `SESSION_DOMAIN=null` cutover & browser login remain.
+  - `USYD-64` (`In Review`): updated release checkpoint recorded.
+- **Additional non-labeled issues transitioned to `Done`:** `USYD-348`, `USYD-482` (both linked to API PR `#97`).
+

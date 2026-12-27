@@ -82,3 +82,17 @@ The items below are **planned additive contracts** referenced by existing backlo
 - **Pinned `usayd-api` `main` SHA:** `f65338e4e12fabffc17c94c0f875136d04e7a5f7`
 - **Authoritative live contract:** [`docs/api/implemented.openapi.json`](https://github.com/mykholy/usayd-api/blob/f65338e4e12fabffc17c94c0f875136d04e7a5f7/docs/api/implemented.openapi.json) **`0.10.0`** (`59` operations matching routes; `usayd-flutter` untouched).
 - **New endpoints available for mobile integration:** booking `cancel`/`reschedule`, `teacher/availability` CRUD, `lessons/{lessonId}/attendance`, `me/checkout` (sandbox flag OFF by default), `subscriptions/{id}/renew|cancel|refund-request`, `me/notifications` & `read`, LiveKit join payload inside `POST /api/v1/lessons/{lessonId}/join` (no `Idempotency-Key` persistence; `recording_enabled: false`), and `/api/v1/admin/*` CRUD.
+
+---
+
+## OpenAPI 0.11.0 Pin Update (2026-12-27T16:28Z)
+
+- **Pinned `usayd-api` `main` & live staging SHA:** `a863e26350b9cebe1d0ce8b0319ef90600c9208f`
+- **Authoritative live contract:** [`docs/api/implemented.openapi.json`](https://github.com/mykholy/usayd-api/blob/a863e26350b9cebe1d0ce8b0319ef90600c9208f/docs/api/implemented.openapi.json) **`0.11.0`** (`61` operations matching production routes; SHA256 `2bf0b1257b15ec9cf3c71051628967ae8e39c422174dbc2e204ec6a023592926`).
+- **Staging base URL for Flutter:** `https://usayd-api-staging.mavvix.com/api/v1` (Bearer Sanctum auth; do **not** route native mobile traffic through the Web browser proxy).
+- **Newly resolved mobile compatibility aliases (PR `#97`):**
+  - `PUT /api/v1/teachers/me/availability` (`USYD-348` → `Done`) — batch 1–20 future UTC slots, `Idempotency-Key`, 409 overlap guard.
+  - `POST /api/v1/me/notifications/read` (`USYD-482` → `Done`) — user-scoped bulk mark-read (`ids?: int[]`).
+- **Still unsupported / gated:** `POST /api/v1/payments/checkout` (`USYD-367`, gated on `USYD-812`), chat/messaging (`CHAT_CONTRACT.md`), and live video recording (`roomRecord: false`).
+- **Flutter repository status:** `mykholy/usayd-flutter` @ `ffb133b` — **strictly untouched (read-only)**.
+
