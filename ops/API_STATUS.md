@@ -73,3 +73,19 @@ All 18 Wave 1 & Wave 2 feature/security/contract PRs (`#52`, `#55`, `#58`, `#62â
 
 ## 4. Remaining Contract Parity Follow-Up
 - Re-pin `docs/api/implemented.openapi.json` (`0.5.0`, `27` paths, `31` ops) inside `usayd-web` and publish a signed release artifact under `USYD-80` / `USYD-743`.
+
+---
+
+## OpenAPI 0.10.0 Runtime Update (2026-12-27T16:00Z)
+
+- **Authoritative live revision:** `f65338e4e12fabffc17c94c0f875136d04e7a5f7` (`https://usayd-api-staging.mavvix.com`, `X-Usayd-Revision` verified).
+- **Implemented contract:** `docs/api/implemented.openapi.json` **`0.10.0`** (`59` operations matching production routes; `verify_architecture_boundaries.py` 6/6 PASS).
+- **Added this session (PRs #89â€“#95):**
+  - Booking lifecycle: `POST /api/v1/bookings/{bookingId}/cancel`, `POST /api/v1/bookings/{bookingId}/reschedule` (migration `000019`).
+  - Teacher availability CRUD: `GET/POST /api/v1/teacher/availability`, `DELETE /api/v1/teacher/availability/{slotId}`.
+  - Lesson attendance: `GET/POST /api/v1/lessons/{lessonId}/attendance` (migration `000020`, marks booking `completed`).
+  - Payments sandbox & lifecycle: `POST /api/v1/me/checkout` (default OFF), `POST /api/v1/webhooks/payments/{provider}` (HMAC-SHA256 + `(provider, event_id)` dedup, migration `000021`), `POST /api/v1/subscriptions/{subscriptionId}/renew|cancel|refund-request`.
+  - Classroom LiveKit token: pure-PHP HS256 JWT in `POST /api/v1/lessons/{lessonId}/join` (`recording_enabled: false`, `roomRecord: false`). PR `#95` removed `idempotent` middleware from `join` so ephemeral JWTs are never persisted in `idempotency_keys` (caught by real 15-step E2E).
+  - Notifications & reminders: `GET /api/v1/me/notifications`, `POST /api/v1/me/notifications/{notificationId}/read` (migration `000022`), `usayd:send-lesson-reminders`.
+  - Admin operations CRUD: `GET /api/v1/admin/users`, `GET/POST/PUT /api/v1/admin/programs`, `GET/POST/PUT /api/v1/admin/pricing-plans`, `GET/POST/PUT /api/v1/admin/teachers`, `GET /api/v1/admin/bookings|subscriptions|payments|reports` (`role:admin`, `require.reason` + `AuditEvent` on mutations).
+- **Known unaliased / post-MVP items:** `PUT /api/v1/teachers/me/availability` (`USYD-348`), `POST /api/v1/payments/checkout` (`USYD-367`), bulk `POST /api/v1/me/notifications/read` (`USYD-482`), chat/messaging & Fiqh APIs.

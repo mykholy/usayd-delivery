@@ -50,3 +50,12 @@ Chronological log of verified engineering, infrastructure, and governance milest
 
 ## 2026-12-05 — Approved Educational Chat & Subscription Scope
 - Reconciled Jira `USYD-756..784` (and safeguarding `USYD-785` / Flutter integration `USYD-786`) without duplicating or re-importing original CSV rows.
+
+---
+
+## 2026-12-27 — Autonomous MVP Recovery & Release (2026-12-27T16:00Z)
+
+- **API (`usayd-api` → `f65338e4e12fabffc17c94c0f875136d04e7a5f7`):** Merged `#88`, `#80`, `#81`, `#79` (Dependabot `laravel/framework` 13.49), `#89` (cancel/reschedule), `#90` (availability/attendance), `#91` (sandbox checkout/webhooks/subscription lifecycle), `#92` (LiveKit HS256 JWT, `roomRecord: false`), `#93` (notifications/reminders), `#94` (admin CRUD), `#95` (fix HTTP 500 on `/lessons/{id}/join` with `Idempotency-Key`).
+- **Web (`usayd-web` → `2ae0d7ba7777b09f349a4540cfcf4d53ff9339b9`):** Merged `#41` (revision header + `/register`), `#42` (student/teacher journeys on OpenAPI `0.6.0`–`0.10.0`), `#43` (tabbed admin operations console).
+- **Delivery (`usayd-delivery`):** Merged `#36` + this checkpoint.
+- **Jira:** Reopened `USYD-361`; transitioned 10 verified tickets to `Done` (`132 Done / 683 unresolved / 24 launch-critical`); moved 3 partial tickets to `In Progress`.

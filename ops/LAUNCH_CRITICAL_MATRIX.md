@@ -41,3 +41,12 @@
 - **Transitioned to `Done` in Phase H:** `6` (`USYD-337`, `USYD-338`, `USYD-344`, `USYD-345`, `USYD-406`, `USYD-407`)
 - **Still unresolved:** `24` (`In Review`: `5`, `In Progress`: `13`, `To Do`: `6`)
 
+---
+
+## Post-Phase 4 Remaining Critical Tickets (24) (2026-12-27T16:00Z)
+
+All 6 closed critical API implementation items are resolved. The remaining **`24`** `launch-dec2026-critical` unresolved tickets are owner gates, contract approvals, or staging/infra evidence:
+- **Owner gates (`6`):** `USYD-809`, `USYD-810`, `USYD-811`, `USYD-812`, `USYD-813`, `USYD-65`
+- **Highest infra/staging blockers (`4` labeled; `USYD-78` is 5th Highest without label):** `USYD-71`, `USYD-77`, `USYD-80`, `USYD-814`
+- **Contract sign-offs (`7`):** `USYD-84` (IAM), `USYD-87` (GEO), `USYD-88` (PROF), `USYD-89` (CURR), `USYD-90` (TCHR), `USYD-92` (BOOK), `USYD-99` (PAY)
+- **Release/staging Web verification (`7`):** `USYD-64`, `USYD-112`, `USYD-119`, `USYD-514`, `USYD-515`, `USYD-516`, `USYD-528` (exact sum: `6 + 4 + 7 + 7 = 24`).

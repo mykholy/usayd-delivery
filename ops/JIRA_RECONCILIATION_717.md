@@ -155,3 +155,14 @@ All 25 transitions executed via `jira/jira_client.py transition --to "Done" --ex
 - **Count:** `85` | **Statuses:** `{'To Do': 85}` | **Types:** `{'Story': 75, 'Task': 4, 'Subtask': 6}`
 - **Key ranges:** `USYD-180..226, USYD-276, USYD-280, USYD-283, USYD-292..293, USYD-295, USYD-303, USYD-310, USYD-312, USYD-317, USYD-320, USYD-322, USYD-325, USYD-332..335, USYD-629, USYD-633, USYD-641, USYD-651, USYD-657, USYD-659, USYD-661, USYD-665..668, USYD-752..753, USYD-769, USYD-796, USYD-802..807`
 
+---
+
+## Phase 4 Live Reconciliation Addendum (2026-12-27T16:00Z)
+
+- **Before recovery:** `815` total | `98` Done | `717` unresolved (`661` To Do, `44` In Progress, `12` In Review; `30` launch-critical unresolved).
+- **Pre-recovery wave checkpoint:** `123` Done | `692` unresolved (note: `USYD-361` had been prematurely closed and was **reopened** to `In Progress` pending `USYD-93` & `USYD-811`).
+- **After Phase 4 transitions:** **`815` total | `132` Done | `644` To Do | `27` In Progress | `12` In Review** (`683` unresolved = `33` Epics + `650` non-Epics; `5` Highest unresolved; **`24` launch-critical unresolved**).
+- **Transitioned to `Done` this session (`10`):** `USYD-336`, `USYD-339`, `USYD-408`, `USYD-409`, `USYD-410`, `USYD-359`, `USYD-389`, `USYD-481`, `USYD-565`, `USYD-570` (all with linked PRs & idempotent evidence comments).
+- **Transitioned to `In Progress` (partial, `3`):** `USYD-348`, `USYD-367`, `USYD-482`.
+- **Reopened to `In Progress` (`1`):** `USYD-361` (VIDEO contract `USYD-93` & LiveKit gate `USYD-811`).
+- **Protected gates untouched:** `USYD-809..813`, `USYD-65`, `USYD-93`, `USYD-64`, `USYD-71`, `USYD-77`, `USYD-78`, `USYD-80`, `USYD-814`, `USYD-112`, `USYD-115`, `USYD-119`, `USYD-514..516`, `USYD-528`, and all `50` Flutter tickets.

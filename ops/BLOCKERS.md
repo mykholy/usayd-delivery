@@ -50,3 +50,21 @@ All Wave 1 and Wave 2 engineering blockers have been **cleared on `main`**. Only
 - **No fabricated approvals:** Do not transition `USYD-809..813`, `USYD-65`, `USYD-71`, `USYD-77`, or `USYD-814` to `Done` without verifiable external/owner evidence attached to Jira.
 - **No Flutter modifications:** The `50` unresolved `flutter`-labeled issues belong to the mobile owner; read-only tracking only.
 - **No secret commits or production deploys:** Deployment and secret rotation remain operator/owner-authorized actions.
+
+---
+
+## Remaining Release Blockers (Post-Recovery) (2026-12-27T16:00Z)
+
+### Operator / Infrastructure Actions (Forge Staging)
+1. Set `SESSION_DOMAIN=null` in Forge staging API env (currently emits `domain=.mavvix.com` on cookies) and mount first-party ingress (`USYD-814`).
+2. Run `php artisan usayd:seed-pilot-catalog` on Forge staging API (currently returns empty markets/programs arrays).
+3. Run staging DB backup & isolated restore drill per `ops/STAGING_DEPLOY_AND_ROLLBACK_RUNBOOK.md`.
+4. Confirm S3/IAM cross-prefix deny, public-access block, and retention evidence (`USYD-71`).
+
+### Owner Decisions Required (Cannot Be Closed by Engineering)
+- `USYD-809` Legal identity, eligible markets, minors & privacy consent
+- `USYD-810` Quran licence, competition terms, age modes, tagline & badge
+- `USYD-811` LiveKit vendor, region/DPA & PoC acceptance (blocks `USYD-361` & `USYD-93`)
+- `USYD-812` Commercial price books, renewal/refunds & payroll terms (keeps live charging OFF)
+- `USYD-813` Support staffing & break-glass safeguarding policy
+- `USYD-65` 40 authentic owner content slots & approved media

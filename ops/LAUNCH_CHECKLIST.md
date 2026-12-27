@@ -60,3 +60,19 @@
 - [ ] `USYD-813` Support staffing & safeguarding policy gate approved.
 - [ ] `USYD-65` Authentic content & media slots approved (40 slots / 11 screens).
 - [ ] Explicit written Owner authorization to promote RC / deploy production.
+
+---
+
+## Release Readiness Gate Summary (2026-12-27T16:00Z)
+
+- [x] API MVP backend (`0.10.0`, 59 ops) merged & auto-deployed on staging (`f65338e4e12fabffc17c94c0f875136d04e7a5f7`)
+- [x] Web student, teacher & admin journeys merged & auto-deployed on staging (`2ae0d7ba7777b09f349a4540cfcf4d53ff9339b9`)
+- [x] Live staging revision headers verified (`verify-staging.mjs` **8/8 PASS**)
+- [x] 15/15 real E2E acceptance suite passed (local MySQL + Redis + sandbox + LiveKit JWT)
+- [x] Local MySQL backup/restore rehearsal passed (`28/28` tables, `2/2` triggers)
+- [x] Real paid charging, minors, recording (`roomRecord: false`), and AI flags kept **OFF**
+- [ ] Forge staging `SESSION_DOMAIN=null` & first-party ingress (`USYD-814`)
+- [ ] Forge staging `php artisan usayd:seed-pilot-catalog`
+- [ ] Staging DB backup/restore drill & S3 IAM evidence (`USYD-71`, `USYD-77`)
+- [ ] Owner approvals (`USYD-809..813`, `USYD-65`, `USYD-93`)
+- **Production Verdict:** **NO-GO** until unchecked staging & owner gates are completed.

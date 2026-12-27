@@ -66,3 +66,12 @@
 - **`usayd-delivery` open PRs:** `0` (after Phase F PR merges).
 - **Durable execution lock:** Acquired for Phase F (`12e3b5c16fb0cfe59ffc204b75e2f41a506bf650`, owner `phase-f-qa-worker`, task `USYD-64`); released immediately after Phase F PR merge.
 - **Next human/operator actions:** Real staging deploy + Cloudflare/S3/backup-restore drills (`USYD-64/71/77/814`), OpenAPI `0.5.0` consumer pin update in `usayd-web` (`USYD-80`), and owner approvals (`USYD-809..813`, `USYD-65`).
+
+---
+
+## Recovery Complete — Lock Released Next (2026-12-27T16:00Z)
+
+- All unblocked MVP recovery work (Phases 1–5) completed on `2026-12-27`.
+- Cross-VM execution lock released immediately after this delivery PR merges.
+- Zero open PRs remaining in `usayd-api`, `usayd-web`, or `usayd-delivery`.
+- `usayd-flutter` remains untouched (read-only).
