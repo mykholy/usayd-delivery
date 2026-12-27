@@ -1,0 +1,76 @@
+# Usayd Academy — Flutter Mobile Contract Handoff (`0.5.0` Implemented → `0.8.0` Target Delta)
+
+**Updated:** `2026-12-27`  
+**Audience:** Mobile owner (`mykholy/usayd-flutter`, read-only from full-stack operator; **zero Flutter code changes made**)  
+**Authoritative live runtime contract on `main`:** `mykholy/usayd-api` @ `7e2d5f1` — [`docs/api/implemented.openapi.json`](https://github.com/mykholy/usayd-api/blob/7e2d5f1/docs/api/implemented.openapi.json) **`0.5.0`** (`27` paths, `31` operations; CI run `52096024087` `success`).
+
+> **Contract governance rule:** Generate and wire mobile HTTP clients **only** from `implemented.openapi.json` (`0.5.0` currently on `main`). Planned/candidate endpoints listed in Section 3 (`0.8.0` target delta) are **NOT** yet merged on `main` and must remain behind fixtures/feature flags until promoted to `implemented.openapi.json`.
+
+---
+
+## 1. Authentication, Headers & Error Handling (Sanctum Bearer for Native)
+
+- **Auth model:** Sanctum Bearer tokens (`Authorization: Bearer <access_token>`). Do **not** send browser first-party `Origin`/`Referer` or session cookies from native Flutter clients.
+- **Token lifecycle:** Store `access_token` and `refresh_token` securely in platform keystore/keychain; serialize refresh calls; on `POST /api/v1/auth/refresh`, atomically replace **both** tokens; clear both on logout.
+- **Localization:** Send `Accept-Language: ar` or `en` (language is independent of `market`, currency, and IANA `timezone`).
+- **Idempotency:** Send a unique `Idempotency-Key` header on all mutating `POST`/`PATCH` endpoints that accept it.
+- **Errors:** Always parse RFC 7807 `application/problem+json` (`status`, stable error code/type, `trace_id`/field errors) — never switch logic on localized `detail` text.
+- **Canonical status values:** Subscription active status is uppercase **`ACTIVE`** (`SubscriptionState::Active`). Missing `X-Audit-Reason` / `reason` / `purpose` on `require.reason` routes returns HTTP **`403`** (not `422`).
+- **TLS & staging origin:** Candidate staging API host is `https://usayd-api-staging.mavvix.com` (operator-controlled; verify deployed SHA and Cloudflare edge rules before running automated mobile tests). Local Android emulator uses `http://10.0.2.2:8000`.
+
+---
+
+## 2. Implemented & Verified Mobile-Facing Endpoints (`OpenAPI 0.5.0` — Live on `main` @ `7e2d5f1`)
+
+| Domain | Method | Path | Auth | Idempotency / Key Params | Verified Status / Notes |
+|---|---|---|---|---|---|
+| Health | `GET` | `/api/v1/health` | Public | — | `200` readiness probe |
+| Auth | `POST` | `/api/v1/auth/register` | Public | `name`, `email`, `password`; optional `phone`, `locale`, `device_name` | Account status does not imply verified email/phone OTP |
+| Auth | `POST` | `/api/v1/auth/login` | Public | `email`, `password`; optional `device_name` | Phase F WF2 `200` × 4 roles; returns token pair |
+| Auth | `POST` | `/api/v1/auth/refresh` | Refresh token | `refresh_token`; optional `device_name` | Atomic rotation; replay fails closed |
+| Auth | `GET` | `/api/v1/me` (alias `/api/v1/auth/me`) | Bearer | — | `200` own profile; `401` anonymous |
+| Auth | `POST` | `/api/v1/auth/logout` | Bearer | optional `all_devices` | Revokes current or all device sessions |
+| Regional | `GET` | `/api/v1/public/timezones` | Public | `Accept-Language` | Canonical IANA timezone list |
+| Regional | `GET` | `/api/v1/me/preferences` | Bearer | — | Reads own locale/market/timezone |
+| Regional | `PATCH` | `/api/v1/me/preferences` | Bearer | `Idempotency-Key` | Updates own regional preferences |
+| Catalogue | `GET` | `/api/v1/public/markets` | Public | optional `locale` (`ar`/`en`) | `200` (`422` invalid params); Phase F WF1 verified |
+| Catalogue | `GET` | `/api/v1/public/pricing` | Public | optional `locale`, `market`, `program_slug` | `200`; integer minor units + currency |
+| Catalogue | `GET` | `/api/v1/programs` | Public | optional `locale`, `page`, `per_page`, `limit`, `level`, `q` | `200`; published programs only |
+| Catalogue | `GET` | `/api/v1/programs/{programId}` | Public | path `programId` (ID or slug), optional `locale` | `200` or `404` `application/problem+json` |
+| Booking | `GET` | `/api/v1/booking/available-slots` | Bearer | required `from`, `to`; optional `program_id`, `teacher_id`, `limit` | `200` bounded learner availability |
+| Booking | `GET` | `/api/v1/bookings` | Bearer | optional `page`, `per_page` | `200` strict own-only isolation (`A=1, B=0`) |
+| Booking | `POST` | `/api/v1/bookings` | Bearer | `Idempotency-Key`, JSON body | `201` reserve, `201` exact replay, `409` conflict / missing `ACTIVE` credit |
+| Classroom | `POST` | `/api/v1/lessons/{lessonId}/join` | Bearer | `Idempotency-Key` | `200` inside join window (`can_join`), `403` cross-learner |
+| Reports | `GET` | `/api/v1/lessons/{lessonId}/report` | Bearer | path `lessonId` | `200` published; `404` hides teacher drafts from learners |
+| Reports | `POST` | `/api/v1/lessons/{lessonId}/report` | Bearer | `Idempotency-Key`, JSON body | Teacher only; `201` draft / `200` publish |
+| Subscriptions | `GET` | `/api/v1/subscriptions` | Bearer | optional `page`, `per_page` | `200` own-only (`status: "ACTIVE"`) |
+| Quotes | `POST` | `/api/v1/me/checkout-quotes` | Bearer | `Idempotency-Key`, JSON body | `200` integer minor-unit breakdown; **`checkout_enabled: false`** |
+| Storage | `POST` | `/api/v1/storage/signed-url` | Bearer | JSON body | Short-lived private signed download URL (owner-scoped) |
+| Storage | `GET` | `/api/v1/storage/download` | Signed URL | query signature | Private object download (no permanent public URLs) |
+| Learning | `GET`/`PUT` | `/api/v1/learning-plans/{learningPlan}` | Bearer | scoped ownership | Existing learning plan read/update |
+
+> Internal/privileged routes (`GET /api/v1/queue/metrics`, `GET/PUT /api/v1/admin/feature-flags`, `POST /api/v1/learning-plans/{learningPlan}/override`) are **not** general learner mobile endpoints.
+
+---
+
+## 3. Target Additive Roadmap (`0.5.0` → `0.8.0` — Planned / Not Yet Merged on `main`)
+
+The items below are **planned additive contracts** referenced by existing backlog tickets and `architecture/CHAT_CONTRACT.md` (and `openapi.yaml` draft). They are **not** live in `implemented.openapi.json` `0.5.0` yet. Do **not** switch mobile production flows away from fixtures until each contract is merged to `usayd-api` `main`, lint-verified by `./scripts/check-openapi.sh`, and released as a pinned `implemented.openapi.json` bump.
+
+| Planned Area | Target Contract Status | Key Candidate Operations / Notes | Related Jira / Gate |
+|---|---|---|---|
+| **Booking lifecycle extensions** | Draft / Planned | Lesson detail `GET /api/v1/lessons/{lessonId}`, cancel, reschedule request `POST /api/v1/lessons/{lessonId}/reschedule-request`, makeup/extra session | `USYD-360`, `USYD-416`, `USYD-781` |
+| **Attendance** | Draft / Planned | Server-recorded participant join/leave heartbeats, completion & no-show determination | `USYD-95` (`ATT` contract) |
+| **LiveKit join token** | Gated (`USYD-811`) | Short-lived server-issued LiveKit room token via `POST /api/v1/lessons/{lessonId}/join`; recording remains **OFF** | `USYD-811` (vendor/DPA/PoC) |
+| **Lesson reports extensions** | Partial (`0.5.0` live) | Draft/publish live in `0.5.0`; future audio/recitation attachments require S3 + ClamAV sign-off | `USYD-71` (AWS IAM/retention) |
+| **Subscriptions & sandbox checkout** | Gated (`USYD-812`) | Slot hold, sandbox payment checkout initiation (`checkout_enabled: false` until approved), webhook reconciliation, renew, cancel, refund requests, `GET /api/v1/payments/{paymentId}` | `USYD-368`, `USYD-412`, `USYD-771`, `USYD-773..784`, `USYD-812` |
+| **Notifications** | Draft / Planned | In-app notifications center, push device token registration, quiet hours, zero sensitive message previews in push payloads | `USYD-760` |
+| **Educational chat threads** | Approved scope, candidate contract (`CHAT_CONTRACT.md` v0.1) | REST: `GET/POST /api/v1/conversations`, `GET /api/v1/conversations/{id}/messages`, `PATCH/DELETE /api/v1/messages/{id}`, `POST /api/v1/messages/{id}/reactions`, `POST /api/v1/messages/{id}/report`, `PATCH /api/v1/conversations/{id}/preferences`, `POST /api/v1/chat/uploads`, `GET /api/v1/chat/attachments/{id}/download`. Socket.IO namespace `/chat` (`chat:send`, `chat:typing`, `chat:delivered`, `chat:read`, `chat:react`, `chat:edit`, `chat:delete`, `presence:update`). **Feature flag OFF** pending tests + safeguarding (`USYD-785`). | `USYD-756`, `USYD-757`, `USYD-768`, `USYD-785`, `USYD-786` |
+
+---
+
+## 4. Safety & Ownership Boundaries
+- **Zero live charging / minors / recording:** Keep `checkout_enabled: false`, minors enrollment gated (pending `USYD-809` / guardian consent), and LiveKit recording off (`USYD-811`).
+- **Fixtures vs live integration:** Clearly label fixture-backed screens (`sample-data`) vs `0.5.0` live-integrated screens in mobile PRs.
+- **No Flutter changes by full-stack operator:** All `50` unresolved `flutter`-labeled Jira issues remain with the mobile owner.
+- **Consumer parity follow-up:** Track formal signed OpenAPI artifact release and SDK re-pinning under `USYD-80` and `USYD-743`.

@@ -1,0 +1,43 @@
+# Usayd Academy — Launch-Critical Dependency Matrix (`30` Issues)
+
+**Updated:** `2026-12-27` (post-Phase H transitions)  
+**Scope:** All **`30`** Jira issues carrying label `launch-dec2026-critical` (`6` transitioned to `Done` in Phase H; `24` remain unresolved).
+
+| Key | Summary | Before → Current Status | Classification (Pre-Transition) | Merged PRs | Dependencies | Exact Remaining Work |
+|---|---|---|---|---|---|---|
+| `USYD-64` | [USYD-T0702] Release coordination across API-Web-Flutter | `In Review` | Implemented but requires verification | API #71/#87, Web #38/#39/#40, Delivery #34/#35 | USYD-77, USYD-80, USYD-809..813 | Cross-repo release sign-off, deployed staging revision identity, owner Go/No-Go |
+| `USYD-65` | [USYD-T0707] Approve owner content slots and authentic media | `In Progress` | Owner or external approval required | — | Owner content delivery | Approve 40 authentic media/content slots across 11 public screens |
+| `USYD-71` | [USYD-T0032] Storage privacy and signed links | `In Review` | Implemented but requires verification | API storage/ClamAV PRs (ClamAV 1.5.5 PASS) | AWS IAM/S3 provisioning | Cross-prefix deny policy proof, bucket public-access block, RealS3 CI bucket, retention/DPO sign-off |
+| `USYD-77` | [USYD-T0034] Staging deploy & reversible migration protocol | `In Review` | Implemented but requires verification | API #75, #82, #86, #87 (22/22 reversible migrations) | Staging Forge/Cloudflare access | Verify deployed SHA matching main, diagnose Cloudflare urllib 403, live staging backup/restore & rollback drill |
+| `USYD-80` | [USYD-T0037] Cross-repo compatibility and published contracts | `In Review` | Implemented but requires verification | API #42, #71, #84, #87 (OpenAPI 0.5.0) | USYD-743 | Publish signed OpenAPI 0.5.0 artifact & re-pin consumer SDK inside usayd-web |
+| `USYD-84` | [USYD-T0038] IAM: approve scope, OpenAPI and state-machine contract | `In Progress` | Partially implemented | API #74 (IAM_REVIEW.md) | USYD-809 | Formal IAM scope/state-machine sign-off (guardian/minor & OTP flows still pending) |
+| `USYD-87` | [USYD-T0041] GEO: approve scope, OpenAPI and state-machine contract | `In Progress` | Partially implemented | API #52 (GEO_REVIEW.md), #84 | USYD-809 | Formal GEO market eligibility approval & state-machine sign-off |
+| `USYD-88` | [USYD-T0042] PROF: approve scope, OpenAPI and state-machine contract | `To Do` | Blocked by dependency | — | USYD-84, USYD-809 | Draft & approve PROF profile scope, OpenAPI and state-machine contract |
+| `USYD-89` | [USYD-T0043] CURR: approve scope, OpenAPI and state-machine contract | `In Progress` | Partially implemented | API #55 (CURR_REVIEW.md), #84 | USYD-810 | Formal CURR catalogue/curriculum contract sign-off & academic license alignment |
+| `USYD-90` | [USYD-T0044] TCHR: approve scope, OpenAPI and state-machine contract | `In Progress` | Partially implemented | API #77 (TCHR_REVIEW.md) | USYD-809, USYD-810 | Formal TCHR onboarding/publication contract approval |
+| `USYD-92` | [USYD-T0046] BOOK: approve scope, OpenAPI and state-machine contract | `In Progress` | Partially implemented | API #63, #65, #70, #86, #87 | USYD-809, USYD-812 | Approve full BOOK lifecycle (cancel/reschedule/makeup/holds beyond MVP reserve) |
+| `USYD-99` | [USYD-T0053] PAY: approve scope, OpenAPI and state-machine contract | `In Progress` | Partially implemented | API #61, #62, #86, #87 | USYD-812 | Approve full PAY contract (gateway, webhooks, renewals, refunds; checkout_enabled stays false) |
+| `USYD-112` | [USYD-T0067] Web authenticated HTTP and typed OpenAPI SDK | `In Review` | Implemented but requires verification | Web #11 (cookie/CSRF), #39 (typed MVP client) | USYD-80, USYD-814 | Live staging HTTPS host-only cookie/CSRF verification + OpenAPI 0.5.0 re-pin |
+| `USYD-119` | [USYD-T0074] Web release pipeline & staging preview | `In Progress` | Implemented but requires verification | Web #36, #38, #39, #40 | USYD-77, USYD-814 | Live staging preview deploy verification with expected SHA + closed preview checks |
+| `USYD-337` | [USYD-T0302] API POST /api/v1/auth/login (post__auth_login) | `In Progress` → **`Done`** | Implemented and verified | API #9, #16, #19, #42 | None (staging cookie under USYD-814) | None — transitioned to Done in Phase H |
+| `USYD-338` | [USYD-T0303] API POST /api/v1/auth/refresh (post__auth_refresh) | `In Progress` → **`Done`** | Implemented and verified | API #9, #16, #19, #42, #73 | None | None — transitioned to Done in Phase H |
+| `USYD-344` | [USYD-T0309] API GET /api/v1/programs (get__programs) | `To Do` → **`Done`** | Implemented and verified | API #84, #85 | None | None — transitioned to Done in Phase H |
+| `USYD-345` | [USYD-T0310] API GET /api/v1/programs/{programId} (get__programs__programId) | `To Do` → **`Done`** | Implemented and verified | API #84, #85 | None | None — transitioned to Done in Phase H |
+| `USYD-406` | [USYD-T0371] API GET /api/v1/public/markets (get__api_v1_public_markets) | `To Do` → **`Done`** | Implemented and verified | API #84, #85 | None | None — transitioned to Done in Phase H |
+| `USYD-407` | [USYD-T0372] API GET /api/v1/public/pricing (get__api_v1_public_pricing) | `To Do` → **`Done`** | Implemented and verified | API #84, #85 | None | None — transitioned to Done in Phase H |
+| `USYD-514` | [USYD-T0479] UX-PUBLIC-001: Marketing Home — Next.js production screen | `In Progress` | Implemented but requires verification | Web #21 (home visual) | USYD-65, USYD-810 | Final authentic media/tagline + live staging catalogue verification |
+| `USYD-515` | [USYD-T0480] UX-PUBLIC-002: Programs Directory — Next.js production screen | `In Progress` | Implemented but requires verification | Web programs route (#39/#40) | USYD-65, USYD-344 (Done) | Live staging API-backed catalogue verification + authentic media |
+| `USYD-516` | [USYD-T0481] UX-PUBLIC-003: Program Detail — Next.js production screen | `In Progress` | Implemented but requires verification | Web program detail route (#39/#40) | USYD-65, USYD-345 (Done) | Live staging API-backed detail verification + authentic media |
+| `USYD-528` | [USYD-T0493] UX-AUTH-003: Login — Next.js production screen | `In Progress` | Implemented but requires verification | Web #23, #35, #36 | USYD-112, USYD-814 | Live staging HTTPS interactive browser login/refresh/logout verification |
+| `USYD-809` | Pre-launch gate: legal identity, eligible markets, minors and privacy consent | `To Do` | Owner or external approval required | — | External Legal / Owner | Legal entity, launch markets, minors/guardian consent, privacy notice & DPO review |
+| `USYD-810` | Pre-launch gate: Quran licence, competition terms, age modes, tagline and badge catalogue | `To Do` | Owner or external approval required | — | External Academic / Owner | Licensed Quran text/recitation rights, competition terms, age modes, official tagline & badges |
+| `USYD-811` | Pre-launch gate: LiveKit vendor and region/DPA/PoC acceptance | `To Do` | Owner or external approval required | — | External Vendor / Owner | LiveKit vendor selection, region hosting, signed DPA, PoC latency/stability acceptance |
+| `USYD-812` | Pre-launch gate: commercial price books, renewal/refunds and payroll terms | `To Do` | Owner or external approval required | — | External Commercial / Owner | Approved price books, merchant profile, tax/FX, renewal/refund & teacher payroll terms |
+| `USYD-813` | Pre-launch gate: support staffing and break-glass safeguarding policy | `To Do` | Owner or external approval required | — | External Operations / Owner | Support staffing schedule, escalation SLAs & break-glass safeguarding policy |
+| `USYD-814` | Launch blocker: first-party staging Web/API ingress and host-only session boundary | `In Progress` | Implemented but requires verification | Web #38 (`4879863`) | Forge/Cloudflare operator config | Apply `SESSION_DOMAIN=null` + first-party staging hostname/proxy routing & verify host-only cookies |
+
+## Summary Counts (`launch-dec2026-critical`)
+- **Total tracked:** `30`
+- **Transitioned to `Done` in Phase H:** `6` (`USYD-337`, `USYD-338`, `USYD-344`, `USYD-345`, `USYD-406`, `USYD-407`)
+- **Still unresolved:** `24` (`In Review`: `5`, `In Progress`: `13`, `To Do`: `6`)
+

@@ -61,7 +61,7 @@
 |---|---|---|---|
 | `USYD-357` | `In Progress` | `Verified implemented` | API `#63`/`#86`/`#87` (`GET /api/v1/bookings`) — Phase F isolation `A=1, B=0` HTTP `200` PASS |
 | `USYD-358` | `In Progress` | `Verified implemented` | API `#65`/`#86`/`#87` (`POST /api/v1/bookings`) — Phase F `201` reserve, `201` idempotent replay, `409` conflict PASS |
-| `USYD-361` | `In Progress` | `Verified implemented` | API `#60`/`#86`/`#87` (`POST /api/v1/lessons/{id}/join`) — Phase F `200` (`can_join: true`), `403` cross-learner PASS |
+| `USYD-361` | `In Progress` | `Implemented but requires verification` (kept open: VIDEO contract unapproved) | API `#60`/`#86`/`#87` (`POST /api/v1/lessons/{id}/join`) — Phase F `200` (`can_join: true`), `403` cross-learner PASS |
 | `USYD-362` | `In Progress` | `Verified implemented` | API `#66`/`#86`/`#87` (`POST /api/v1/lessons/{id}/report`) — Phase F `201` draft, `200` publish PASS |
 | `USYD-363` | `In Progress` | `Verified implemented` | API `#64`/`#86`/`#87` (`GET /api/v1/lessons/{id}/report`) — Phase F `404` draft hidden, `200` published PASS |
 | `USYD-366` | `In Progress` | `Verified implemented` | API `#62`/`#86`/`#87` (`GET /api/v1/subscriptions`) — Phase F `200` own-only `A=1, B=0` PASS |
