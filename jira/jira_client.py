@@ -12,9 +12,10 @@ Examples:
     python3 jira/jira_client.py list --limit 10
     python3 jira/jira_client.py issue USYD-71
     python3 jira/jira_client.py transitions USYD-71
-    python3 jira/jira_client.py transition USYD-71 --to "In Review" --dry-run
-    python3 jira/jira_client.py comment USYD-71 --body "Check" --dry-run
-    python3 jira/jira_client.py link-pr USYD-71 --url "https://github.com/mykholy/usayd-delivery/pull/1" --dry-run
+    python3 jira/jira_client.py transition USYD-71 --to "In Review" --expected-status "In Progress" --dry-run
+    python3 jira/jira_client.py comment USYD-71 --body "Check" --idempotency-key "check-v1" --dry-run
+    python3 jira/jira_client.py link-pr USYD-71 --url "https://github.com/mykholy/usayd-delivery/pull/33" --dry-run
+    python3 jira/jira_client.py ensure-test-issue --summary "[USYD-INT-TEST] Jira Cloud REST API Integration Verification" --dry-run
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ from __future__ import annotations
 import argparse
 import base64
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import json
 import os
 from pathlib import Path
@@ -55,11 +56,22 @@ DEFAULT_LIST_FIELDS = (
     "parent",
 )
 
+IDEMPOTENT_HTTP_METHODS = frozenset({"GET", "HEAD", "PUT", "DELETE", "OPTIONS"})
 RETRYABLE_HTTP_CODES = frozenset({429, 500, 502, 503, 504})
 MAX_RETRY_AFTER_SECONDS = 60.0
 PROJECT_KEY_RE = re.compile(r"^[A-Z][A-Z0-9_]*$")
+IDEMPOTENCY_KEY_RE = re.compile(r"^[A-Za-z0-9._:-]{1,128}$")
+LABEL_RE = re.compile(r"^[A-Za-z0-9._:-]{1,255}$")
+AUTH_HEADER_VALUE_RE = re.compile(r"(?i)\b(Basic|Bearer)\s+[A-Za-z0-9._~+/=-]{8,}")
+FORBIDDEN_JQL_RE = re.compile(r"\b(?:project|order\s+by)\b", re.IGNORECASE)
 DEFAULT_TIMEOUT_SECONDS = 30.0
 MAX_ERROR_BODY_LEN = 500
+DEFAULT_TEST_ISSUE_LABEL = "jira-integration-test"
+DEFAULT_TEST_ISSUE_DESC = (
+    "Dedicated single integration test issue for verifying Jira Cloud REST API v3 "
+    "comment creation, PR remote linking, and workflow transitions within USYD. "
+    "Do not duplicate; reuse this issue by label."
+)
 
 
 class JiraApiError(RuntimeError):
@@ -107,13 +119,13 @@ class JiraRateLimitError(JiraApiError):
 
 
 class JiraServerError(JiraApiError):
-    """Raised when HTTP 5xx retries are exhausted."""
+    """Raised when HTTP 5xx fails or retries are exhausted."""
 
     exit_code = 6
 
 
 class JiraNetworkError(JiraApiError):
-    """Raised when network/timeout retries are exhausted."""
+    """Raised when network/timeout fails or retries are exhausted."""
 
     exit_code = 6
 
@@ -124,10 +136,11 @@ class JiraConfig:
 
     base_url: str
     project_key: str
-    username: str
-    secret: str
+    username: str = field(repr=False)
+    secret: str = field(repr=False)
     site_url: str = ""
     cloud_id: str = ""
+    auth_source: str = "basic_api_token"
 
     @classmethod
     def from_env(cls, env: dict[str, str] | None = None) -> "JiraConfig":
@@ -155,9 +168,11 @@ class JiraConfig:
         proxy_secret = source.get("USAYD_JIRA_AUTH_VAR", "").strip()
         if proxy_user and proxy_secret:
             username, secret = proxy_user, proxy_secret
+            auth_source = "antigravity_network_secret"
         else:
             username = source.get("JIRA_EMAIL", "").strip()
             secret = source.get("JIRA_API_TOKEN", "").strip()
+            auth_source = "basic_api_token"
             if not username or not secret:
                 raise ValueError(
                     "Missing Jira credentials: configure USAYD_JIRA_AUTH_VAR_USERNAME/"
@@ -172,6 +187,7 @@ class JiraConfig:
             secret=secret,
             site_url=site_url,
             cloud_id=cloud_id,
+            auth_source=auth_source,
         )
 
     def authorization_header(self) -> str:
@@ -181,14 +197,16 @@ class JiraConfig:
     def redact(self, text: str) -> str:
         """Strip any accidental credential occurrences from error text."""
         sanitized = text
-        if self.secret:
-            sanitized = sanitized.replace(self.secret, "[REDACTED]")
-        if self.username and "@" in self.username:
-            sanitized = sanitized.replace(self.username, "[REDACTED]")
         auth_val = self.authorization_header()
         sanitized = sanitized.replace(auth_val, "Basic [REDACTED]")
         token_b64 = auth_val.split(" ", 1)[1]
-        sanitized = sanitized.replace(token_b64, "[REDACTED]")
+        if token_b64:
+            sanitized = sanitized.replace(token_b64, "[REDACTED]")
+        if self.secret:
+            sanitized = sanitized.replace(self.secret, "[REDACTED]")
+        if self.username and ("@" in self.username or len(self.username) >= 4):
+            sanitized = sanitized.replace(self.username, "[REDACTED]")
+        sanitized = AUTH_HEADER_VALUE_RE.sub(r"\1 [REDACTED]", sanitized)
         return sanitized
 
 
@@ -204,6 +222,70 @@ def validate_issue_key(issue_key: str, project_key: str) -> str:
             f"Issue key {issue_key!r} is outside allowed project {normalized_project}."
         )
     return normalized_key
+
+
+def validate_idempotency_key(idempotency_key: str) -> str:
+    """Validate an application-level idempotency key."""
+    cleaned = idempotency_key.strip()
+    if not IDEMPOTENCY_KEY_RE.fullmatch(cleaned):
+        raise ValueError(
+            "Invalid idempotency key (allowed: 1-128 chars of A-Za-z0-9._:-)."
+        )
+    return cleaned
+
+
+def validate_label(label: str) -> str:
+    """Validate a Jira label string used in JQL filters."""
+    cleaned = label.strip()
+    if not LABEL_RE.fullmatch(cleaned):
+        raise ValueError("Invalid label (allowed: 1-255 chars of A-Za-z0-9._:-).")
+    return cleaned
+
+
+def validate_jql_extra(jql_extra: str) -> str:
+    """Validate extra JQL filter cannot break parentheses or escape project scope."""
+    cleaned = jql_extra.strip()
+    if not cleaned:
+        raise ValueError("jql_extra cannot be empty whitespace.")
+
+    depth = 0
+    in_quote: str | None = None
+    escaped = False
+    unquoted_chars: list[str] = []
+
+    for ch in cleaned:
+        if in_quote is not None:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == in_quote:
+                in_quote = None
+                unquoted_chars.append(" ")
+            continue
+        if ch in ("'", '"'):
+            in_quote = ch
+            unquoted_chars.append(" ")
+            continue
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth < 0:
+                raise ValueError("jql_extra has unbalanced closing parenthesis.")
+        unquoted_chars.append(ch)
+
+    if in_quote is not None:
+        raise ValueError("jql_extra has an unterminated quoted string.")
+    if depth != 0:
+        raise ValueError("jql_extra has unbalanced parentheses.")
+
+    unquoted = "".join(unquoted_chars)
+    if FORBIDDEN_JQL_RE.search(unquoted):
+        raise ValueError(
+            "jql_extra cannot override 'project' scope or include 'ORDER BY'."
+        )
+    return cleaned
 
 
 def validate_https_url(url: str) -> str:
@@ -362,8 +444,8 @@ def _extract_error_message(raw_body: str, fallback: str) -> str:
                     parts.append(str(msg))
             errors = parsed.get("errors")
             if isinstance(errors, dict):
-                for field, msg in errors.items():
-                    parts.append(f"{field}: {msg}")
+                for field_name, msg in errors.items():
+                    parts.append(f"{field_name}: {msg}")
             if parts:
                 return "; ".join(parts)[:MAX_ERROR_BODY_LEN]
             if parsed.get("message"):
@@ -422,9 +504,23 @@ class JiraClient:
         path: str,
         payload: dict[str, Any] | None = None,
         query: dict[str, Any] | None = None,
+        *,
+        idempotent: bool | None = None,
     ) -> tuple[int, Any]:
-        """Perform an HTTP request with bounded retry and safe error mapping."""
+        """Perform an HTTP request with retry safety tuned to idempotency.
+
+        Non-idempotent requests (default for POST/PATCH) never retry on 5xx,
+        timeouts, or connection errors so ambiguous failures cannot duplicate
+        comments, create duplicate issues, or trigger unintended transitions.
+        HTTP 429 (rejected pre-execution by the gateway) is retried honoring
+        Retry-After (capped at 60s).
+        """
         method_upper = method.upper()
+        is_idempotent = (
+            method_upper in IDEMPOTENT_HTTP_METHODS
+            if idempotent is None
+            else bool(idempotent)
+        )
         url = self._build_url(path, query)
         body = (
             None
@@ -459,7 +555,11 @@ class JiraClient:
                     raw_err = ""
                 err_msg = _extract_error_message(raw_err, str(exc.reason or "HTTP error"))
                 mapped = self._map_http_error(status, method_upper, path, err_msg)
-                if status in RETRYABLE_HTTP_CODES and attempt < self.max_retries:
+                should_retry = (
+                    status == 429
+                    or (is_idempotent and status in RETRYABLE_HTTP_CODES)
+                )
+                if should_retry and attempt < self.max_retries:
                     retry_after = _parse_retry_after(getattr(exc, "headers", None))
                     delay = (
                         retry_after
@@ -474,7 +574,7 @@ class JiraClient:
                 reason = getattr(exc, "reason", exc)
                 safe_msg = self.config.redact(str(reason))[:MAX_ERROR_BODY_LEN]
                 mapped = JiraNetworkError(None, method_upper, path, safe_msg)
-                if attempt < self.max_retries:
+                if is_idempotent and attempt < self.max_retries:
                     self._sleep(self.backoff_base * (2**attempt))
                     last_error = mapped
                     continue
@@ -521,6 +621,7 @@ class JiraClient:
             "POST",
             "/rest/api/3/search/jql",
             payload={"jql": jql, "maxResults": 1, "fields": ["summary", "status", "priority"]},
+            idempotent=True,
         )
         issues = search_data.get("issues", []) if isinstance(search_data, dict) else []
         sample_issue_key = issues[0].get("key") if issues else None
@@ -530,6 +631,7 @@ class JiraClient:
             "site_url": self.config.site_url,
             "cloud_id": self.config.cloud_id,
             "project_key": self.config.project_key,
+            "auth_source": self.config.auth_source,
             "checks": {
                 "myself": {"http_status": myself_status, "account": account},
                 "project": {"http_status": proj_status, "project": project},
@@ -556,6 +658,13 @@ class JiraClient:
         fields: tuple[str, ...] = DEFAULT_LIST_FIELDS,
     ) -> dict[str, Any]:
         """Fetch unresolved issues strictly within the configured project with pagination."""
+        if max_pages is not None and max_pages < 1:
+            raise ValueError("max_pages must be >= 1.")
+        if limit is not None and limit < 1:
+            raise ValueError("limit must be >= 1.")
+        if not (1 <= page_size <= 100):
+            raise ValueError("page_size must be between 1 and 100.")
+
         clauses = [f"project = {self.config.project_key}", "resolution IS EMPTY"]
         if status:
             escaped = status.replace('"', '\\"')
@@ -563,19 +672,21 @@ class JiraClient:
         if priority:
             escaped = priority.replace('"', '\\"')
             clauses.append(f'priority = "{escaped}"')
-        if jql_extra:
-            clauses.append(f"({jql_extra})")
+        if jql_extra is not None:
+            safe_extra = validate_jql_extra(jql_extra)
+            clauses.append(f"({safe_extra})")
         jql = " AND ".join(clauses) + " ORDER BY priority DESC, key ASC"
 
         all_issues: list[dict[str, Any]] = []
         pages: list[dict[str, Any]] = []
+        seen_tokens: set[str] = set()
         next_token: str | None = None
         is_last = True
 
         while True:
             if max_pages is not None and len(pages) >= max_pages:
                 break
-            req_size = max(1, min(page_size, 100))
+            req_size = page_size
             if limit is not None:
                 remaining = limit - len(all_issues)
                 if remaining <= 0:
@@ -590,11 +701,18 @@ class JiraClient:
             if next_token:
                 payload["nextPageToken"] = next_token
 
-            http_status, data = self.request("POST", "/rest/api/3/search/jql", payload=payload)
+            http_status, data = self.request(
+                "POST", "/rest/api/3/search/jql", payload=payload, idempotent=True
+            )
             batch = data.get("issues", []) if isinstance(data, dict) else []
-            next_token = data.get("nextPageToken") if isinstance(data, dict) else None
+            for item in batch:
+                item_key = item.get("key")
+                if item_key is not None:
+                    validate_issue_key(str(item_key), self.config.project_key)
+
+            returned_token = data.get("nextPageToken") if isinstance(data, dict) else None
             is_last = (
-                bool(data.get("isLast", not bool(next_token)))
+                bool(data.get("isLast", not bool(returned_token)))
                 if isinstance(data, dict)
                 else True
             )
@@ -610,8 +728,18 @@ class JiraClient:
             if limit is not None and len(all_issues) >= limit:
                 all_issues = all_issues[:limit]
                 break
-            if is_last or not next_token:
+            if is_last or not returned_token:
                 break
+            token_str = str(returned_token)
+            if token_str in seen_tokens:
+                raise JiraApiError(
+                    http_status,
+                    "POST",
+                    "/rest/api/3/search/jql",
+                    "Pagination loop detected: repeated nextPageToken.",
+                )
+            seen_tokens.add(token_str)
+            next_token = token_str
 
         status_counts = Counter(
             ((item.get("fields") or {}).get("status") or {}).get("name", "Unknown")
@@ -658,6 +786,40 @@ class JiraClient:
             for t in transitions
         ]
         return status, simplified
+
+    def get_issue_status(self, issue_key: str) -> tuple[int, str]:
+        """Fetch the current workflow status name for an issue in the configured project."""
+        key = validate_issue_key(issue_key, self.config.project_key)
+        http_status, data = self.request(
+            "GET", f"/rest/api/3/issue/{key}", query={"fields": "status"}
+        )
+        fields = data.get("fields") if isinstance(data, dict) else {}
+        status_name = ((fields or {}).get("status") or {}).get("name", "")
+        return http_status, str(status_name)
+
+    def _find_comment_by_marker(
+        self, issue_key: str, marker: str
+    ) -> tuple[int, str | None]:
+        """Paginate existing issue comments looking for an exact idempotency marker."""
+        start_at = 0
+        max_results = 100
+        last_status = 200
+        while True:
+            last_status, data = self.request(
+                "GET",
+                f"/rest/api/3/issue/{issue_key}/comment",
+                query={"startAt": start_at, "maxResults": max_results},
+            )
+            comments = data.get("comments", []) if isinstance(data, dict) else []
+            for comment_obj in comments:
+                body_text = adf_to_text(comment_obj.get("body"))
+                if marker in body_text:
+                    return last_status, str(comment_obj.get("id", ""))
+            total = int(data.get("total", len(comments))) if isinstance(data, dict) else 0
+            start_at += len(comments)
+            if not comments or start_at >= total:
+                break
+        return last_status, None
 
     def get_issue_details(self, issue_key: str) -> dict[str, Any]:
         """Fetch full details, transitions, dependencies, and remote links for an issue."""
@@ -717,13 +879,25 @@ class JiraClient:
         *,
         to_name: str | None = None,
         transition_id: str | None = None,
+        expected_current_status: str | None = None,
         comment: str | None = None,
+        idempotency_key: str | None = None,
         dry_run: bool = False,
     ) -> dict[str, Any]:
-        """Transition an issue by exact case-insensitive transition name or ID."""
+        """Transition an issue with current-status precondition and idempotency skip."""
         key = validate_issue_key(issue_key, self.config.project_key)
         if bool(to_name) == bool(transition_id):
             raise ValueError("Provide exactly one of --to or --transition-id.")
+
+        status_http, current_status = self.get_issue_status(key)
+        if (
+            expected_current_status is not None
+            and current_status.strip().lower() != expected_current_status.strip().lower()
+        ):
+            raise ValueError(
+                f"Status precondition failed for {key}: expected "
+                f"{expected_current_status!r}, current status is {current_status!r}."
+            )
 
         trans_status, transitions = self.get_transitions(key)
         selected: dict[str, Any] | None = None
@@ -735,46 +909,65 @@ class JiraClient:
         elif to_name:
             target = to_name.strip().lower()
             for item in transitions:
-                if item["name"].strip().lower() == target or item["to"].strip().lower() == target:
+                if (
+                    item["name"].strip().lower() == target
+                    or item["to"].strip().lower() == target
+                ):
                     selected = item
                     break
         if selected is None:
-            available = ", ".join(f"{t['id']}:{t['name']}->{t['to']}" for t in transitions)
+            available = ", ".join(
+                f"{t['id']}:{t['name']}->{t['to']}" for t in transitions
+            )
             raise ValueError(
                 f"Transition not available for {key}. Available transitions: {available or 'none'}"
             )
 
+        already_in_target = (
+            bool(current_status)
+            and current_status.strip().lower() == selected["to"].strip().lower()
+        )
         payload: dict[str, Any] = {"transition": {"id": selected["id"]}}
-        comment_payload: dict[str, Any] | None = None
-        if comment:
-            comment_payload = {"body": text_to_adf(comment)}
-
         result: dict[str, Any] = {
             "dry_run": dry_run,
             "issue_key": key,
+            "current_status": current_status,
+            "status_http_status": status_http,
             "transitions_http_status": trans_status,
             "selected_transition": selected,
             "endpoint": f"/rest/api/3/issue/{key}/transitions",
             "payload": payload,
         }
-        if comment_payload is not None:
-            result["comment_endpoint"] = f"/rest/api/3/issue/{key}/comment"
-            result["comment_payload"] = comment_payload
 
-        if dry_run:
-            return result
-
-        post_status, post_data = self.request(
-            "POST", f"/rest/api/3/issue/{key}/transitions", payload=payload
-        )
-        result["http_status"] = post_status
-        result["response"] = post_data
-        if comment_payload is not None:
-            c_status, c_data = self.request(
-                "POST", f"/rest/api/3/issue/{key}/comment", payload=comment_payload
+        if already_in_target:
+            result["skipped"] = True
+            result["reason"] = "already_in_target_status"
+            result["http_status"] = status_http
+        elif not dry_run:
+            post_status, post_data = self.request(
+                "POST",
+                f"/rest/api/3/issue/{key}/transitions",
+                payload=payload,
+                idempotent=False,
             )
-            result["comment_http_status"] = c_status
-            result["comment_response"] = c_data
+            result["http_status"] = post_status
+            result["response"] = post_data
+
+        if comment:
+            comment_result = self.add_comment(
+                key,
+                comment,
+                idempotency_key=idempotency_key,
+                dry_run=dry_run,
+            )
+            result["comment_result"] = comment_result
+            if "http_status" in comment_result:
+                result["comment_http_status"] = comment_result["http_status"]
+            if "response" in comment_result:
+                result["comment_response"] = comment_result["response"]
+            result["comment_endpoint"] = comment_result["endpoint"]
+            result["comment_payload"] = comment_result["payload"]
+
         return result
 
     def add_comment(
@@ -782,23 +975,52 @@ class JiraClient:
         issue_key: str,
         body_text: str,
         *,
+        idempotency_key: str | None = None,
         dry_run: bool = False,
     ) -> dict[str, Any]:
-        """Add an ADF comment to an issue in the configured project."""
+        """Add an ADF comment safely (non-retryable POST + optional marker dedup)."""
         key = validate_issue_key(issue_key, self.config.project_key)
-        payload = {"body": text_to_adf(body_text)}
+        text = (body_text or "").strip()
+        if not text:
+            raise ValueError("Comment or description text cannot be empty.")
+
         endpoint = f"/rest/api/3/issue/{key}/comment"
+        normalized_idem_key: str | None = None
+        existing_comment_id: str | None = None
+        comments_http_status: int | None = None
+
+        if idempotency_key is not None:
+            normalized_idem_key = validate_idempotency_key(idempotency_key)
+            marker = f"[idempotency:{normalized_idem_key}]"
+            if marker not in text:
+                text = f"{text}\n\n{marker}"
+            comments_http_status, existing_comment_id = self._find_comment_by_marker(
+                key, marker
+            )
+
+        payload = {"body": text_to_adf(text)}
         result: dict[str, Any] = {
             "dry_run": dry_run,
             "issue_key": key,
             "endpoint": endpoint,
             "payload": payload,
         }
+        if normalized_idem_key is not None:
+            result["idempotency_key"] = normalized_idem_key
+        if existing_comment_id is not None:
+            result["skipped"] = True
+            result["reason"] = "idempotency_key_exists"
+            result["existing_comment_id"] = existing_comment_id
+            result["http_status"] = comments_http_status
+            return result
         if dry_run:
             return result
-        http_status, data = self.request("POST", endpoint, payload=payload)
+
+        http_status, data = self.request(
+            "POST", endpoint, payload=payload, idempotent=False
+        )
         result["http_status"] = http_status
-        result["response"] = data
+        result["response"] = _strip_email_addresses(data)
         return result
 
     def link_pr(
@@ -831,10 +1053,106 @@ class JiraClient:
         }
         if dry_run:
             return result
-        http_status, data = self.request("POST", endpoint, payload=payload)
+        # Deterministic globalId makes Jira Cloud remotelink POST an idempotent upsert.
+        http_status, data = self.request(
+            "POST", endpoint, payload=payload, idempotent=True
+        )
         result["http_status"] = http_status
         result["response"] = data
         return result
+
+    def ensure_test_issue(
+        self,
+        summary: str,
+        *,
+        label: str = DEFAULT_TEST_ISSUE_LABEL,
+        description: str = DEFAULT_TEST_ISSUE_DESC,
+        dry_run: bool = False,
+    ) -> dict[str, Any]:
+        """Reuse or create a single dedicated integration test Task in the project."""
+        clean_summary = summary.strip()
+        if not clean_summary:
+            raise ValueError("summary cannot be empty.")
+        clean_label = validate_label(label)
+
+        # Intentionally omits `resolution IS EMPTY` so resolved test issues are reused.
+        jql = f'project = {self.config.project_key} AND labels = "{clean_label}" ORDER BY key ASC'
+        search_status, search_data = self.request(
+            "POST",
+            "/rest/api/3/search/jql",
+            payload={
+                "jql": jql,
+                "maxResults": 5,
+                "fields": ["summary", "status", "issuetype", "labels"],
+            },
+            idempotent=True,
+        )
+        matches = search_data.get("issues", []) if isinstance(search_data, dict) else []
+        if matches:
+            existing = matches[0]
+            existing_key = validate_issue_key(
+                str(existing.get("key", "")), self.config.project_key
+            )
+            fields = existing.get("fields") or {}
+            return {
+                "created": False,
+                "reused": True,
+                "dry_run": dry_run,
+                "issue_key": existing_key,
+                "status": (fields.get("status") or {}).get("name"),
+                "summary": fields.get("summary"),
+                "label": clean_label,
+                "http_status": search_status,
+            }
+
+        payload: dict[str, Any] = {
+            "fields": {
+                "project": {"key": self.config.project_key},
+                "issuetype": {"name": "Task"},
+                "summary": clean_summary[:255],
+                "description": text_to_adf(description),
+                "labels": [clean_label],
+            }
+        }
+        if dry_run:
+            return {
+                "created": False,
+                "reused": False,
+                "dry_run": True,
+                "label": clean_label,
+                "search_http_status": search_status,
+                "endpoint": "/rest/api/3/issue",
+                "payload": payload,
+            }
+
+        create_status, create_data = self.request(
+            "POST", "/rest/api/3/issue", payload=payload, idempotent=False
+        )
+        new_key = validate_issue_key(
+            str((create_data or {}).get("key", "")), self.config.project_key
+        )
+        return {
+            "created": True,
+            "reused": False,
+            "dry_run": False,
+            "issue_key": new_key,
+            "label": clean_label,
+            "http_status": create_status,
+            "response": create_data,
+        }
+
+
+def _strip_email_addresses(obj: Any) -> Any:
+    """Recursively remove emailAddress fields from Jira JSON responses."""
+    if isinstance(obj, dict):
+        return {
+            k: _strip_email_addresses(v)
+            for k, v in obj.items()
+            if k != "emailAddress"
+        }
+    if isinstance(obj, list):
+        return [_strip_email_addresses(item) for item in obj]
+    return obj
 
 
 def _print_json(data: Any) -> None:
@@ -848,7 +1166,7 @@ def _format_verify(report: dict[str, Any]) -> None:
     perms = checks["permissions"]
     search = checks["search_jql"]
     print(f"Jira Base URL: {report['base_url']}")
-    print(f"Project Key: {report['project_key']}")
+    print(f"Project Key: {report['project_key']} | Auth Source: {report['auth_source']}")
     print(f"GET /rest/api/3/myself: HTTP {myself['http_status']} ({myself['account'].get('displayName', 'unknown')}, active={myself['account'].get('active')})")
     print(f"GET /rest/api/3/project/{report['project_key']}: HTTP {proj['http_status']} (id={proj['project'].get('id')}, name={proj['project'].get('name')})")
     print(f"GET /rest/api/3/mypermissions: HTTP {perms['http_status']}")
@@ -919,7 +1237,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_list = sub.add_parser("list", help="List unresolved issues via paginated POST /rest/api/3/search/jql.")
     p_list.add_argument("--status", help="Filter by exact status name.")
     p_list.add_argument("--priority", help="Filter by exact priority name.")
-    p_list.add_argument("--jql-extra", help="Additional JQL clause combined with AND.")
+    p_list.add_argument("--jql-extra", help="Additional JQL clause combined with AND (cannot override project).")
     p_list.add_argument("--max-pages", type=int, help="Maximum number of pages to fetch.")
     p_list.add_argument("--limit", type=int, help="Maximum number of issues to return.")
     p_list.add_argument("--json", action="store_true", help="Output JSON.")
@@ -932,19 +1250,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_trans_list.add_argument("issue_key", help="Issue key in the configured project.")
     p_trans_list.add_argument("--json", action="store_true", help="Output JSON.")
 
-    p_trans = sub.add_parser("transition", help="Transition an issue status (supports --dry-run).")
+    p_trans = sub.add_parser("transition", help="Transition an issue status (supports --dry-run and precondition).")
     p_trans.add_argument("issue_key", help="Issue key in the configured project.")
     target_group = p_trans.add_mutually_exclusive_group(required=True)
     target_group.add_argument("--to", dest="to_name", help="Target transition name or status name.")
     target_group.add_argument("--transition-id", help="Exact Jira transition ID.")
+    p_trans.add_argument("--expected-status", dest="expected_current_status", help="Abort if current status differs.")
     p_trans.add_argument("--comment", help="Optional plain-text comment posted after transition.")
+    p_trans.add_argument("--idempotency-key", help="Optional idempotency key for the attached comment.")
     p_trans.add_argument("--dry-run", action="store_true", help="Print planned payload without modifying Jira.")
 
-    p_comment = sub.add_parser("comment", help="Add an ADF comment to an issue (supports --dry-run).")
+    p_comment = sub.add_parser("comment", help="Add an ADF comment to an issue (supports --dry-run and dedup).")
     p_comment.add_argument("issue_key", help="Issue key in the configured project.")
     body_group = p_comment.add_mutually_exclusive_group(required=True)
     body_group.add_argument("--body", help="Comment text.")
     body_group.add_argument("--body-file", type=Path, help="Read comment text from UTF-8 file.")
+    p_comment.add_argument("--idempotency-key", help="Prevent duplicate comment creation on retry/re-run.")
     p_comment.add_argument("--dry-run", action="store_true", help="Print planned payload without modifying Jira.")
 
     p_link = sub.add_parser("link-pr", help="Link a GitHub pull request URL to an issue (supports --dry-run).")
@@ -953,6 +1274,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_link.add_argument("--title", help="Link title.")
     p_link.add_argument("--summary", help="Optional short summary.")
     p_link.add_argument("--dry-run", action="store_true", help="Print planned payload without modifying Jira.")
+
+    p_test = sub.add_parser("ensure-test-issue", help="Reuse or create one dedicated integration test Task.")
+    p_test.add_argument("--summary", required=True, help="Summary for the test Task if created.")
+    p_test.add_argument("--label", default=DEFAULT_TEST_ISSUE_LABEL, help="Unique label used to locate/reuse the test Task.")
+    p_test.add_argument("--description", default=DEFAULT_TEST_ISSUE_DESC, help="Description if created.")
+    p_test.add_argument("--dry-run", action="store_true", help="Print planned payload without creating an issue.")
 
     return parser
 
@@ -1018,7 +1345,9 @@ def main(argv: list[str] | None = None, client: JiraClient | None = None) -> int
                 args.issue_key,
                 to_name=args.to_name,
                 transition_id=args.transition_id,
+                expected_current_status=args.expected_current_status,
                 comment=args.comment,
+                idempotency_key=args.idempotency_key,
                 dry_run=args.dry_run,
             )
             _print_json(result)
@@ -1031,7 +1360,10 @@ def main(argv: list[str] | None = None, client: JiraClient | None = None) -> int
                 else args.body
             )
             result = active_client.add_comment(
-                args.issue_key, text, dry_run=args.dry_run
+                args.issue_key,
+                text,
+                idempotency_key=args.idempotency_key,
+                dry_run=args.dry_run,
             )
             _print_json(result)
             return 0
@@ -1042,6 +1374,16 @@ def main(argv: list[str] | None = None, client: JiraClient | None = None) -> int
                 args.url,
                 title=args.title,
                 summary=args.summary,
+                dry_run=args.dry_run,
+            )
+            _print_json(result)
+            return 0
+
+        if args.command == "ensure-test-issue":
+            result = active_client.ensure_test_issue(
+                args.summary,
+                label=args.label,
+                description=args.description,
                 dry_run=args.dry_run,
             )
             _print_json(result)

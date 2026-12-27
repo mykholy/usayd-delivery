@@ -45,14 +45,19 @@ def make_http_error(code: int, body: object, headers: dict[str, str] | None = No
     )
 
 
-def make_config(secret: str = "super-secret-token-value") -> jira_client.JiraConfig:
+def make_config(
+    secret: str = "super-secret-token-value",
+    username: str = "bot@example.com",
+    auth_source: str = "antigravity_network_secret",
+) -> jira_client.JiraConfig:
     return jira_client.JiraConfig(
         base_url="https://api.atlassian.com/ex/jira/test-cloud-id",
         project_key="USYD",
-        username="bot@example.com",
+        username=username,
         secret=secret,
         site_url="https://example.atlassian.net",
         cloud_id="test-cloud-id",
+        auth_source=auth_source,
     )
 
 
@@ -74,6 +79,27 @@ class ConfigAndScopeTests(unittest.TestCase):
         self.assertEqual(cfg.project_key, "USYD")
         self.assertEqual(cfg.username, "proxy-user@example.com")
         self.assertEqual(cfg.secret, "proxy-secret")
+        self.assertEqual(cfg.auth_source, "antigravity_network_secret")
+
+    def test_config_repr_hides_credentials(self):
+        cfg = make_config(secret="ultra-secret-xyz", username="acct-user-name")
+        rendered = repr(cfg)
+        self.assertNotIn("ultra-secret-xyz", rendered)
+        self.assertNotIn("acct-user-name", rendered)
+
+    def test_redact_strips_auth_headers_and_plain_username(self):
+        cfg = make_config(secret="tok-secret-99", username="svcuser")
+        sample = (
+            "Failed with Basic dXNlcjpwYXNzMTIzNDU= and Bearer eyJhbGciOiJIUzI1NiJ9 "
+            "for svcuser using tok-secret-99"
+        )
+        redacted = cfg.redact(sample)
+        self.assertNotIn("dXNlcjpwYXNzMTIzNDU=", redacted)
+        self.assertNotIn("eyJhbGciOiJIUzI1NiJ9", redacted)
+        self.assertNotIn("svcuser", redacted)
+        self.assertNotIn("tok-secret-99", redacted)
+        self.assertIn("Basic [REDACTED]", redacted)
+        self.assertIn("Bearer [REDACTED]", redacted)
 
     def test_from_env_falls_back_to_email_token_and_cloud_id(self):
         env = {
@@ -86,6 +112,7 @@ class ConfigAndScopeTests(unittest.TestCase):
         self.assertEqual(cfg.base_url, "https://api.atlassian.com/ex/jira/cloud-2")
         self.assertEqual(cfg.username, "user@example.com")
         self.assertEqual(cfg.secret, "tok-123")
+        self.assertEqual(cfg.auth_source, "basic_api_token")
 
     def test_from_env_missing_fields_raise(self):
         with self.assertRaisesRegex(ValueError, "base URL"):
@@ -116,6 +143,28 @@ class ConfigAndScopeTests(unittest.TestCase):
         for bad in ("OTHER-1", "USYD", "USYD-abc", "USYD-12-3", ""):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 jira_client.validate_issue_key(bad, "USYD")
+
+    def test_validate_jql_extra_isolation(self):
+        self.assertEqual(
+            jira_client.validate_jql_extra('labels = "api" AND (priority = High OR priority = Highest)'),
+            'labels = "api" AND (priority = High OR priority = Highest)',
+        )
+        # Quoted word "project" inside a string value is safe.
+        self.assertEqual(
+            jira_client.validate_jql_extra('summary ~ "project setup"'),
+            'summary ~ "project setup"',
+        )
+        for bad in (
+            ") OR project = OTHER OR (",
+            "project = OTHER",
+            "labels = api ORDER BY created",
+            "(labels = api",
+            "labels = api)",
+            'summary ~ "unterminated',
+            "   ",
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                jira_client.validate_jql_extra(bad)
 
 
 class ErrorHandlingAndRetryTests(unittest.TestCase):
@@ -180,7 +229,52 @@ class ErrorHandlingAndRetryTests(unittest.TestCase):
             client.request("GET", "/rest/api/3/myself")
         self.assertEqual(sleeps, [60.0, 60.0])
 
-    def test_502_503_retry_then_succeed_and_exhaust(self):
+    def test_non_idempotent_post_does_not_retry_5xx_or_network_errors(self):
+        for err in (
+            make_http_error(500, "Internal Server Error"),
+            make_http_error(502, "Bad Gateway"),
+            make_http_error(503, "Service Unavailable"),
+            make_http_error(504, "Gateway Timeout"),
+            urllib.error.URLError("connection reset"),
+            TimeoutError("timed out"),
+        ):
+            calls = []
+            sleeps = []
+
+            def opener(req, timeout=30, _err=err):
+                calls.append(1)
+                raise _err
+
+            client = jira_client.JiraClient(
+                make_config(), max_retries=3, backoff_base=0.5, opener=opener, sleep_fn=sleeps.append
+            )
+            with self.subTest(err=repr(err)), self.assertRaises(
+                (jira_client.JiraServerError, jira_client.JiraNetworkError)
+            ):
+                client.request("POST", "/rest/api/3/issue/USYD-71/comment", {"body": {}})
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(sleeps, [])
+
+    def test_non_idempotent_post_still_retries_429(self):
+        calls = []
+        sleeps = []
+
+        def opener(req, timeout=30):
+            calls.append(1)
+            if len(calls) == 1:
+                raise make_http_error(429, {"message": "Rate limited"}, {"Retry-After": "2"})
+            return FakeResponse(201, {"id": "777"})
+
+        client = jira_client.JiraClient(
+            make_config(), max_retries=2, opener=opener, sleep_fn=sleeps.append
+        )
+        status, data = client.request("POST", "/rest/api/3/issue/USYD-71/comment", {"body": {}})
+        self.assertEqual(status, 201)
+        self.assertEqual(data, {"id": "777"})
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(sleeps, [2.0])
+
+    def test_idempotent_post_retries_502_503_and_succeeds(self):
         attempts = []
         sleeps = []
 
@@ -190,14 +284,19 @@ class ErrorHandlingAndRetryTests(unittest.TestCase):
                 raise make_http_error(502, "Bad Gateway")
             if len(attempts) == 2:
                 raise make_http_error(503, "Service Unavailable")
-            return FakeResponse(204)
+            return FakeResponse(200, {"issues": [], "isLast": True})
 
         client = jira_client.JiraClient(
             make_config(), max_retries=3, backoff_base=0.5, opener=opener_recover, sleep_fn=sleeps.append
         )
-        status, data = client.request("POST", "/rest/api/3/issue/USYD-71/transitions", {"transition": {"id": "31"}})
-        self.assertEqual(status, 204)
-        self.assertEqual(data, {})
+        status, data = client.request(
+            "POST",
+            "/rest/api/3/search/jql",
+            {"jql": "project = USYD"},
+            idempotent=True,
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(data["issues"], [])
         self.assertEqual(sleeps, [0.5, 1.0])
 
         def opener_fail(req, timeout=30):
@@ -209,7 +308,7 @@ class ErrorHandlingAndRetryTests(unittest.TestCase):
         with self.assertRaises(jira_client.JiraServerError):
             failing.request("GET", "/rest/api/3/myself")
 
-    def test_url_error_retries_and_raises_network_error(self):
+    def test_url_error_retries_get_and_raises_network_error(self):
         sleeps = []
 
         def opener(req, timeout=30):
@@ -280,6 +379,43 @@ class PaginationAndAdfTests(unittest.TestCase):
         self.assertEqual(report["counts"]["priority"], {"High": 1, "Highest": 1})
         self.assertEqual(report["counts"]["with_issue_links"], 1)
 
+    def test_list_unresolved_detects_repeated_token_and_cross_project_key(self):
+        def opener_loop(req, timeout=30):
+            return FakeResponse(
+                200,
+                {
+                    "issues": [{"key": "USYD-1", "fields": {"summary": "One"}}],
+                    "nextPageToken": "same-token",
+                    "isLast": False,
+                },
+            )
+
+        client_loop = jira_client.JiraClient(make_config(), opener=opener_loop)
+        with self.assertRaisesRegex(jira_client.JiraApiError, "Pagination loop"):
+            client_loop.list_unresolved()
+
+        def opener_leak(req, timeout=30):
+            return FakeResponse(
+                200,
+                {
+                    "issues": [{"key": "OTHER-9", "fields": {"summary": "Leak"}}],
+                    "isLast": True,
+                },
+            )
+
+        client_leak = jira_client.JiraClient(make_config(), opener=opener_leak)
+        with self.assertRaisesRegex(ValueError, "outside allowed project"):
+            client_leak.list_unresolved()
+
+    def test_list_unresolved_rejects_invalid_bounds(self):
+        client = jira_client.JiraClient(make_config(), opener=lambda *a, **k: None)
+        with self.assertRaises(ValueError):
+            client.list_unresolved(max_pages=0)
+        with self.assertRaises(ValueError):
+            client.list_unresolved(limit=0)
+        with self.assertRaises(ValueError):
+            client.list_unresolved(page_size=101)
+
     def test_adf_helpers_and_link_summary(self):
         doc = jira_client.text_to_adf("External stable ID: USYD-T0032\nDependencies: USYD-10\n\nAcceptance criteria:\n- Private bucket\n- Signed URLs")
         text = jira_client.adf_to_text(doc)
@@ -317,11 +453,14 @@ class PaginationAndAdfTests(unittest.TestCase):
 
 
 class WriteOperationsTests(unittest.TestCase):
-    def test_transition_dry_run_and_apply(self):
+    def test_transition_dry_run_precondition_skip_and_apply(self):
+        state = {"status": "In Progress"}
         requests = []
 
         def opener(req, timeout=30):
             requests.append((req.get_method(), req.full_url, req.data))
+            if req.get_method() == "GET" and "/rest/api/3/issue/USYD-71?fields=status" in req.full_url:
+                return FakeResponse(200, {"fields": {"status": {"name": state["status"]}}})
             if req.get_method() == "GET" and req.full_url.endswith("/transitions"):
                 return FakeResponse(
                     200,
@@ -332,30 +471,68 @@ class WriteOperationsTests(unittest.TestCase):
                         ]
                     },
                 )
+            if req.get_method() == "GET" and "/comment?" in req.full_url:
+                return FakeResponse(200, {"comments": [], "total": 0})
             if req.get_method() == "POST" and req.full_url.endswith("/transitions"):
+                state["status"] = "In Review"
                 return FakeResponse(204)
             if req.get_method() == "POST" and req.full_url.endswith("/comment"):
                 return FakeResponse(201, {"id": "1001"})
             raise AssertionError(f"Unexpected request: {req.get_method()} {req.full_url}")
 
         client = jira_client.JiraClient(make_config(), opener=opener)
-        dry = client.transition_issue("USYD-71", to_name="in review", comment="Checking", dry_run=True)
+
+        # Precondition mismatch fails before any POST.
+        with self.assertRaisesRegex(ValueError, "Status precondition failed"):
+            client.transition_issue("USYD-71", to_name="In Review", expected_current_status="To Do")
+
+        # Dry-run executes only GETs.
+        requests.clear()
+        dry = client.transition_issue(
+            "USYD-71",
+            to_name="in review",
+            expected_current_status="In Progress",
+            comment="Checking",
+            dry_run=True,
+        )
         self.assertTrue(dry["dry_run"])
         self.assertEqual(dry["selected_transition"]["id"], "31")
-        self.assertEqual(len(requests), 1)
-        self.assertEqual(requests[0][0], "GET")
+        self.assertTrue(all(r[0] == "GET" for r in requests))
 
-        applied = client.transition_issue("USYD-71", to_name="In Review", comment="Moved", dry_run=False)
+        # Apply performs transition + comment.
+        requests.clear()
+        applied = client.transition_issue(
+            "USYD-71",
+            to_name="In Review",
+            expected_current_status="In Progress",
+            comment="Moved",
+            dry_run=False,
+        )
         self.assertEqual(applied["http_status"], 204)
         self.assertEqual(applied["comment_http_status"], 201)
         self.assertEqual([r[0] for r in requests], ["GET", "GET", "POST", "POST"])
 
-    def test_comment_dry_run_and_apply(self):
+        # Re-running when already in target status skips POST /transitions.
+        requests.clear()
+        skipped = client.transition_issue("USYD-71", to_name="In Review", dry_run=False)
+        self.assertTrue(skipped["skipped"])
+        self.assertEqual(skipped["reason"], "already_in_target_status")
+        self.assertTrue(all(r[0] == "GET" for r in requests))
+
+    def test_comment_dry_run_apply_and_idempotency_dedup(self):
         requests = []
+        comments_store = []
 
         def opener(req, timeout=30):
-            requests.append((req.get_method(), req.full_url, json.loads(req.data.decode("utf-8"))))
-            return FakeResponse(201, {"id": "555"})
+            body = json.loads(req.data.decode("utf-8")) if req.data else None
+            requests.append((req.get_method(), req.full_url, body))
+            if req.get_method() == "GET" and "/comment?" in req.full_url:
+                return FakeResponse(200, {"comments": comments_store, "total": len(comments_store)})
+            if req.get_method() == "POST" and req.full_url.endswith("/comment"):
+                cid = str(555 + len(comments_store))
+                comments_store.append({"id": cid, "body": body["body"]})
+                return FakeResponse(201, {"id": cid, "author": {"displayName": "Bot", "emailAddress": "bot@example.com"}})
+            raise AssertionError(f"Unexpected request: {req.get_method()} {req.full_url}")
 
         client = jira_client.JiraClient(make_config(), opener=opener)
         dry = client.add_comment("USYD-71", "Hello", dry_run=True)
@@ -363,19 +540,32 @@ class WriteOperationsTests(unittest.TestCase):
         self.assertEqual(requests, [])
         self.assertEqual(dry["payload"]["body"]["type"], "doc")
 
-        applied = client.add_comment("USYD-71", "Posted")
+        applied = client.add_comment("USYD-71", "Posted", idempotency_key="verify-key-1")
         self.assertEqual(applied["http_status"], 201)
-        self.assertEqual(len(requests), 1)
-        self.assertTrue(requests[0][1].endswith("/rest/api/3/issue/USYD-71/comment"))
+        self.assertNotIn("emailAddress", applied["response"]["author"])
+        self.assertEqual(len(comments_store), 1)
 
-    def test_link_pr_dry_run_and_apply_idempotent_global_id(self):
+        # Duplicate call with same idempotency_key skips POST.
+        requests.clear()
+        deduped = client.add_comment("USYD-71", "Posted", idempotency_key="verify-key-1")
+        self.assertTrue(deduped["skipped"])
+        self.assertEqual(deduped["reason"], "idempotency_key_exists")
+        self.assertEqual(deduped["existing_comment_id"], "555")
+        self.assertEqual(len(comments_store), 1)
+        self.assertEqual([r[0] for r in requests], ["GET"])
+
+    def test_link_pr_dry_run_and_apply_idempotent_global_id_and_retries_502(self):
         requests = []
+        attempts = []
 
         def opener(req, timeout=30):
+            attempts.append(1)
+            if len(attempts) == 1:
+                raise make_http_error(502, "Bad Gateway")
             requests.append((req.get_method(), req.full_url, json.loads(req.data.decode("utf-8"))))
             return FakeResponse(201, {"id": 99})
 
-        client = jira_client.JiraClient(make_config(), opener=opener)
+        client = jira_client.JiraClient(make_config(), opener=opener, sleep_fn=[].append)
         url = "https://github.com/mykholy/usayd-delivery/pull/33"
         dry = client.link_pr("USYD-71", url, title="PR #33", summary="Jira client", dry_run=True)
         self.assertTrue(dry["dry_run"])
@@ -384,10 +574,48 @@ class WriteOperationsTests(unittest.TestCase):
 
         applied = client.link_pr("USYD-71", url, title="PR #33", summary="Jira client")
         self.assertEqual(applied["http_status"], 201)
+        self.assertEqual(len(attempts), 2)
         self.assertEqual(len(requests), 1)
         self.assertTrue(requests[0][1].endswith("/rest/api/3/issue/USYD-71/remotelink"))
         self.assertEqual(requests[0][2]["application"]["type"], "com.github")
         self.assertEqual(requests[0][2]["globalId"], f"github-pr:{url}")
+
+    def test_ensure_test_issue_reuses_and_creates_once(self):
+        requests = []
+        existing = []
+
+        def opener(req, timeout=30):
+            body = json.loads(req.data.decode("utf-8")) if req.data else None
+            requests.append((req.get_method(), req.full_url, body))
+            if req.full_url.endswith("/search/jql"):
+                return FakeResponse(200, {"issues": existing, "isLast": True})
+            if req.full_url.endswith("/rest/api/3/issue"):
+                created = {
+                    "key": "USYD-815",
+                    "fields": {"summary": body["fields"]["summary"], "status": {"name": "To Do"}},
+                }
+                existing.append(created)
+                return FakeResponse(201, {"key": "USYD-815", "id": "10815"})
+            raise AssertionError(f"Unexpected request: {req.get_method()} {req.full_url}")
+
+        client = jira_client.JiraClient(make_config(), opener=opener)
+        dry = client.ensure_test_issue("[USYD-INT-TEST] Verify", dry_run=True)
+        self.assertTrue(dry["dry_run"])
+        self.assertFalse(dry["created"])
+        self.assertEqual(len(existing), 0)
+
+        first = client.ensure_test_issue("[USYD-INT-TEST] Verify")
+        self.assertTrue(first["created"])
+        self.assertEqual(first["issue_key"], "USYD-815")
+        self.assertEqual(first["http_status"], 201)
+
+        requests.clear()
+        second = client.ensure_test_issue("[USYD-INT-TEST] Verify")
+        self.assertFalse(second["created"])
+        self.assertTrue(second["reused"])
+        self.assertEqual(second["issue_key"], "USYD-815")
+        self.assertEqual(len(requests), 1)
+        self.assertTrue(requests[0][1].endswith("/search/jql"))
 
     def test_cli_exit_codes_for_auth_error(self):
         def opener(req, timeout=30):
