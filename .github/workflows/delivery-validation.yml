@@ -16,6 +16,8 @@ jobs:
         run: python3 -m unittest discover -s automation -p test_source_integrity.py
       - name: Test offline Jira import scope
         run: python3 -m unittest discover -s jira -p test_jira_import_scope.py
+      - name: Test Jira REST integration client
+        run: python3 -m unittest discover -s jira -p test_jira_client.py
       - name: Validate immutable specification and task baseline
         run: python3 automation/preflight.py
       - name: Validate live overlay and screen catalog
