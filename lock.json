@@ -3,9 +3,9 @@
   "session_id": "a45eac0e-7e42-44d0-95e7-1d0ee1192be4",
   "task_key": "USYD-64",
   "acquired_at": "2026-12-27T14:58:11Z",
-  "heartbeat_at": "2026-12-27T15:33:33Z",
+  "heartbeat_at": "2026-12-27T16:01:50Z",
   "expires_at": "2026-12-27T16:33:33Z",
   "ttl_seconds": 3600,
-  "status": "locked",
+  "status": "released",
   "notes": "Autonomous MVP Recovery & Release (Phases 1-6)"
 }
