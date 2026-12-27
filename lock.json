@@ -1,11 +1,11 @@
 {
   "owner": "autonomous-release-coordinator",
-  "session_id": "a45eac0e-7e42-44d0-95e7-1d0ee1192be4",
+  "session_id": "824f6a85-8122-45b9-a4f4-4c09ef4fb384",
   "task_key": "USYD-64",
-  "acquired_at": "2026-12-27T14:58:11Z",
-  "heartbeat_at": "2026-12-27T16:01:50Z",
-  "expires_at": "2026-12-27T16:33:33Z",
+  "acquired_at": "2026-12-27T16:19:32Z",
+  "heartbeat_at": "2026-12-27T16:19:32Z",
+  "expires_at": "2026-12-27T17:19:32Z",
   "ttl_seconds": 3600,
-  "status": "released",
-  "notes": "Autonomous MVP Recovery & Release (Phases 1-6)"
+  "status": "locked",
+  "notes": "Final MVP Delivery: Scheduler, First-Party Ingress, Contract Aliases, Staging Acceptance & Owner Register"
 }
