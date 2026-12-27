@@ -1,11 +1,11 @@
 {
-  "owner": "phase-f-qa-worker",
-  "session_id": "fbee57bd-c263-4bab-94c5-84c4e4c0992d",
+  "owner": "autonomous-release-coordinator",
+  "session_id": "c1a17c34-4f13-4083-be55-472c0775f086",
   "task_key": "USYD-64",
-  "acquired_at": "2026-12-27T10:38:50Z",
-  "heartbeat_at": "2026-12-27T10:48:59Z",
-  "expires_at": "2026-12-27T11:08:50Z",
-  "ttl_seconds": 1800,
-  "status": "released",
-  "notes": "Phase F complete; ops docs merged"
+  "acquired_at": "2026-12-27T12:47:51Z",
+  "heartbeat_at": "2026-12-27T12:47:51Z",
+  "expires_at": "2026-12-27T13:47:51Z",
+  "ttl_seconds": 3600,
+  "status": "locked",
+  "notes": "Phases H-K: Jira reconciliation, MVP backend/frontend completion, staging & 15-step acceptance"
 }
