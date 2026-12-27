@@ -74,3 +74,11 @@ The items below are **planned additive contracts** referenced by existing backlo
 - **Fixtures vs live integration:** Clearly label fixture-backed screens (`sample-data`) vs `0.5.0` live-integrated screens in mobile PRs.
 - **No Flutter changes by full-stack operator:** All `50` unresolved `flutter`-labeled Jira issues remain with the mobile owner.
 - **Consumer parity follow-up:** Track formal signed OpenAPI artifact release and SDK re-pinning under `USYD-80` and `USYD-743`.
+
+---
+
+## OpenAPI 0.10.0 Pin Update (2026-12-27T16:00Z)
+
+- **Pinned `usayd-api` `main` SHA:** `f65338e4e12fabffc17c94c0f875136d04e7a5f7`
+- **Authoritative live contract:** [`docs/api/implemented.openapi.json`](https://github.com/mykholy/usayd-api/blob/f65338e4e12fabffc17c94c0f875136d04e7a5f7/docs/api/implemented.openapi.json) **`0.10.0`** (`59` operations matching routes; `usayd-flutter` untouched).
+- **New endpoints available for mobile integration:** booking `cancel`/`reschedule`, `teacher/availability` CRUD, `lessons/{lessonId}/attendance`, `me/checkout` (sandbox flag OFF by default), `subscriptions/{id}/renew|cancel|refund-request`, `me/notifications` & `read`, LiveKit join payload inside `POST /api/v1/lessons/{lessonId}/join` (no `Idempotency-Key` persistence; `recording_enabled: false`), and `/api/v1/admin/*` CRUD.

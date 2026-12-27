@@ -82,3 +82,31 @@ Executed against booted `usayd-api` (`127.0.0.1:18080`, MySQL `usayd_api_testing
 - Temporary `/tmp/phase_f_*` files deleted.
 - `usayd_api_testing` reset cleanly with `php artisan migrate:fresh --force`.
 - Working trees verified spotless on `main` across `usayd-api`, `usayd-web`, and `usayd-flutter`.
+
+---
+
+## 15-Step Real E2E, Staging Verification & Local Restore Drill (2026-12-27T16:00Z)
+
+### Live Staging Verification
+- API `https://usayd-api-staging.mavvix.com`: HTTP `200`, `X-Usayd-Revision: f65338e4e12fabffc17c94c0f875136d04e7a5f7`, `database: connected`, `redis: connected`.
+- Web `https://usayd-web-staging.mavvix.com`: HTTP `200`, `X-Usayd-Revision: 2ae0d7ba7777b09f349a4540cfcf4d53ff9339b9`, `verify-staging.mjs --expected-sha 2ae0d7ba7777b09f349a4540cfcf4d53ff9339b9` **8/8 PASS**, `robots.txt` `Disallow: /`.
+
+### Complete 15-Step Real E2E Acceptance (Local Booted API + MySQL 8 + Redis 7 + Pilot Seed)
+1. `[01] PASS` Student registration (`HTTP 201`)
+2. `[02] PASS` Login 4 roles (`HTTP 200/200/200/200`)
+3. `[03] PASS` Program & plan selection (`markets=1, programs=3, plan=eg-arabic-monthly`)
+4. `[04] PASS` Sandbox checkout (`HTTP 201, tx=1`)
+5. `[05] PASS` Signed payment webhook + dedup (`bad=401, ok=200, replay=200`)
+6. `[06] PASS` Subscription activation (`HTTP 200, status=ACTIVE`)
+7. `[07] PASS` Teacher availability & slot discovery (`created=201/201/201, listed=3`)
+8. `[08] PASS` Booking confirm/replay/conflict (`create=201, replay=201, conflict=409`)
+9. `[09] PASS` Join meeting w/ LiveKit HS256 JWT (`student=200, teacher=200, other=403, roomRecord=False`) — caught & fixed HTTP 500 idempotency bug in PR `#95`!
+10. `[10] PASS` Attendance & completion (`mark=201, learner_get=200`)
+11. `[11] PASS` Teacher report draft → publish (`draft=201, draft_hidden=404, publish=200`)
+12. `[12] PASS` Student views published report (`HTTP 200`)
+13. `[13] PASS` Reschedule & cancel booking (`resched=200, cancel=200`)
+14. `[14] PASS` Subscription renew/refund/cancel (`renew=200, refund=200, cancel=200`)
+15. `[15] PASS` Admin RBAC, audit reason & reminders (`non_admin=403, no_reason=403, payments=200, flags=200, unread=1`)
+
+### Isolated Local MySQL Backup & Restore Rehearsal
+- `mysqldump` → `usayd_api_restore_verify` → `tables: 28/28`, `triggers: 2/2`, `users: 4/4` → dropped restore DB & deleted dump file (local-only rehearsal; operator must repeat against staging DB per runbook).

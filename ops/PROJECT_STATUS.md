@@ -67,3 +67,16 @@ Live query against `project = USYD ORDER BY key ASC` returned **815 issues** (`U
 ## 4. Go/No-Go Summary Recommendation
 - **Engineering RC readiness (code, local MySQL/Redis/ClamAV, integrated HTTP E2E, Web build/CI):** **READY (`GO` for internal/staging deployment candidate).**
 - **Public production launch:** **`NO-GO`** until `USYD-809..813`, `USYD-65`, `USYD-71`, `USYD-77`, `USYD-814`, and explicit written owner authorization are attached to Jira.
+
+---
+
+## MVP Recovery & Release Checkpoint (2026-12-27T16:00Z)
+
+- **API (`mykholy/usayd-api`):** `main` & live staging @ `f65338e4e12fabffc17c94c0f875136d04e7a5f7` (OpenAPI **`0.10.0`**, `59` verified operations, MySQL + Redis connected). PRs merged this session: `#88`, `#80`, `#81`, `#79`, `#89`, `#90`, `#91`, `#92`, `#93`, `#94`, `#95`.
+- **Web (`mykholy/usayd-web`):** `main` & live staging @ `2ae0d7ba7777b09f349a4540cfcf4d53ff9339b9` (`verify-staging.mjs --expected-sha` **8/8 PASS**). PRs merged this session: `#41`, `#42`, `#43`.
+- **Delivery (`mykholy/usayd-delivery`):** PR `#36` merged (`90bfd7f`); this checkpoint updates all operational docs.
+- **Flutter (`mykholy/usayd-flutter`):** Read-only, untouched.
+- **Jira (`USYD`):** **815 total | 132 Done | 644 To Do | 27 In Progress | 12 In Review** (`683` unresolved = `33` Epics + `650` non-Epics; `24` `launch-dec2026-critical` unresolved; `5` Highest unresolved).
+- **Real E2E Acceptance:** **15/15 PASS** (including LiveKit HS256 JWT `roomRecord: false`, HMAC webhook dedup, cancel/reschedule, attendance, report draft->publish, renew/refund/cancel, admin RBAC + `require.reason`, reminders).
+- **Local MySQL Backup/Restore Rehearsal:** **PASS** (`28/28` tables, `2/2` triggers, `4/4` users; local-only — staging drill remains operator action).
+- **Production Verdict:** **NO-GO** (engineering MVP code & E2E complete; blocked on owner gates `USYD-809..813`, `USYD-65`, VIDEO contract `USYD-93`, and staging operator actions).

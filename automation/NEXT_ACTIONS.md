@@ -130,3 +130,15 @@ API #64 (USYD-363) rejects blank lesson identifiers and adds three regression te
 
 ## 13 Dec — core journey execution follow-up
 API #61 merged at `95d7e50` and main CI/security passed. Web #37 merged at `b0d4794` after all exact-head checks and CodeRabbit passed; main CI not yet verified. API #62 refreshed at `31687b7`, duplicate/malformed/oversize list checks and four regression tests, API/security/independent CI passed. API #70 (USYD-415) opened as draft at `024635a`, bounded scoped availability query, six unit tests, security/independent passed and API CI in progress at checkpoint; Jira In Progress. Jira comments 10553–10559. Live count 97/780 Done; launch-critical 29, snapshot before this cycle 12 To Do,12 In Progress,5 In Review. Remaining branch refresh was limited by tool-call budget; do not mark synchronized. No live payment, booking or meeting proof. See `dec13_core_followup` in LIVE_DELIVERY_STATE.json. Preserve source and historical snapshots.
+
+---
+
+## Immediate Operator & Owner Actions (2026-12-27T16:00Z)
+
+1. **Forge Staging Operator (5 min):**
+   - Set `SESSION_DOMAIN=null` in Forge API env (`usayd-api-staging.mavvix.com`) and mount first-party ingress (`USYD-814`).
+   - Run `php artisan usayd:seed-pilot-catalog` on Forge API staging.
+   - Run staging backup/restore rehearsal per `ops/STAGING_DEPLOY_AND_ROLLBACK_RUNBOOK.md`.
+2. **Owner Approvals:** Review and sign off `USYD-809..813`, `USYD-65`, and VIDEO contract `USYD-93`.
+3. **Optional Follow-up Engineering (Non-Blocking):** Alias exact legacy paths for `USYD-348` (`PUT /teachers/me/availability`), `USYD-367` (`POST /payments/checkout`), and `USYD-482` (bulk `POST /me/notifications/read`).
+4. **Live Revisions at Checkpoint:** API `f65338e4e12fabffc17c94c0f875136d04e7a5f7` (OpenAPI `0.10.0`), Web `2ae0d7ba7777b09f349a4540cfcf4d53ff9339b9`.
