@@ -166,3 +166,17 @@ All 25 transitions executed via `jira/jira_client.py transition --to "Done" --ex
 - **Transitioned to `In Progress` (partial, `3`):** `USYD-348`, `USYD-367`, `USYD-482`.
 - **Reopened to `In Progress` (`1`):** `USYD-361` (VIDEO contract `USYD-93` & LiveKit gate `USYD-811`).
 - **Protected gates untouched:** `USYD-809..813`, `USYD-65`, `USYD-93`, `USYD-64`, `USYD-71`, `USYD-77`, `USYD-78`, `USYD-80`, `USYD-814`, `USYD-112`, `USYD-115`, `USYD-119`, `USYD-514..516`, `USYD-528`, and all `50` Flutter tickets.
+
+---
+
+## Final Live Reconciliation Addendum (2026-12-27T16:28Z)
+
+- **Live Jira totals (`project = USYD`):** **`815` total | `134` Done | `644` To Do | `25` In Progress | `12` In Review** (`681` unresolved = `33` Epics + `648` non-Epics).
+- **By Priority (unresolved):** `Highest`: `5` (`USYD-71`, `77`, `78`, `80`, `814`), `High`: `552` (`USYD-348` closed), `Medium`: `124` (`USYD-482` closed) — sum `681`.
+- **By `launch-dec2026-critical` label:** `30` total (`6` `Done`, **`24` unresolved**: `5` `In Review`, `13` `In Progress`, `6` `To Do`).
+- **By Repo Label (unresolved, overlapping labels):** `api`: `405` (`USYD-348` & `USYD-482` closed), `web`: `148`, `unlabeled`: `79`, `flutter`: `50`, `design`: `8`, `security`: `1`.
+- **Sprint Completion (selected):** `S00`: `30/30`, `S01`: `10/10`, `S02`: `46/71`, `S03`: `5/6`, `S04`: `1/6`, `Backlog/No Sprint`: `10/67`.
+- **Transitioned to `Done` this run (`2`):** `USYD-348` (`PUT /api/v1/teachers/me/availability`, PR `#97`), `USYD-482` (bulk `POST /api/v1/me/notifications/read`, PR `#97`).
+- **Evidence comments attached (status unchanged):** `USYD-71`, `USYD-77` (linked PR `#96`), `USYD-80` (linked PR `#97`), `USYD-814` (linked PR `#44`), `USYD-64`.
+- **Unchanged protected items:** `USYD-367` (`In Progress`, gated on `USYD-812`), `USYD-361` (`In Progress`, gated on `USYD-93` & `USYD-811`), `USYD-93` (`To Do`), `USYD-809..813`, `USYD-65`, and all `50` `flutter` tickets.
+

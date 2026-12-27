@@ -110,3 +110,18 @@ Executed against booted `usayd-api` (`127.0.0.1:18080`, MySQL `usayd_api_testing
 
 ### Isolated Local MySQL Backup & Restore Rehearsal
 - `mysqldump` → `usayd_api_restore_verify` → `tables: 28/28`, `triggers: 2/2`, `users: 4/4` → dropped restore DB & deleted dump file (local-only rehearsal; operator must repeat against staging DB per runbook).
+
+---
+
+## Final Categorized Evidence Summary (2026-12-27T16:28Z)
+
+| Evidence Category | Scope / Target | Status | Details |
+|---|---|---|---|
+| **Unit Tests** | `usayd-web` (`100/100`), `usayd-api` OpenAPI (`13/13`), arch boundaries (`6/6`), Pint | **PASS** | `first-party-proxy.test.mjs`, `mvp-client` & smoke tests green; `publish_api_contract.py` PASS (`0.11.0`, SHA256 `2bf0b125...`). |
+| **Local Integration** | `usayd-api` PR `#96` scheduler (`3/3` Redis), PR `#97` contract aliases (`5/5` Redis, 46 assertions), 15-step local E2E, local MySQL restore (`28/28` tables) | **PASS** | MySQL `8.0.46` + Redis `7.0.15`; `schedule:list` verified 3 tasks with `withoutOverlapping` + `onOneServer`. |
+| **Mocked Browser** | `usayd-web` Playwright + `axe-core` (`programs-preview.spec.ts` + `live-catalog-strip.spec.ts`: `12/12` PASS) | **PASS** | AR/EN, light/dark, desktop + mobile, 0 axe violations. |
+| **Real Staging API** | `https://usayd-api-staging.mavvix.com` (`a863e26350b9cebe1d0ce8b0319ef90600c9208f`) & Web proxy `https://usayd-web-staging.mavvix.com` (`a83bb5d4fe7d758adda92b07d85c77c6b2e92bf3`) | **PASS** | `2026-12-27T16:34:16Z`: `/up` `200`, `/api/v1/health` `200` (DB+Redis connected), AR/EN `/programs` (3 tracks), `/public/markets` (`EG`), `/public/pricing` (3 EGP plans), proxy `/sanctum/csrf-cookie` `204` (`Cache-Control: no-store`, 2 `Set-Cookie`), proxy `/api/v1/public/markets|programs|pricing` `200`. |
+| **Real Staging Smoke (HTTP)** | `verify-staging.mjs --expected-sha a83bb5d4fe7d758adda92b07d85c77c6b2e92bf3` | **PASS (`8/8`)** | `2026-12-27T16:34:15Z`: `/`, `/login`, `/programs`, 3 track details, `/robots.txt` (`Disallow: /`), `/sitemap.xml`. |
+| **Real Staging Browser Auth E2E** | Host-only cookies + login/logout + 15-step browser flow on staging | **BLOCKED (Operator)** | API currently emits `domain=.mavvix.com`. Requires setting `NEXT_PUBLIC_API_BASE_URL` on Web + `SESSION_DOMAIN=null` on API first (`USYD-814`). |
+| **External Vendor / Infra** | S3 `--object-roundtrip` + bucket policy (`USYD-71`), LiveKit credential rotation + 2-adult PoC (`USYD-811`), Forge cron + Supervisor worker + staging backup/restore (`USYD-77`) | **BLOCKED (Owner/Ops)** | Owner ran listing-only `usayd:verify-staging-storage` (PASS). No production objects touched; LiveKit recording stays OFF. |
+
