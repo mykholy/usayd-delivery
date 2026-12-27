@@ -3,9 +3,9 @@
   "session_id": "fbee57bd-c263-4bab-94c5-84c4e4c0992d",
   "task_key": "USYD-64",
   "acquired_at": "2026-12-27T10:38:50Z",
-  "heartbeat_at": "2026-12-27T10:38:50Z",
+  "heartbeat_at": "2026-12-27T10:48:59Z",
   "expires_at": "2026-12-27T11:08:50Z",
   "ttl_seconds": 1800,
-  "status": "locked",
-  "notes": "Phase F full-stack E2E release verification"
+  "status": "released",
+  "notes": "Phase F complete; ops docs merged"
 }
