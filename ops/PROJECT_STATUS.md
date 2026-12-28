@@ -118,7 +118,7 @@ Live query against `project = USYD ORDER BY key ASC` returned **815 issues** (`U
 ## Dec 28 Jira Reconciliation & Staging Verification Checkpoint (`2026-12-28T07:52Z`)
 
 - **Live Jira (`USYD`):** **`815` total | `138` Done | `643` To Do | `23` In Progress | `11` In Review** (`677` unresolved; `24` `launch-dec2026-critical` unresolved).
-- **Staging Verification:** Web staging 8/8 routes PASS (`12eece9b`), API staging healthy (`77fa12ea`), host-only cookies and Chromium auth E2E verified.
+- **Staging Verification:** Web staging 8/8 routes PASS (`12eece9b`), API staging healthy (`77fa12ea`), host-only cookies and Chromium auth E2E verified (referencing prior USYD-814 API/auth cookie baseline while `/login` UI stays closed notice per USYD-528).
 - **3-Scenario Dec 30 Forecast:** Conservative `141` Done / Expected `144` Done / Accelerated `154` Done (`ops/DEC30_RELEASE_EXECUTION_MATRIX.md`).
 
 

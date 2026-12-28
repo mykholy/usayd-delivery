@@ -1,6 +1,6 @@
 # Usayd Academy — December 30, 2026 Accelerated Release Matrix
 
-**Updated:** `2026-12-28T02:18Z` (`2026-12-28 04:18 Africa/Cairo`)  
+**Updated:** `2026-12-28T07:52Z` (`2026-12-28 09:52 Africa/Cairo`)  
 **Target RC:** `2026-12-29 23:59 Africa/Cairo` (`2026-12-29T21:59Z`)  
 **Scope:** All **`28`** known unresolved release-related issues (`24` labeled `launch-dec2026-critical` + `4` additional dependencies: `USYD-78`, `USYD-93`, `USYD-361`, `USYD-367`).
 
