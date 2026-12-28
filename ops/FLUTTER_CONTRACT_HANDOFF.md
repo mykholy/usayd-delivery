@@ -96,3 +96,11 @@ The items below are **planned additive contracts** referenced by existing backlo
 - **Still unsupported / gated:** `POST /api/v1/payments/checkout` (`USYD-367`, gated on `USYD-812`), chat/messaging (`CHAT_CONTRACT.md`), and live video recording (`roomRecord: false`).
 - **Flutter repository status:** `mykholy/usayd-flutter` @ `ffb133b` — **strictly untouched (read-only)**.
 
+---
+
+## OpenAPI 0.12.0 Pin Update (`2026-12-28T02:20Z`)
+
+- **Pinned `usayd-api` `main` SHA:** `6172e506245f284121ecc95b93886fc9288a693c` (`OpenAPI 0.12.0`, `62` ops, SHA256 `e3fc87dd17496b263991dd592b2597b57b6396eb71afa663d28641badb537af7`, blob `dc07034f46ff196d433949cd8a0f223dceb23316`).
+- **Delta from `0.11.0`:** Added admin-only `GET /api/v1/admin/audit-events` (no breaking changes to learner/teacher mobile endpoints; `usayd-flutter` untouched).
+
+
