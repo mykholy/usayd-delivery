@@ -3,9 +3,9 @@
   "session_id": "e0aa77fc-eedb-430d-b9e6-3aa05f9c7ea9",
   "task_key": "USYD-64",
   "acquired_at": "2026-12-28T02:15:25Z",
-  "heartbeat_at": "2026-12-28T02:25:04Z",
+  "heartbeat_at": "2026-12-28T02:29:41Z",
   "expires_at": "2026-12-28T02:40:04Z",
   "ttl_seconds": 900,
-  "status": "locked",
+  "status": "released",
   "notes": "Dec 30 Accelerated Sprint: Admin Audit Logs API (0.12.0), Portal Timezone/Audit/ProgramDetail Web PR, Live Staging Verify & 37-Ticket Audit"
 }
