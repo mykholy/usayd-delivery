@@ -1,11 +1,11 @@
 {
   "owner": "swarm-coordinator",
-  "session_id": "d0655c7a-a10f-4dab-b96d-aedf62dff74a",
+  "session_id": "0c10733f-f13e-4c72-af85-98ec1e14531c",
   "task_key": "USYD-64",
-  "acquired_at": "2026-12-28T15:45:58Z",
-  "heartbeat_at": "2026-12-28T21:17:14Z",
-  "expires_at": "2026-12-28T21:46:28Z",
+  "acquired_at": "2026-12-28T21:25:04Z",
+  "heartbeat_at": "2026-12-28T21:25:04Z",
+  "expires_at": "2026-12-28T21:55:04Z",
   "ttl_seconds": 1800,
-  "status": "released",
-  "notes": "Native Swarm Dec 30 Parallel Delivery"
+  "status": "locked",
+  "notes": "Maximum Autonomous Swarm Wave 3+ (19 workers)"
 }
