@@ -3,8 +3,8 @@
   "session_id": "3b2ec78b-d3ba-4210-9244-e00be6d92423",
   "task_key": "USYD-64",
   "acquired_at": "2026-12-28T00:45:05Z",
-  "heartbeat_at": "2026-12-28T00:45:05Z",
-  "expires_at": "2026-12-28T01:00:05Z",
+  "heartbeat_at": "2026-12-28T00:55:55Z",
+  "expires_at": "2026-12-28T01:10:55Z",
   "ttl_seconds": 900,
   "status": "locked",
   "notes": "Dec 28-30 Final Sprint: Staging Browser Auth E2E, Portal UX/Timezone/Error Fixes, Contract Parity, Dec30 Matrix"
