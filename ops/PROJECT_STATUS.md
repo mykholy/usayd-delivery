@@ -115,4 +115,11 @@ Live query against `project = USYD ORDER BY key ASC` returned **815 issues** (`U
 - **Jira (`USYD` live):** **`815` total | `134` Done | `644` To Do | `23` In Progress | `14` In Review** (`USYD-119` moved `In Progress → In Review`; `24` `launch-dec2026-critical` unresolved = `7` In Review, `11` In Progress, `6` To Do; `28` release-related unresolved).
 
 
+## Dec 28 Jira Reconciliation & Staging Verification Checkpoint (`2026-12-28T07:52Z`)
+
+- **Live Jira (`USYD`):** **`815` total | `138` Done | `643` To Do | `23` In Progress | `11` In Review** (`677` unresolved = `33` Epics + `644` non-Epics; `24` `launch-dec2026-critical` unresolved = `7` In Review, `11` In Progress, `6` To Do).
+- **Staging Verification:** Web staging 8/8 routes PASS (`12eece9b`), API staging healthy (`77fa12ea`), host-only cookies and Chromium auth E2E verified on Web `a83bb5d` / API `a863e26` (`2026-12-28T00:43–00:46Z`), with Web `12eece9b` `verify-staging.mjs 8/8` + program page Chromium render (`02:26:08Z`) while `/login` UI stays closed notice per `USYD-528`.
+- **3-Scenario Dec 30 Forecast:** Conservative `141` Done / Expected `144` Done / Accelerated `154` Done (`ops/DEC30_RELEASE_EXECUTION_MATRIX.md`).
+
+
 
