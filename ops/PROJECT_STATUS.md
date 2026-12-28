@@ -112,13 +112,13 @@ Live query against `project = USYD ORDER BY key ASC` returned **815 issues** (`U
 - **API (`mykholy/usayd-api`):** `main` & live staging @ `77fa12ea19ab66176bae6bf72bcf5719d045289b` (PR `#98`: `GET /api/v1/admin/audit-events`, OpenAPI **`0.12.0`**, `62` ops, SHA256 `e3fc87dd17496b263991dd592b2597b57b6396eb71afa663d28641badb537af7`; PR `#99`: fixed live-staging unauthenticated **HTTP `500` → `401`** `problem+json` when `Accept: application/json` is omitted — verified live on `/api/v1/me`, `/api/v1/admin/users`, `/api/v1/admin/audit-events`, and Web proxy).
 - **Web (`mykholy/usayd-web`):** `main` & live staging @ `12eece9b8f9ba15ce7494e3e97112f3495be63e4` (PR `#48`: admin `audit-events` tab, `LearnerLessonDetail` IANA timezone, `LiveProgramDetailPanel` on `/programs/[slug]`, OpenAPI `0.12.0` pin manifest; `20/20` Playwright/axe PASS; `verify-staging.mjs` **`8/8` PASS** @ `2026-12-28T02:26:08Z`; live Chromium `/programs/quran-memorization` renders **`1200.00 EGP / monthly`**).
 - **Flutter (`mykholy/usayd-flutter`):** `ffb133be55cb3f1c5fcc19f8df6c780be9065bc4` — **read-only, untouched**.
-- **Jira (`USYD` live):** **`815` total | `138` Done | `643` To Do | `23` In Progress | `11` In Review** (`677` unresolved = `33` Epics + `644` non-Epics; `24` `launch-dec2026-critical` unresolved; `28` release-related unresolved).
+- **Jira (`USYD` live):** **`815` total | `134` Done | `644` To Do | `23` In Progress | `14` In Review** (`USYD-119` moved `In Progress → In Review`; `24` `launch-dec2026-critical` unresolved = `7` In Review, `11` In Progress, `6` To Do; `28` release-related unresolved).
 
 
 ## Dec 28 Jira Reconciliation & Staging Verification Checkpoint (`2026-12-28T07:52Z`)
 
-- **Live Jira (`USYD`):** **`815` total | `138` Done | `643` To Do | `23` In Progress | `11` In Review** (`677` unresolved; `24` `launch-dec2026-critical` unresolved).
-- **Staging Verification:** Web staging 8/8 routes PASS (`12eece9b`), API staging healthy (`77fa12ea`), host-only cookies and Chromium auth E2E verified (referencing prior USYD-814 API/auth cookie baseline while `/login` UI stays closed notice per USYD-528).
+- **Live Jira (`USYD`):** **`815` total | `138` Done | `643` To Do | `23` In Progress | `11` In Review** (`677` unresolved = `33` Epics + `644` non-Epics; `24` `launch-dec2026-critical` unresolved = `7` In Review, `11` In Progress, `6` To Do).
+- **Staging Verification:** Web staging 8/8 routes PASS (`12eece9b`), API staging healthy (`77fa12ea`), host-only cookies and Chromium auth E2E verified on Web `a83bb5d` / API `a863e26` (`2026-12-28T00:43–00:46Z`), with Web `12eece9b` `verify-staging.mjs 8/8` + program page Chromium render (`02:26:08Z`) while `/login` UI stays closed notice per `USYD-528`.
 - **3-Scenario Dec 30 Forecast:** Conservative `141` Done / Expected `144` Done / Accelerated `154` Done (`ops/DEC30_RELEASE_EXECUTION_MATRIX.md`).
 
 
