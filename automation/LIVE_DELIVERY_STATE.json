@@ -3196,13 +3196,13 @@
     "jira_live": {
       "project": "USYD",
       "total": 815,
-      "done": 138,
-      "to_do": 643,
-      "in_progress": 23,
-      "in_review": 11,
-      "unresolved": 677,
+      "done": 134,
+      "to_do": 644,
+      "in_progress": 25,
+      "in_review": 12,
+      "unresolved": 681,
       "epics_unresolved": 33,
-      "non_epics_unresolved": 644,
+      "non_epics_unresolved": 648,
       "highest_unresolved": [
         "USYD-71",
         "USYD-77",
@@ -3261,13 +3261,13 @@
     },
     "jira_live": {
       "total": 815,
-      "done": 138,
-      "to_do": 643,
-      "in_progress": 23,
-      "in_review": 11,
-      "unresolved": 677,
+      "done": 134,
+      "to_do": 644,
+      "in_progress": 24,
+      "in_review": 13,
+      "unresolved": 681,
       "epics_unresolved": 33,
-      "non_epics_unresolved": 644,
+      "non_epics_unresolved": 648,
       "highest_unresolved": [
         "USYD-71",
         "USYD-77",
@@ -3317,13 +3317,13 @@
     },
     "jira_live": {
       "total": 815,
-      "done": 138,
-      "to_do": 643,
+      "done": 134,
+      "to_do": 644,
       "in_progress": 23,
-      "in_review": 11,
-      "unresolved": 677,
+      "in_review": 14,
+      "unresolved": 681,
       "epics_unresolved": 33,
-      "non_epics_unresolved": 644,
+      "non_epics_unresolved": 648,
       "highest_unresolved": [
         "USYD-71",
         "USYD-77",
@@ -3427,6 +3427,9 @@
       "closed_adult_only_pilot": "CONDITIONAL_GO",
       "public_production": "CONDITIONAL_GO"
     },
+    "security_alerts": [
+      "Previously shared AWS IAM and LiveKit credentials remain pending verified rotation before real pilot or production activation; isolated staging engineering may continue with safeguards."
+    ],
     "release_gate_evidence": {
       "checked_at": "2026-12-28T17:20:00Z",
       "closed_adult_only_pilot": "Conditional only; do not start the real pilot without dated evidence for USYD-811/USYD-93 (vendor region/DPA and two-adult PoC with safe credentials), USYD-813 (named support), and staging acceptance for the intended journey. USYD-811, USYD-93 and USYD-813 remain To Do.",
