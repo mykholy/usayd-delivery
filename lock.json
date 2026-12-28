@@ -3,8 +3,8 @@
   "session_id": "0c10733f-f13e-4c72-af85-98ec1e14531c",
   "task_key": "USYD-64",
   "acquired_at": "2026-12-28T21:25:04Z",
-  "heartbeat_at": "2026-12-28T21:25:04Z",
-  "expires_at": "2026-12-28T21:55:04Z",
+  "heartbeat_at": "2026-12-28T21:48:22Z",
+  "expires_at": "2026-12-28T22:18:22Z",
   "ttl_seconds": 1800,
   "status": "locked",
   "notes": "Maximum Autonomous Swarm Wave 3+ (19 workers)"
