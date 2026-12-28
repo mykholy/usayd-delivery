@@ -3,9 +3,9 @@
   "session_id": "d0655c7a-a10f-4dab-b96d-aedf62dff74a",
   "task_key": "USYD-64",
   "acquired_at": "2026-12-28T15:45:58Z",
-  "heartbeat_at": "2026-12-28T21:16:28Z",
+  "heartbeat_at": "2026-12-28T21:17:14Z",
   "expires_at": "2026-12-28T21:46:28Z",
   "ttl_seconds": 1800,
-  "status": "locked",
+  "status": "released",
   "notes": "Native Swarm Dec 30 Parallel Delivery"
 }
