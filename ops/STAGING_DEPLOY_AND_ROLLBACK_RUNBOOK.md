@@ -51,16 +51,17 @@ As confirmed by the owner (`2026-12-07`), both staging sites use automatic deplo
 
 ## 3. Copy-Paste Forge Operator Commands
 
-### 3.1 Migrations (Already Ran `26/26` on `2026-12-27`)
+### 3.1 Migrations (26 Verified + Pending `000030`/`000031` Status Confirmation)
 Take a verified backup first (Section 4), then for future releases run:
 ```bash
 php artisan migrate --force --isolated=1
 php artisan migrate:status
 ```
+- Verify migrations include `2026_12_28_000030_add_classroom_evaluation_and_session_events.php` and `2026_12_28_000031_add_active_slot_unique_index_to_bookings_table.php` (pending operator `migrate:status` confirmation on target environment).
 - A nonzero exit (including migration lock contention) **stops** the release — resolve contention rather than bypassing `--isolated=1`.
 - **Never** run `migrate:fresh`, `db:wipe`, or automatic destructive rollback against staging or production.
 
-### 3.2 Pilot Catalogue Seed & Laravel Scheduler (`PR #96` Merged & Live)
+### 3.2 Pilot Catalogue Seed & Laravel Scheduler (OpenAPI `0.15.0` Live)
 ```bash
 # Already executed idempotently on staging (EG market, 3 programs, 3 EGP plans):
 php artisan usayd:seed-pilot-catalog
@@ -104,12 +105,16 @@ redirect_stderr=true
 stdout_logfile=<SITE_PATH>/storage/logs/worker.log
 stopwaitsecs=60
 ```
-Reload after changing code or env:
+Reload after changing code or env. Note: The sample template above defines program `usayd-staging-worker`, while the provisioned server program on `shobeklobek` is verified as `worker-1278621`:
 ```bash
 sudo supervisorctl reread
 sudo supervisorctl update
-sudo supervisorctl restart usayd-staging-worker:*
+sudo supervisorctl restart worker-1278621:*
+# Or for template installations:
+# sudo supervisorctl restart usayd-staging-worker:*
 php artisan queue:restart
+# Foreground startup/connectivity smoke check (note: an empty queue processes zero jobs; this is a connectivity check, NOT proof of supervised job processing):
+php artisan queue:work redis --once --queue=default --sleep=1 --tries=1
 ```
 
 ---
