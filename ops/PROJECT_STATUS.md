@@ -92,3 +92,17 @@ Live query against `project = USYD ORDER BY key ASC` returned **815 issues** (`U
 - **Owner Decision Register & Security:** Consolidated in `ops/OWNER_DECISION_REGISTER_CONSOLIDATED.md` — **urgent rotation required** for previously shared AWS IAM keys and LiveKit API key/secret.
 - **Four-Tier Verdicts:** Engineering **GO** · Staging **CONDITIONAL GO** (cron/queue/cookie cutover pending) · Closed Adult-Only Pilot **CONDITIONAL GO** (rotation + LiveKit PoC + S3 roundtrip + staging browser E2E pending) · Public Production **NO-GO** (`USYD-809..813`, `USYD-65`, `USYD-93`).
 
+---
+
+## Dec 28 Parallel Delivery Sprint Checkpoint (`2026-12-28T00:56Z`)
+
+- **Web (`mykholy/usayd-web`):** `main` & live staging @ `75485d6590ff49764493ed6e3a58e0c0b1120b9e` (`verify-staging.mjs` **8/8 PASS** @ `2026-12-28T01:01:14Z`). Merged & deployed PR `#46` (`0b37f0e`: explicit notification/pricing/availability error states, real IANA timezone propagation via `getPreferences()`, bulk `markAllNotificationsRead()`, `datetime-local` teacher scheduling; `101/101` unit + `16/16` Playwright/axe PASS) and PR `#47` (`75485d6`: `implemented-v0.11.0.manifest.json`, `61` ops; `102/102` unit PASS).
+- **Live Staging Proof (NO mocks):**
+  - Host-only cookies verified (`XSRF-TOKEN` & `usayd_staging_session` without `Domain`, `Secure`, `SameSite=Lax`, session `HttpOnly`, `Cache-Control: no-store`).
+  - Real Chromium auth E2E **PASS**: `register 201`, `me 200` (`Africa/Cairo`), reload `200`, cross-role admin `403/403`, CSRF-rotated relogin `200` → `logout 200` → `me 401`, invalid credentials `401`, **0 5xx**.
+  - S3 `--object-roundtrip` **PASS** (owner run on `shobeklobek`); Redis `7.4.2` active & Supervisor `worker-1278621` RUNNING (`0` failed jobs); outbox `847.19 ms` (`2026-12-27T18:58:02Z`).
+  - Live visual QA screenshots inspected (`home_ar_1440`, `programs_ar_1440`, `programs_ar_390`, `learner_en_1440`).
+- **Jira (`USYD` live):** **`815` total | `134` Done | `644` To Do | `24` In Progress | `13` In Review** (`USYD-814` moved `In Progress → In Review`; `24` `launch-dec2026-critical` unresolved = `6` In Review, `12` In Progress, `6` To Do; `28` release-related unresolved incl. `USYD-78`, `93`, `361`, `367`).
+- **Deadline Execution Matrix:** [DEC30_RELEASE_EXECUTION_MATRIX.md](DEC30_RELEASE_EXECUTION_MATRIX.md) (`3`-scenario forecast: Conservative `137` Done / Expected `141` Done / Accelerated `149` Done).
+
+

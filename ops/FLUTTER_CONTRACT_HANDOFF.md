@@ -88,7 +88,7 @@ The items below are **planned additive contracts** referenced by existing backlo
 ## OpenAPI 0.11.0 Pin Update (2026-12-27T16:28Z)
 
 - **Pinned `usayd-api` `main` & live staging SHA:** `a863e26350b9cebe1d0ce8b0319ef90600c9208f`
-- **Authoritative live contract:** [`docs/api/implemented.openapi.json`](https://github.com/mykholy/usayd-api/blob/a863e26350b9cebe1d0ce8b0319ef90600c9208f/docs/api/implemented.openapi.json) **`0.11.0`** (`61` operations matching production routes; SHA256 `2bf0b1257b15ec9cf3c71051628967ae8e39c422174dbc2e204ec6a023592926`).
+- **Authoritative live contract:** [`docs/api/implemented.openapi.json`](https://github.com/mykholy/usayd-api/blob/a863e26350b9cebe1d0ce8b0319ef90600c9208f/docs/api/implemented.openapi.json) **`0.11.0`** (`61` operations matching production routes; SHA256 `2bf0b1257b15ec9cf3c71051628967ae8e39c422174dbc2e204ec6a023592926`; Git blob `9059db303dfda6b4c7d46af3366aec00e4db543f`; Web pinned via `contracts/implemented-v0.11.0.manifest.json`).
 - **Staging base URL for Flutter:** `https://usayd-api-staging.mavvix.com/api/v1` (Bearer Sanctum auth; do **not** route native mobile traffic through the Web browser proxy).
 - **Newly resolved mobile compatibility aliases (PR `#97`):**
   - `PUT /api/v1/teachers/me/availability` (`USYD-348` → `Done`) — batch 1–20 future UTC slots, `Idempotency-Key`, 409 overlap guard.

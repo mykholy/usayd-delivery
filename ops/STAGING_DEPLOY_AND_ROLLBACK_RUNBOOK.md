@@ -196,3 +196,14 @@ fi
 - `USYD-814`: Set `NEXT_PUBLIC_API_BASE_URL=https://usayd-web-staging.mavvix.com` on Web (`3538212`, rebuild), **then** set `SESSION_DOMAIN=null` on API (`3538206`), and verify host-only cookies + login/logout in a real browser.
 - `USYD-71`: Confirm `AWS_PRIVATE_BUCKET=usayd-academy` and `AWS_PRIVATE_PREFIX=staging/`, run `php artisan usayd:verify-staging-storage --object-roundtrip`, verify bucket public-access block, encryption, lifecycle/retention, and cross-prefix object-level IAM deny policies.
 - `USYD-809..813` & `USYD-65`: Owner legal/academic/LiveKit/commercial/safeguarding/media approvals (see `ops/OWNER_DECISION_REGISTER_CONSOLIDATED.md`).
+
+---
+
+## 8. Verified Owner Forge Server Evidence (`2026-12-27` / `2026-12-28T00:46Z`)
+
+- **Host / Runtime:** `shobeklobek` · PHP `8.4.29` · Laravel `13.49.0` · API SHA `a863e26350b9cebe1d0ce8b0319ef90600c9208f` · Web SHA `a83bb5d4fe7d758adda92b07d85c77c6b2e92bf3` · `26/26` migrations Ran · MySQL + Redis connected.
+- **Scheduler:** `php artisan schedule:list` confirms 3 tasks (`usayd:send-lesson-reminders --minutes=60` every 5 min, `usayd:outbox-worker --once=1 --limit=100` every min, `sanctum:prune-expired --hours=24` daily). Outbox execution observed `2026-12-27T18:58:02Z` (`847.19 ms`). *Remaining:* confirm persistent Forge-managed cron (no duplicate user crontab).
+- **Redis & Supervisor (`2026-12-27T19:01:44Z`, shared server):** Redis `7.4.2` active (`PING: PONG`, uptime `97688s`, `16.58 MB`, no `maxmemory`, `noeviction`). Supervisor `worker-1278621` `RUNNING` (PID `190312`, `--queue=default --sleep=3 --tries=3 --timeout=90`, `0` failed jobs). *Safety rule:* Never flush/restart shared Redis or unrelated workers.
+- **S3 Roundtrip (`USYD-71`):** `php artisan usayd:verify-staging-storage --object-roundtrip` → **PASS** (staging listing permitted, production/root denied, synthetic object write/read/encryption/cleanup PASS; no production objects accessed). *Remaining:* object-level cross-prefix deny, bucket public-access block, lifecycle/retention, key rotation.
+- **Host-Only Cookies (`USYD-814`):** Live response `2026-12-28T00:43:37Z` on `/sanctum/csrf-cookie` → `HTTP/2 204`, `Cache-Control: no-store`; `XSRF-TOKEN` (`Secure`, `SameSite=Lax`, `Path=/`, **no `Domain`**) and `usayd_staging_session` (`Secure`, `HttpOnly`, `SameSite=Lax`, `Path=/`, **no `Domain`**). Real Chromium browser auth E2E **PASS** (`register 201`, `me 200`, reload `200`, cross-role admin `403/403`, CSRF-rotated relogin `200` → `logout 200` → `me 401`, `0` 5xx).
+
