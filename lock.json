@@ -1,11 +1,11 @@
 {
-  "owner": "autonomous-release-coordinator",
-  "session_id": "e0aa77fc-eedb-430d-b9e6-3aa05f9c7ea9",
+  "owner": "swarm-coordinator",
+  "session_id": "d0655c7a-a10f-4dab-b96d-aedf62dff74a",
   "task_key": "USYD-64",
-  "acquired_at": "2026-12-28T02:15:25Z",
-  "heartbeat_at": "2026-12-28T02:29:41Z",
-  "expires_at": "2026-12-28T02:40:04Z",
-  "ttl_seconds": 900,
-  "status": "released",
-  "notes": "Dec 30 Accelerated Sprint: Admin Audit Logs API (0.12.0), Portal Timezone/Audit/ProgramDetail Web PR, Live Staging Verify & 37-Ticket Audit"
+  "acquired_at": "2026-12-28T15:45:58Z",
+  "heartbeat_at": "2026-12-28T15:45:58Z",
+  "expires_at": "2026-12-28T16:15:58Z",
+  "ttl_seconds": 1800,
+  "status": "locked",
+  "notes": "Native Swarm Dec 30 Parallel Delivery"
 }
