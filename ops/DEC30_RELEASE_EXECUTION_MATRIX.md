@@ -79,10 +79,10 @@
 
 ## 3. Three-Scenario Forecast Through December 30, 2026 (`USYD` Total = `815`)
 
-Baseline: **`134` `Done` / `681` unresolved** (`33` Epics, `648` non-Epics; `50` Flutter-owned read-only; `85+` Post-MVP).
+Baseline: **`138` `Done` / `677` unresolved** (`33` Epics, `644` non-Epics; `50` Flutter-owned read-only; `85+` Post-MVP).
 
 | Scenario | New `Done` | Expected `Done` | Expected Unresolved (`815 - Done`) | Expected `launch-dec2026-critical` Unresolved | Key Requirement |
 |---|---:|---:|---:|---:|---|
-| **Conservative** | `+3` | **`137`** | **`678`** | `22` | Independent reviews only; no owner/infra sign-offs |
-| **Expected** | `+6` | **`140`** | **`675`** | `19` | `C` (`78`, `80`, `112`, `119`, `814`) + `77` closed |
-| **Accelerated** | `+16` | **`150`** | **`665`** | `12` | Above + key rotation + `71` + `811`/`93`/`361` PoC + `813` + `515`/`516` |
+| **Conservative** | `+3` | **`141`** | **`674`** | `22` | Independent reviews only; no owner/infra sign-offs |
+| **Expected** | `+6` | **`144`** | **`671`** | `19` | `C` (`78`, `80`, `112`, `119`, `814`) + `77` closed |
+| **Accelerated** | `+16` | **`154`** | **`661`** | `12` | Above + key rotation + `71` + `811`/`93`/`361` PoC + `813` + `515`/`516` |
