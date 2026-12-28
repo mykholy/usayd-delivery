@@ -1,17 +1,17 @@
 # Usayd Academy — API Status & Contract Parity
 
-**Updated:** `2026-12-27`  
-**Read-only source inspected:** `mykholy/usayd-api` `main` @ `7e2d5f1` (`routes/api.php`, `app/Modules/Catalog/Http/Routes/api.php`, `app/Modules/Learning/Http/Routes/api.php`, `docs/api/implemented.openapi.json`).
+**Updated:** `2026-12-28`  
+**Read-only source inspected:** `mykholy/usayd-api` `main` @ `2ee3a1a` (`routes/api.php`, `docs/api/implemented.openapi.json`).
 
 ---
 
-## 1. Published Implemented Contract (`main` @ `7e2d5f1`)
+## 1. Published Implemented Contract (`main` @ `2ee3a1a`)
 
 - **File:** `docs/api/implemented.openapi.json`
-- **Version:** **`0.5.0`** (upgraded from `0.3.0`)
-- **Surface:** **`27` paths, `31` operations** (`100%` parity verified by `./scripts/check-openapi.sh`)
-- **Database migrations:** **`22` reversible MySQL 8.4 migrations** (`migrate:fresh` → `migrate:reset` → `migrate` verified)
-- **Full draft target contract:** `openapi.yaml` (`1.2.0-draft`, `110` paths — post-MVP/approval-gated endpoints remain excluded from runtime until approved).
+- **Version:** **`0.15.0`** (upgraded from `0.3.0` / `0.5.0` / `0.12.0`)
+- **Surface:** **`69` operations** (`100%` parity verified by `./scripts/check-openapi.sh` and `publish_api_contract.py`)
+- **Database migrations:** **`26` reversible MySQL 8.4 migrations** (including `000030` classroom evaluation & session events and `000031` active slot unique index)
+- **Full draft target contract:** `openapi.yaml` (`1.2.0-draft`, `110` paths).
 
 | Method | Path | Route Name | Auth / Middleware | OpenAPI `0.5.0` |
 |---|---|---|---|---|
@@ -108,5 +108,18 @@ All 18 Wave 1 & Wave 2 feature/security/contract PRs (`#52`, `#55`, `#58`, `#62�
 - **Authoritative live revision:** `6172e506245f284121ecc95b93886fc9288a693c` (`usayd-api` PR `#98`).
 - **Implemented contract:** `docs/api/implemented.openapi.json` **`0.12.0`** (`62` operations matching production routes; SHA256 `e3fc87dd17496b263991dd592b2597b57b6396eb71afa663d28641badb537af7`; Git blob `dc07034f46ff196d433949cd8a0f223dceb23316`).
 - **Added:** `GET /api/v1/admin/audit-events` (`role:admin`, paginated immutable `audit_events` reader with `action`, `subject_type`, `actor_id` filters). Web consumer pinned via `contracts/implemented-v0.12.0.manifest.json`.
+
+---
+
+## OpenAPI 0.15.0 Final Runtime Update (`2026-12-28T16:00Z`)
+
+- **Authoritative live revision:** `2ee3a1a98444e0e70bb9575ecbc7d2844251bb73` (`usayd-api` main merge).
+- **Implemented contract:** `docs/api/implemented.openapi.json` **`0.15.0`** (`69` operations matching production routes; SHA256 `fb8c4988a61a3284b29719b4ef9e1690c41e1b9a465ea256c0cc9b97eeb1876d`; Git blob `45a7ff00e618b511f48de671641605fe8700a04e`).
+- **Added in Swarm PRs (#100–#112):**
+  - IAM hardening (`USYD-84`, `120`, `121`, `122`: E.164 phone normalization, MySQL `1062` conflict handling, AgeBand validation policy, timing-safe login enumeration defense).
+  - Booking & Teacher availability hardening (`USYD-90`, `92`, `000031` active slot unique index, `DstSafeTimeParser`, real parallel MySQL InnoDB concurrency tests).
+  - Payments engineering (`USYD-367`, `368`, `99`: checkout quotes, payment checkout, webhook HMAC-SHA256 replay protection, subscription renewal/cancel/refund-request).
+  - Classroom LiveKit sessions & evaluation reports/progress (`USYD-93`, `361`, `490`, `000030` migration, `POST /lessons/{id}/join|leave`, `GET /lessons/{id}/participants`, evaluation rubric & draft/published reports with `expected_revision`, learner progress).
+
 
 

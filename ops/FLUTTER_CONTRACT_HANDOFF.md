@@ -1,10 +1,10 @@
-# Usayd Academy — Flutter Mobile Contract Handoff (`0.5.0` Implemented → `0.8.0` Target Delta)
+# Usayd Academy — Flutter Mobile Contract Handoff (`0.5.0` Implemented → `0.15.0` Target Delta)
 
-**Updated:** `2026-12-27`  
+**Updated:** `2026-12-28`  
 **Audience:** Mobile owner (`mykholy/usayd-flutter`, read-only from full-stack operator; **zero Flutter code changes made**)  
-**Authoritative live runtime contract on `main`:** `mykholy/usayd-api` @ `7e2d5f1` — [`docs/api/implemented.openapi.json`](https://github.com/mykholy/usayd-api/blob/7e2d5f1/docs/api/implemented.openapi.json) **`0.5.0`** (`27` paths, `31` operations; CI run `52096024087` `success`).
+**Authoritative live runtime contract on `main`:** `mykholy/usayd-api` @ `2ee3a1a` — [`docs/api/implemented.openapi.json`](https://github.com/mykholy/usayd-api/blob/2ee3a1a/docs/api/implemented.openapi.json) **`0.15.0`** (`69` operations matching production API routes).
 
-> **Contract governance rule:** Generate and wire mobile HTTP clients **only** from `implemented.openapi.json` (`0.5.0` currently on `main`). Planned/candidate endpoints listed in Section 3 (`0.8.0` target delta) are **NOT** yet merged on `main` and must remain behind fixtures/feature flags until promoted to `implemented.openapi.json`.
+> **Contract governance rule:** Generate and wire mobile HTTP clients **only** from `implemented.openapi.json` (`0.15.0` currently on `main`). Planned/candidate endpoints listed in Section 3 (`0.8.0` target delta) are **NOT** yet merged on `main` and must remain behind fixtures/feature flags until promoted to `implemented.openapi.json`.
 
 ---
 
@@ -102,5 +102,14 @@ The items below are **planned additive contracts** referenced by existing backlo
 
 - **Pinned `usayd-api` `main` SHA:** `6172e506245f284121ecc95b93886fc9288a693c` (`OpenAPI 0.12.0`, `62` ops, SHA256 `e3fc87dd17496b263991dd592b2597b57b6396eb71afa663d28641badb537af7`, blob `dc07034f46ff196d433949cd8a0f223dceb23316`).
 - **Delta from `0.11.0`:** Added admin-only `GET /api/v1/admin/audit-events` (no breaking changes to learner/teacher mobile endpoints; `usayd-flutter` untouched).
+
+---
+
+## OpenAPI 0.15.0 Final Pin Update (`2026-12-28T16:00Z`)
+
+- **Pinned `usayd-api` `main` SHA:** `2ee3a1a98444e0e70bb9575ecbc7d2844251bb73` (`OpenAPI 0.15.0`, `69` ops, SHA256 `fb8c4988a61a3284b29719b4ef9e1690c41e1b9a465ea256c0cc9b97eeb1876d`, blob `45a7ff00e618b511f48de671641605fe8700a04e`, Web manifest `contracts/implemented-v0.15.0.manifest.json`).
+- **Delta from `0.12.0`:** Added payment checkout (`POST /api/v1/payments/checkout`, `GET /api/v1/payments/{id}`), classroom session (`POST /lessons/{id}/join|leave`, `GET /lessons/{id}/participants`), evaluation rubric & draft/published reports (`PUT /lessons/{id}/report-draft`), learner progress (`GET /api/v1/me/progress`, `GET /api/v1/learners/{id}/progress`), subscription renewal/cancel/refund-request, and E.164 phone / age-band validation hardening.
+- **Flutter status:** `mykholy/usayd-flutter` — strictly read-only, untouched.
+
 
 

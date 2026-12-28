@@ -1,3 +1,15 @@
+# Swarm Final Delivery Checkpoint (`2026-12-28T16:00Z`)
+
+- **All Swarm PRs Successfully Merged & Staging Verified:**
+  - `usayd-delivery` PR #41 merged (`574c2f6`).
+  - `usayd-api` Swarm PRs #100–#112 merged (`main` @ `2ee3a1a`, OpenAPI **`0.15.0`**, `69` ops, migrations `000030` & `000031`).
+  - `usayd-web` Swarm PRs #49–#55 merged (`main` @ `92d0064`, 8/8 staging routes PASS, `/classroom/test-id` HTTP 200, `/login?staging=1` fail-closed).
+  - `usayd-flutter` strictly read-only and untouched (`ffb133b`).
+- **Live Jira Counts:** **`815` total | `138` Done | `643` To Do | `23` In Progress | `11` In Review** (`677` unresolved = `33` Epics + `644` non-Epics; `24` `launch-dec2026-critical` unresolved).
+- **Next Operational Steps:** Await owner authorization for public production cutover and flutter promotion.
+
+---
+
 # 9 Dec owner-prioritized execution — week-one core journey
 
 Read [WEEK_ONE_CORE_LAUNCH_2026-12-09.md](../management/WEEK_ONE_CORE_LAUNCH_2026-12-09.md) first for current priorities. Target Dec 16 (stretch); actual subscription, schedule, secure meeting, teacher report, learner report. Preserve existing source, dependencies, and gates. Select independent concrete slices in batches; do not inflate PR count with empty branches. Draft candidates before dependencies may be reviewed, but no unapproved schema/route/activation. API #57–60 and Web #29–32 created and linked to Jira (10462–10470). Initial six CI passed; remaining checks pending. Existing hourly workflow should use this priority when reading repository instructions. No Flutter changes.

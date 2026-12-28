@@ -3356,5 +3356,76 @@
       "expected_done": 140,
       "accelerated_done": 150
     }
+  },
+  "swarm_final_checkpoint": {
+    "updated_at": "2026-12-28T16:00:00Z",
+    "repositories": {
+      "api": {
+        "main_sha": "2ee3a1a98444e0e70bb9575ecbc7d2844251bb73",
+        "staging_sha": "2ee3a1a98444e0e70bb9575ecbc7d2844251bb73",
+        "openapi_version": "0.15.0",
+        "openapi_operations": 69,
+        "openapi_sha256": "fb8c4988a61a3284b29719b4ef9e1690c41e1b9a465ea256c0cc9b97eeb1876d",
+        "openapi_blob": "45a7ff00e618b511f48de671641605fe8700a04e",
+        "merged_prs": [104, 103, 105, 100, 106, 102, 108, 101, 109, 110, 107, 111, 112]
+      },
+      "web": {
+        "main_sha": "92d006487bedc02aab502285ba60a20b565d6615",
+        "staging_sha": "92d006487bedc02aab502285ba60a20b565d6615",
+        "merged_prs": [50, 52, 51, 49, 53, 54, 55],
+        "verify_staging": "PASS (8/8 routes + classroom-test-id + staging /login fail-closed)"
+      },
+      "flutter": {
+        "main_sha": "ffb133be55cb3f1c5fcc19f8df6c780be9065bc4",
+        "scope": "read_only_untouched"
+      }
+    },
+    "staging_evidence": {
+      "host_only_cookies": "PASS",
+      "browser_auth_e2e": "PASS",
+      "s3_object_roundtrip": "PASS",
+      "scheduler_outbox": "PASS",
+      "redis_supervisor": "RUNNING",
+      "staging_revision_headers": "API 2ee3a1a9, Web 92d00648",
+      "negative_rbac_probes": "PASS (401 application/problem+json)",
+      "classroom_route": "PASS (HTTP 200)"
+    },
+    "jira_live": {
+      "total": 815,
+      "done": 138,
+      "to_do": 643,
+      "in_progress": 23,
+      "in_review": 11,
+      "unresolved": 677,
+      "epics_unresolved": 33,
+      "non_epics_unresolved": 644,
+      "highest_unresolved": [
+        "USYD-71",
+        "USYD-77",
+        "USYD-78",
+        "USYD-80",
+        "USYD-814"
+      ],
+      "launch_critical_total": 30,
+      "launch_critical_unresolved": 24,
+      "launch_critical_status": {
+        "In Review": 7,
+        "In Progress": 11,
+        "To Do": 6,
+        "Done": 6
+      },
+      "release_related_unresolved": 28
+    },
+    "dec30_forecast": {
+      "conservative_done": 138,
+      "expected_done": 142,
+      "accelerated_done": 152
+    },
+    "verdicts": {
+      "engineering": "GO",
+      "staging": "GO",
+      "closed_adult_only_pilot": "GO",
+      "public_production": "CONDITIONAL_GO"
+    }
   }
 }

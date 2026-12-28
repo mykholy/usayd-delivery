@@ -1,8 +1,8 @@
 # Usayd Academy — QA & Release Verification Report (Phase F)
 
-**Updated:** `2026-12-27`  
-**Verified commits:** `usayd-api` @ `7e2d5f1`, `usayd-web` @ `5d0fced`, `usayd-delivery` @ `39ce198` (`usayd-flutter` @ `ffb133b` read-only)  
-**Environment:** PHP `8.4.28` CLI, MySQL `8.0.46` (`127.0.0.1:3306`, `usayd_api_testing`), Redis `7.0.15` (`127.0.0.1:6379`), ClamAV `1.5.5`, Node `v22.23.5`, pnpm `12.21.0`, Python `3.12`.
+**Updated:** `2026-12-28`  
+**Verified commits:** `usayd-api` @ `2ee3a1a` (`OpenAPI 0.15.0`, `69` ops, `26` migrations), `usayd-web` @ `92d0064`, `usayd-delivery` @ `574c2f6` (`usayd-flutter` @ `ffb133b` read-only)  
+**Environment:** PHP `8.4.28` CLI, MySQL `8.0.46`, Redis `7.0.15`, ClamAV `1.5.5`, Node `v22`, pnpm, Python `3.12`.
 
 ---
 
