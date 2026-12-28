@@ -3417,15 +3417,21 @@
       "release_related_unresolved": 28
     },
     "dec30_forecast": {
-      "conservative_done": 138,
-      "expected_done": 142,
-      "accelerated_done": 152
+      "conservative_done": 141,
+      "expected_done": 144,
+      "accelerated_done": 154
     },
     "verdicts": {
       "engineering": "GO",
       "staging": "GO",
-      "closed_adult_only_pilot": "GO",
+      "closed_adult_only_pilot": "CONDITIONAL_GO",
       "public_production": "CONDITIONAL_GO"
+    },
+    "release_gate_evidence": {
+      "checked_at": "2026-12-28T17:20:00Z",
+      "closed_adult_only_pilot": "Conditional only; do not start the real pilot without dated evidence for USYD-811/USYD-93 (vendor region/DPA and two-adult PoC with safe credentials), USYD-813 (named support), and staging acceptance for the intended journey. USYD-811, USYD-93 and USYD-813 remain To Do.",
+      "public_production": "Not authorized for cutover; production key rotation and remaining release evidence are separate from staging engineering checks.",
+      "rc_target": "2026-12-29T21:59:00Z (release candidate target, not a pilot or public cutover authorization)"
     }
   }
 }
