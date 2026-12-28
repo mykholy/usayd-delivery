@@ -101,3 +101,12 @@ All 18 Wave 1 & Wave 2 feature/security/contract PRs (`#52`, `#55`, `#58`, `#62�
   - **PR `#97` (`a863e26`):** Backward-compatible contract aliases `PUT /api/v1/teachers/me/availability` (`USYD-348` → `Done`, batch 1–20 future UTC slots, `lockForUpdate()` 409 overlap guard) and `POST /api/v1/me/notifications/read` (`USYD-482` → `Done`, user-scoped bulk mark-read).
 - **Remaining intentionally gated:** `POST /api/v1/payments/checkout` (`USYD-367`, gated on `USYD-812`); `LIVEKIT` recording stays **OFF** (`roomRecord: false`).
 
+---
+
+## OpenAPI 0.12.0 Runtime Update (`2026-12-28T02:20Z`)
+
+- **Authoritative live revision:** `6172e506245f284121ecc95b93886fc9288a693c` (`usayd-api` PR `#98`).
+- **Implemented contract:** `docs/api/implemented.openapi.json` **`0.12.0`** (`62` operations matching production routes; SHA256 `e3fc87dd17496b263991dd592b2597b57b6396eb71afa663d28641badb537af7`; Git blob `dc07034f46ff196d433949cd8a0f223dceb23316`).
+- **Added:** `GET /api/v1/admin/audit-events` (`role:admin`, paginated immutable `audit_events` reader with `action`, `subject_type`, `actor_id` filters). Web consumer pinned via `contracts/implemented-v0.12.0.manifest.json`.
+
+

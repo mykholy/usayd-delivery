@@ -3286,5 +3286,75 @@
       "expected_done": 141,
       "accelerated_done": 149
     }
+  },
+  "dec30_accelerated_sprint_checkpoint": {
+    "updated_at": "2026-12-28T02:26:08Z",
+    "repositories": {
+      "api": {
+        "main_sha": "77fa12ea19ab66176bae6bf72bcf5719d045289b",
+        "staging_sha": "77fa12ea19ab66176bae6bf72bcf5719d045289b",
+        "openapi_version": "0.12.0",
+        "openapi_operations": 62,
+        "openapi_sha256": "e3fc87dd17496b263991dd592b2597b57b6396eb71afa663d28641badb537af7",
+        "openapi_blob": "dc07034f46ff196d433949cd8a0f223dceb23316",
+        "merged_prs_this_run": [
+          98,
+          99
+        ]
+      },
+      "web": {
+        "main_sha": "12eece9b8f9ba15ce7494e3e97112f3495be63e4",
+        "staging_sha": "12eece9b8f9ba15ce7494e3e97112f3495be63e4",
+        "merged_prs_this_run": [
+          48
+        ],
+        "verify_staging": "8/8 PASS"
+      },
+      "flutter": {
+        "main_sha": "ffb133be55cb3f1c5fcc19f8df6c780be9065bc4",
+        "scope": "read_only_untouched"
+      }
+    },
+    "jira_live": {
+      "total": 815,
+      "done": 134,
+      "to_do": 644,
+      "in_progress": 23,
+      "in_review": 14,
+      "unresolved": 681,
+      "epics_unresolved": 33,
+      "non_epics_unresolved": 648,
+      "highest_unresolved": [
+        "USYD-71",
+        "USYD-77",
+        "USYD-78",
+        "USYD-80",
+        "USYD-814"
+      ],
+      "launch_critical_unresolved": 24,
+      "launch_critical_status": {
+        "In Review": 7,
+        "In Progress": 11,
+        "To Do": 6,
+        "Done": 6
+      },
+      "release_related_unresolved": 28,
+      "moved_to_in_review_this_run": [
+        "USYD-119"
+      ]
+    },
+    "section7_classification_28": {
+      "A_engineering_actionable_now": 0,
+      "B_implemented_missing_acceptance": 2,
+      "C_independent_review_required": 5,
+      "D_owner_approval_required": 17,
+      "E_external_infra_vendor": 4,
+      "F_post_mvp_or_flutter": 0
+    },
+    "dec30_forecast": {
+      "conservative_done": 137,
+      "expected_done": 140,
+      "accelerated_done": 150
+    }
   }
 }
