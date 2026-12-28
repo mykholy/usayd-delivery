@@ -180,3 +180,13 @@ All 25 transitions executed via `jira/jira_client.py transition --to "Done" --ex
 - **Evidence comments attached (status unchanged):** `USYD-71`, `USYD-77` (linked PR `#96`), `USYD-80` (linked PR `#97`), `USYD-814` (linked PR `#44`), `USYD-64`.
 - **Unchanged protected items:** `USYD-367` (`In Progress`, gated on `USYD-812`), `USYD-361` (`In Progress`, gated on `USYD-93` & `USYD-811`), `USYD-93` (`To Do`), `USYD-809..813`, `USYD-65`, and all `50` `flutter` tickets.
 
+---
+
+## Dec 28 Sprint Addendum (`2026-12-28T00:56Z`)
+
+- **Live status shift:** `USYD-814` transitioned **`In Progress → In Review`** after live Chromium staging host-only cookie + auth E2E **PASS**.
+- **Current distribution (`815` total):** `134` `Done` | `644` `To Do` | `24` `In Progress` | `13` `In Review` (`681` unresolved = `33` Epics + `648` non-Epics; `24` `launch-dec2026-critical` unresolved = `6` `In Review`, `12` `In Progress`, `6` `To Do`).
+- **Evidence comments added:** `USYD-71` (S3 `--object-roundtrip` PASS), `USYD-77` (scheduler/outbox/Redis 7.4.2/Supervisor), `USYD-814` (host-only cookies + Chromium E2E), `USYD-515` (live catalog strip visual check), `USYD-528` (closed-login safety verified).
+- **Full 28-issue release blocker table & 3-scenario forecast:** [DEC30_RELEASE_EXECUTION_MATRIX.md](DEC30_RELEASE_EXECUTION_MATRIX.md).
+
+

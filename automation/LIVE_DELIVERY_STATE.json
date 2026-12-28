@@ -3226,5 +3226,65 @@
       "closed_adult_only_pilot": "CONDITIONAL_GO",
       "public_production": "NO_GO"
     }
+  },
+  "dec28_parallel_sprint_checkpoint": {
+    "updated_at": "2026-12-28T01:01:15Z",
+    "repositories": {
+      "api": {
+        "main_sha": "a863e26350b9cebe1d0ce8b0319ef90600c9208f",
+        "staging_sha": "a863e26350b9cebe1d0ce8b0319ef90600c9208f",
+        "openapi_version": "0.11.0",
+        "openapi_operations": 61,
+        "openapi_sha256": "2bf0b1257b15ec9cf3c71051628967ae8e39c422174dbc2e204ec6a023592926",
+        "openapi_blob": "9059db303dfda6b4c7d46af3366aec00e4db543f"
+      },
+      "web": {
+        "main_sha": "75485d6590ff49764493ed6e3a58e0c0b1120b9e",
+        "staging_sha": "75485d6590ff49764493ed6e3a58e0c0b1120b9e",
+        "merged_prs_this_run": [
+          46,
+          47
+        ],
+        "verify_staging": "8/8 PASS"
+      },
+      "flutter": {
+        "main_sha": "ffb133be55cb3f1c5fcc19f8df6c780be9065bc4",
+        "scope": "read_only_untouched"
+      }
+    },
+    "staging_evidence": {
+      "host_only_cookies": "PASS (no Domain attribute, Secure, SameSite=Lax, session HttpOnly)",
+      "browser_auth_e2e": "PASS (register 201, me 200, reload 200, cross-role 403/403, CSRF-rotated relogin 200, logout 200 -> 401, 0 5xx)",
+      "s3_object_roundtrip": "PASS (owner run; bucket policy & key rotation pending)",
+      "scheduler_outbox": "PASS (3 tasks listed; outbox 847.19 ms at 2026-12-27T18:58:02Z; persistent cron check pending)",
+      "redis_supervisor": "Redis 7.4.2 active (PING PONG, 16.58 MB, shared); worker-1278621 RUNNING (0 failed jobs)"
+    },
+    "jira_live": {
+      "total": 815,
+      "done": 134,
+      "to_do": 644,
+      "in_progress": 24,
+      "in_review": 13,
+      "unresolved": 681,
+      "epics_unresolved": 33,
+      "non_epics_unresolved": 648,
+      "highest_unresolved": [
+        "USYD-71",
+        "USYD-77",
+        "USYD-78",
+        "USYD-80",
+        "USYD-814"
+      ],
+      "launch_critical_unresolved": 24,
+      "release_related_unresolved": 28,
+      "moved_to_in_review_this_run": [
+        "USYD-814"
+      ]
+    },
+    "dec30_forecast": {
+      "conservative_done": 137,
+      "expected_done": 141,
+      "accelerated_done": 149
+    }
   }
 }

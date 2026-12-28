@@ -64,3 +64,14 @@ All 6 closed critical API implementation items are resolved. The remaining **`24
   - `USYD-64` (`In Review`): updated release checkpoint recorded.
 - **Additional non-labeled issues transitioned to `Done`:** `USYD-348`, `USYD-482` (both linked to API PR `#97`).
 
+---
+
+## Dec 28 Live Staging Proof Addendum (`2026-12-28T00:46Z`)
+
+- **`USYD-814`:** Transitioned **`In Progress → In Review`** after live Chromium staging auth E2E **PASS** (host-only cookies, CSRF rotation, `register 201`, `login 200`, `me 200`, reload `200`, cross-role admin `403/403`, `logout 200` → `401`, `0` 5xx).
+- **`USYD-71`:** Owner ran `usayd:verify-staging-storage --object-roundtrip` → **PASS** (remains `In Review` for bucket policy/retention/rotation).
+- **`USYD-77`:** Confirmed `schedule:list` (3 tasks), outbox `847.19 ms`, Redis `7.4.2`, Supervisor `worker-1278621` RUNNING (`0` failed jobs); remains `In Review` for persistent cron + DB restore drill.
+- **`USYD-515` & `USYD-528`:** Live staging screenshots/checks posted (remain `In Progress` pending `USYD-65`/`810`/`812` and closed-login activation).
+- **Updated launch-critical status distribution (`24` unresolved):** `6` `In Review`, `12` `In Progress`, `6` `To Do`. See [DEC30_RELEASE_EXECUTION_MATRIX.md](DEC30_RELEASE_EXECUTION_MATRIX.md).
+
+

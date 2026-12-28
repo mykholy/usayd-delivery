@@ -160,3 +160,17 @@ API #61 merged at `95d7e50` and main CI/security passed. Web #37 merged at `b0d4
 4. **Owner Decisions:** Complete `ops/OWNER_DECISION_REGISTER_CONSOLIDATED.md` (`USYD-809..813`, `USYD-65`, plus `USYD-93` VIDEO contract).
 5. **Closed Engineering Items This Run:** `USYD-348` and `USYD-482` transitioned to `Done` (OpenAPI `0.11.0`, `61` ops); live Jira **`134` Done / `681` unresolved / `24` launch-critical unresolved**.
 
+---
+
+## Current Operator & Owner Actions (`2026-12-28T00:56Z` — Supersedes Older Lists)
+
+**Already verified DONE (do NOT repeat):** `26/26` migrations, pilot catalog seed, Laravel scheduler (`schedule:list` + outbox `847.19 ms`), Redis `7.4.2` + Supervisor `worker-1278621` RUNNING, S3 `--object-roundtrip` PASS, host-only cookies live (no `Domain`), real Chromium staging auth E2E PASS (`register 201`, `login 200`, `me 200`, `403/403`, `logout 200` → `401`).
+
+1. **URGENT — Rotate Exposed Keys:** Rotate AWS IAM keys (`usayd-staging-s3`, `usayd-production-s3`) and LiveKit API key/secret; store replacements strictly in Forge secret store.
+2. **Forge Ops (`USYD-77`):** Confirm persistent Forge-managed cron for `schedule:run` (do NOT add duplicate crontab), run synthetic isolated queue job check (never flush/restart shared Redis), and execute non-destructive staging `mysqldump` + isolated restore drill.
+3. **AWS Bucket Security (`USYD-71`):** Confirm bucket public-access block, lifecycle/retention policy, object-level cross-prefix IAM deny, and cleanup of `staging/_verification/`.
+4. **LiveKit PoC (`USYD-811`, `USYD-93`, `USYD-361`):** After rotation & DPA confirmation, execute 2-adult synthetic session (`roomRecord: false`).
+5. **Owner Decisions:** Sign off Arabic summary in [OWNER_DECISION_REGISTER_CONSOLIDATED.md](../ops/OWNER_DECISION_REGISTER_CONSOLIDATED.md) (`USYD-809..813`, `USYD-65`, `USYD-93`).
+6. **Execution Matrix & Forecast:** Track all `28` release-related issues in [DEC30_RELEASE_EXECUTION_MATRIX.md](../ops/DEC30_RELEASE_EXECUTION_MATRIX.md).
+
+
