@@ -51,13 +51,13 @@ As confirmed by the owner (`2026-12-07`), both staging sites use automatic deplo
 
 ## 3. Copy-Paste Forge Operator Commands
 
-### 3.1 Migrations (Up to `28/28` including `000030` and `000031`)
+### 3.1 Migrations (26 Verified + Pending `000030`/`000031` Status Confirmation)
 Take a verified backup first (Section 4), then for future releases run:
 ```bash
 php artisan migrate --force --isolated=1
 php artisan migrate:status
 ```
-- Verify migrations include `2026_12_28_000030_add_classroom_evaluation_and_session_events.php` and `2026_12_28_000031_add_active_slot_unique_index_to_bookings_table.php`.
+- Verify migrations include `2026_12_28_000030_add_classroom_evaluation_and_session_events.php` and `2026_12_28_000031_add_active_slot_unique_index_to_bookings_table.php` (pending operator `migrate:status` confirmation on target environment).
 - A nonzero exit (including migration lock contention) **stops** the release — resolve contention rather than bypassing `--isolated=1`.
 - **Never** run `migrate:fresh`, `db:wipe`, or automatic destructive rollback against staging or production.
 
@@ -105,13 +105,15 @@ redirect_stderr=true
 stdout_logfile=<SITE_PATH>/storage/logs/worker.log
 stopwaitsecs=60
 ```
-Reload after changing code or env (verified Supervisor worker program name on shobeklobek: `worker-1278621` or `usayd-staging-worker:*`):
+Reload after changing code or env. Note: The sample template above defines program `usayd-staging-worker`, while the provisioned server program on `shobeklobek` is verified as `worker-1278621`:
 ```bash
 sudo supervisorctl reread
 sudo supervisorctl update
 sudo supervisorctl restart worker-1278621:*
+# Or for template installations:
+# sudo supervisorctl restart usayd-staging-worker:*
 php artisan queue:restart
-# Test one queue worker cycle safely without queue:push:
+# Foreground startup/connectivity smoke check (note: an empty queue processes zero jobs; this is a connectivity check, NOT proof of supervised job processing):
 php artisan queue:work redis --once --queue=default --sleep=1 --tries=1
 ```
 
