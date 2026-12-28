@@ -1,8 +1,8 @@
 # Usayd Academy — QA & Release Verification Report (Phase F)
 
-**Updated:** `2026-12-27`  
-**Verified commits:** `usayd-api` @ `7e2d5f1`, `usayd-web` @ `5d0fced`, `usayd-delivery` @ `39ce198` (`usayd-flutter` @ `ffb133b` read-only)  
-**Environment:** PHP `8.4.28` CLI, MySQL `8.0.46` (`127.0.0.1:3306`, `usayd_api_testing`), Redis `7.0.15` (`127.0.0.1:6379`), ClamAV `1.5.5`, Node `v22.23.5`, pnpm `12.21.0`, Python `3.12`.
+**Phase F tested:** `2026-12-27`  
+**Phase F verified commits:** `usayd-api` @ `7e2d5f1`, `usayd-web` @ `5d0fced`, `usayd-delivery` @ `39ce198` (`usayd-flutter` @ `ffb133b` read-only)  
+**Phase F environment:** PHP `8.4.28` CLI, MySQL `8.0.46`, Redis `7.0.15`, ClamAV `1.5.5`, Node `v22.23.5`, pnpm `12.21.0`, Python `3.12`.
 
 ---
 
@@ -129,3 +129,11 @@ Executed against booted `usayd-api` (`127.0.0.1:18080`, MySQL `usayd_api_testing
 | **Live Unauth `401` Fix (`PR #99`)** | `/api/v1/me`, `/api/v1/admin/users`, `/api/v1/admin/audit-events`, proxy `/api/v1/admin/audit-events` without `Accept: application/json` | **PASS (`2026-12-28T02:26:08Z`)** | Caught real staging HTTP `500` (`Route [login] not defined`), fixed in `bootstrap/app.php`, verified all 4 probes now return **`401`**. |
 | **Live Program Detail (`PR #48`)** | Chromium `https://usayd-web-staging.mavvix.com/programs/quran-memorization` (`12eece9`) | **PASS (`2026-12-28T02:26:08Z`)** | `verify-staging.mjs` `8/8` PASS; `LiveProgramDetailPanel` visible showing `1200.00 EGP / monthly` (`Pilot — charging off`); screenshot `program_detail_en_1440.png` visually inspected. |
 
+
+---
+
+## Swarm exact-commit CI evidence (2026-12-28)
+
+- API `2ee3a1a98444e0e70bb9575ecbc7d2844251bb73`: [API CI](https://github.com/mykholy/usayd-api/actions/runs/52341230314) and [supply-chain security](https://github.com/mykholy/usayd-api/actions/runs/52341230588) succeeded. The pinned implemented contract is `0.15.0` / 69 operations.
+- Web `92d006487bedc02aab502285ba60a20b565d6615`: [Web CI](https://github.com/mykholy/usayd-web/actions/runs/52339987715) succeeded on push.
+- These runs do not reattribute the historical Phase F local matrix or demonstrate real two-adult LiveKit PoC, production checkout, or production cutover. Refer to the dated release matrix and live overlay for remaining gates.

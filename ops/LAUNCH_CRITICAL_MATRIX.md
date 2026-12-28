@@ -1,7 +1,7 @@
 # Usayd Academy — Launch-Critical Dependency Matrix (`30` Issues)
 
-**Updated:** `2026-12-27` (post-Phase H transitions)  
-**Scope:** All **`30`** Jira issues carrying label `launch-dec2026-critical` (`6` transitioned to `Done` in Phase H; `24` remain unresolved).
+**Updated:** `2026-12-28` (post-Swarm merge completion)  
+**Scope:** All **`30`** Jira issues carrying label `launch-dec2026-critical` (`6` transitioned to `Done` in Phase H; `24` remain unresolved, backed by merged core Swarm PRs #100–#112 and #49–#55).
 
 | Key | Summary | Before → Current Status | Classification (Pre-Transition) | Merged PRs | Dependencies | Exact Remaining Work |
 |---|---|---|---|---|---|---|

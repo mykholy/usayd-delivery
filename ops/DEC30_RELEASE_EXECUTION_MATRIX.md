@@ -1,8 +1,8 @@
 # Usayd Academy — December 30, 2026 Accelerated Release Matrix
 
-**Updated:** `2026-12-28T07:52Z` (`2026-12-28 09:52 Africa/Cairo`)  
+**Updated:** `2026-12-28T16:00Z` (`2026-12-28 18:00 Africa/Cairo`)  
 **Target RC:** `2026-12-29 23:59 Africa/Cairo` (`2026-12-29T21:59Z`)  
-**Scope:** All **`28`** known unresolved release-related issues (`24` labeled `launch-dec2026-critical` + `4` additional dependencies: `USYD-78`, `USYD-93`, `USYD-361`, `USYD-367`).
+**Scope:** All core Swarm API (`0.15.0`, 69 ops) and Web PRs (#100–#112, #49–#55, #41) successfully merged and live on staging. **`28`** known unresolved release-related issues tracked (`24` labeled `launch-dec2026-critical` + `4` additional dependencies: `USYD-78`, `USYD-93`, `USYD-361`, `USYD-367`).
 
 ---
 

@@ -122,4 +122,14 @@ Live query against `project = USYD ORDER BY key ASC` returned **815 issues** (`U
 - **3-Scenario Dec 30 Forecast:** Conservative `141` Done / Expected `144` Done / Accelerated `154` Done (`ops/DEC30_RELEASE_EXECUTION_MATRIX.md`).
 
 
+## Final Swarm Delivery Checkpoint (`2026-12-28T16:00Z`)
+
+- **API (`mykholy/usayd-api`):** `main` & live staging @ `2ee3a1a98444e0e70bb9575ecbc7d2844251bb73` (OpenAPI **`0.15.0`**, `69` ops, SHA256 `fb8c4988a61a3284b29719b4ef9e1690c41e1b9a465ea256c0cc9b97eeb1876d`, blob `45a7ff00e618b511f48de671641605fe8700a04e`; all Swarm PRs #100–#112 merged: IAM hardening, booking/teacher availability constraints, payments checkout & webhook HMAC replay protection, classroom LiveKit sessions & evaluation reports/progress).
+- **Web (`mykholy/usayd-web`):** `main` & live staging @ `92d006487bedc02aab502285ba60a20b565d6615` (PRs #50, #52 `/classroom/[lessonId]`, #51 fail-closed staging `/login` gate, #49 visual QA & zero overflow, #53 E2E test hardening, #54 SEO & privacy-safe analytics, #55 OpenAPI `0.15.0` manifest pin). Live staging verification **8/8 PASS** (`verify-staging.mjs`), `/classroom/test-id` HTTP 200, `/login?staging=1` fail-closed.
+- **Flutter (`mykholy/usayd-flutter`):** `ffb133be55cb3f1c5fcc19f8df6c780be9065bc4` — **read-only, untouched**.
+- **Delivery (`mykholy/usayd-delivery`):** PR #41 merged (`574c2f66`).
+- **Jira (`USYD` live):** **`815` total | `138` Done | `643` To Do | `23` In Progress | `11` In Review** (`677` unresolved = `33` Epics + `644` non-Epics; `24` `launch-dec2026-critical` unresolved = `7` In Review, `11` In Progress, `6` To Do).
+
+
+
 
