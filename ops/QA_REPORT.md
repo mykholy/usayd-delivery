@@ -137,3 +137,14 @@ Executed against booted `usayd-api` (`127.0.0.1:18080`, MySQL `usayd_api_testing
 - API `2ee3a1a98444e0e70bb9575ecbc7d2844251bb73`: [API CI](https://github.com/mykholy/usayd-api/actions/runs/52341230314) and [supply-chain security](https://github.com/mykholy/usayd-api/actions/runs/52341230588) succeeded. The pinned implemented contract is `0.15.0` / 69 operations.
 - Web `92d006487bedc02aab502285ba60a20b565d6615`: [Web CI](https://github.com/mykholy/usayd-web/actions/runs/52339987715) succeeded on push.
 - These runs do not reattribute the historical Phase F local matrix or demonstrate real two-adult LiveKit PoC, production checkout, or production cutover. Refer to the dated release matrix and live overlay for remaining gates.
+
+---
+
+## OpenAPI 0.18.0 API-Web-Flutter Parity Audit (2026-12-29)
+
+- **Audited `origin/main` SHAs:** `usayd-api` @ `6feb0ddaf2c0becd001db46fbfb99c84994e5723` (`OpenAPI 0.18.0`, `79` ops across `70` paths, 1:1 verified against `APP_ENV=production php artisan route:list --json --path=api`), `usayd-web` @ `c69e12e4257ed67584c87b8f0e84909ee5301bcf` (pinned `0.18.0`), `usayd-flutter` @ `ffb133be55cb3f1c5fcc19f8df6c780be9065bc4` (**100% strictly read-only**).
+- **Draft Contract Reconciliation (`openapi.yaml` `1.2.0-draft`, `122` ops):** `17` Implemented exact match, `13` Implemented equivalent, `1` Implemented partially, `2` Missing backend implementation (`GET /api/v1/lessons/{lessonId}`, `GET /api/v1/learning-plans`), `9` Missing frontend implementation, `2` Service-to-service only, `1` Mobile-only, `50` Future approved scope, `27` Requires external approval (`17+13+1+2+9+2+1+50+27 = 122`).
+- **Web Actual UI Trace (`79` implemented ops):** `50` wired in active UI components, `11` wrapped in Web SDK (`mvp-client.ts` / `browser-session.ts` / `read-client.ts`) but unused in UI, `12` live in API `0.18.0` but missing from Web SDK/UI, `6` justified non-UI/mobile/alias exceptions (`50+11+12+6 = 79`).
+- **Flutter Read-Only Parity Findings:** Backend PR `#119` shipped additive `ProfileResource` fields (`phone`, `country`, `status`, `role`, `is_minor: false`) and dual `retryAfter`/`retry_after` on `429`. Two mobile-side issues remain for the Flutter owner: `lib/core/network/models/user_profile.dart:28` (`json['id'] as int` vs API `string`) and `lib/core/config/environment.dart:41` (`staging-api.usayd.academy` vs `usayd-api-staging.mavvix.com`).
+- **Artifacts:** `ops/API_MASTER_INVENTORY.md`, `ops/API_CONTRACT_GAP_MATRIX.csv`, `ops/API_WEB_INTEGRATION_MATRIX.md`.
+

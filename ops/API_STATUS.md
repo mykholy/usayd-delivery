@@ -122,5 +122,19 @@ All 18 Wave 1 & Wave 2 feature/security/contract PRs (`#52`, `#55`, `#58`, `#62�
   - Payments engineering (`USYD-367`, `368`, `99`: checkout quotes, payment checkout, webhook HMAC-SHA256 replay protection, subscription renewal/cancel/refund-request).
   - Classroom LiveKit sessions & evaluation reports/progress (`USYD-93`, `361`, `490`, `000030` migration, `POST /lessons/{id}/join|leave`, `GET /lessons/{id}/participants`, evaluation rubric & draft/published reports with `expected_revision`, learner progress).
 
+---
 
+## OpenAPI 0.18.0 Parity Audit Update (`2026-12-29`)
 
+- **Authoritative live revision:** `6feb0ddaf2c0becd001db46fbfb99c84994e5723` (`usayd-api` `main`), pinned in `usayd-web` @ `c69e12e4257ed67584c87b8f0e84909ee5301bcf` (`usayd-flutter` @ `ffb133b` strictly read-only).
+- **Implemented contract:** `docs/api/implemented.openapi.json` **`0.18.0`** (`79` operations across `70` paths — verified 1:1 against `APP_ENV=production php artisan route:list --json --path=api`).
+- **Added since `0.15.0` (Wave 3 PRs `#113`–`#121`):**
+  - Security & Flutter parity: `AttachSecurityHeaders` + authz middleware priority fix (`#113`), `predis/predis` `v3.9.0` (`#118`), `ProfileResource` additive fields (`phone`, `country`, `status`, `role`, `is_minor: false`) & `429` dual `retryAfter`/`retry_after` (`#119`).
+  - Booking timezone & filters (`#115`): `?timezone=<IANA>` local display fields, `scope=upcoming|past`, `sort=asc|desc`, configurable cancel/reschedule cutoffs.
+  - Payments read APIs (`0.16.0`, `#114`): `GET /api/v1/me/payments`, `GET /api/v1/payments/{paymentId}/receipt`, `GET /api/v1/subscriptions/{subscriptionId}/credit-history`; `$hidden = ['idempotency_key']` on `PaymentTransaction`.
+  - Admin operational APIs (`0.17.0`, `#120`): `GET /api/v1/admin/summary`, `GET /api/v1/admin/roles`, `PATCH /api/v1/admin/users/{userId}`, `PATCH /api/v1/admin/subscriptions/{subscriptionId}`, `POST /api/v1/admin/payments/{paymentId}/refund-decision` (all `role:admin`, mutations `require.reason` + immutable `AuditEvent`).
+  - Public Teacher Discovery (`0.18.0`, `#117`): `GET /api/v1/teachers`, `GET /api/v1/teachers/{teacherId}/availability`.
+- **Full Audit Artifacts (`USYD-80`):**
+  - Complete `79`-op inventory (19 columns): [API_MASTER_INVENTORY.md](API_MASTER_INVENTORY.md)
+  - Complete `122`-op `1.2.0-draft` 9-way gap matrix: [API_CONTRACT_GAP_MATRIX.csv](API_CONTRACT_GAP_MATRIX.csv) (`17` exact match, `13` equivalent, `1` partial, `2` missing backend MVP [`GET /api/v1/lessons/{lessonId}`, `GET /api/v1/learning-plans`], `9` missing frontend, `2` service-to-service, `1` mobile-only, `50` future scope, `27` external approval)
+  - API-to-Web UI trace (`50` wired, `11` unused SDK wrappers, `12` missing from Web SDK, `6` non-UI/internal/alias): [API_WEB_INTEGRATION_MATRIX.md](API_WEB_INTEGRATION_MATRIX.md)
