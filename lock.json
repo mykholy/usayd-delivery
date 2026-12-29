@@ -3,8 +3,8 @@
   "session_id": "4dbe3c1a-afd1-4b35-9422-8c2535a1831d",
   "task_key": "USYD-64",
   "acquired_at": "2026-12-29T14:09:52Z",
-  "heartbeat_at": "2026-12-29T22:22:28Z",
-  "expires_at": "2026-12-29T22:52:28Z",
+  "heartbeat_at": "2026-12-29T22:30:16Z",
+  "expires_at": "2026-12-29T23:00:16Z",
   "ttl_seconds": 1800,
   "status": "locked",
   "notes": "Full Product Completion: API-Web Parity, Admin Dashboard, Student/Teacher UI, Jira Fix & Full-Stack E2E"
