@@ -1,17 +1,18 @@
 # Usayd Academy — API Status & Contract Parity
 
-**Updated:** `2026-12-28`  
-**Read-only source inspected:** `mykholy/usayd-api` `main` @ `2ee3a1a` (`routes/api.php`, `docs/api/implemented.openapi.json`).
+**Updated:** `2026-12-29`  
+**Read-only source inspected:** `mykholy/usayd-api` `main` @ `6feb0ddaf2c0becd001db46fbfb99c84994e5723` (`routes/api.php`, `docs/api/implemented.openapi.json`).
 
 ---
 
-## 1. Published Implemented Contract (`main` @ `2ee3a1a`)
+## 1. Published Implemented Contract (`main` @ `6feb0dd`)
 
 - **File:** `docs/api/implemented.openapi.json`
-- **Version:** **`0.15.0`** (upgraded from `0.3.0` / `0.5.0` / `0.12.0`)
-- **Surface:** **`69` operations** (`100%` parity verified by `./scripts/check-openapi.sh` and `publish_api_contract.py`)
-- **Database migrations:** **`26` reversible MySQL 8.4 migrations** (including `000030` classroom evaluation & session events and `000031` active slot unique index)
+- **Version:** **`0.18.0`** (upgraded from `0.3.0` / `0.5.0` / `0.12.0` / `0.15.0`)
+- **Surface:** **`79` operations** (`100%` parity verified by `./scripts/check-openapi.sh` and `publish_api_contract.py`)
+- **Database migrations:** Reversible MySQL 8.4 migrations (including `000030` classroom evaluation & session events and `000031` active slot unique index)
 - **Full draft target contract:** `openapi.yaml` (`1.2.0-draft`, `110` paths).
+
 
 | Method | Path | Route Name | Auth / Middleware | OpenAPI `0.5.0` |
 |---|---|---|---|---|
