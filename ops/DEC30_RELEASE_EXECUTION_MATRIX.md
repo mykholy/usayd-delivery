@@ -1,8 +1,8 @@
 # Usayd Academy — December 30, 2026 Accelerated Release Matrix
 
-**Updated:** `2026-12-28T16:00Z` (`2026-12-28 18:00 Africa/Cairo`)  
+**Updated:** `2026-12-29` (`usayd-api` `6feb0dd`, `usayd-web` `c69e12e`, `usayd-flutter` `ffb133b` read-only)  
 **Target RC:** `2026-12-29 23:59 Africa/Cairo` (`2026-12-29T21:59Z`)  
-**Scope:** All core Swarm API (`0.15.0`, 69 ops) and Web PRs (#100–#112, #49–#55, #41) successfully merged and live on staging. **`28`** known unresolved release-related issues tracked (`24` labeled `launch-dec2026-critical` + `4` additional dependencies: `USYD-78`, `USYD-93`, `USYD-361`, `USYD-367`).
+**Scope:** API **`0.18.0` (`79` ops)** and Web (`c69e12e`, pinned `0.18.0`) merged on `main`. Parity audit (`ops/API_MASTER_INVENTORY.md`, `ops/API_CONTRACT_GAP_MATRIX.csv`, `ops/API_WEB_INTEGRATION_MATRIX.md`) verified **`50`** ops wired in active Web UI, **`11`** unused Web SDK wrappers, **`12`** API ops not yet in Web SDK, **`6`** non-UI/mobile/alias ops, and **`2`** missing approved backend MVP draft ops (`GET /api/v1/lessons/{lessonId}`, `GET /api/v1/learning-plans`). **`28`** known unresolved release-related issues tracked (`24` labeled `launch-dec2026-critical` + `4` additional dependencies: `USYD-78`, `USYD-93`, `USYD-361`, `USYD-367`).
 
 ---
 
@@ -20,9 +20,9 @@
 | `USYD-64` | All | High | `In Review` | **D** | Release coordination docs, SHA parity, lock | Final owner Go/No-Go sign-off |
 | `USYD-65` | Delivery/Web | High | `In Progress` | **D** | Placeholder editorial + live API strips | Owner authentic media (40 slots) |
 | `USYD-71` | API | Highest | `In Review` | **E** | `s3_private` + `--object-roundtrip` **PASS** | AWS bucket public block, cross-prefix object deny, retention, key rotation |
-| `USYD-77` | API | Highest | `In Review` | **E** | 26 migrations, scheduler, Redis 7.4.2, Supervisor | Persistent Forge cron proof, isolated queue job test, staging DB backup/restore |
+| `USYD-77` | API | Highest | `In Review` | **E** | Migrations (`000030`/`000031`), scheduler, Redis 7.4.2, Supervisor | Persistent Forge cron proof, isolated queue job test, staging DB backup/restore |
 | `USYD-78` | Delivery | Highest | `In Review` | **C** | All ops docs, lock, runbooks merged | Named cross-team approver sign-off |
-| `USYD-80` | API/Web | Highest | `In Review` | **C** | OpenAPI `0.12.0` (`62` ops) published & pinned | Independent review / signed durable artifact |
+| `USYD-80` | API/Web | Highest | `In Review` | **C** | OpenAPI **`0.18.0`** (`79` ops) published, pinned & audited (`API_MASTER_INVENTORY.md`, `API_CONTRACT_GAP_MATRIX.csv`) | Independent review / signed durable artifact |
 | `USYD-84` | API | High | `In Progress` | **D** | `IAM_REVIEW.md` + Sanctum live | `USYD-809` legal/minors IAM sign-off |
 | `USYD-87` | API | High | `In Progress` | **D** | `GEO_REVIEW.md` + `EG` market live | `USYD-809` market eligibility sign-off |
 | `USYD-88` | API | High | `To Do` | **D** | Preferences PATCH live | Blocked by `USYD-84`/`809` PROF approval |
