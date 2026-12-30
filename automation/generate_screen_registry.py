@@ -36,11 +36,11 @@ WEB_DELIVERY_STATE: dict[str, tuple[str, str, str]] = {
     "UX-PUBLIC-004": ("/pricing (Track C pending)", "BACKEND ONLY", "API /public/markets & /public/pricing live; Track C /pricing page in progress"),
     "UX-PUBLIC-005": ("/teachers (PR #69)", "PR OPEN", "API GET /api/v1/teachers live (0.18.0); Web /teachers in open PR #69"),
     "UX-PUBLIC-006": ("/teachers/[teacherId] (PR #69)", "PR OPEN", "API GET /api/v1/teachers/{id}/availability live; Web in open PR #69"),
-    "UX-PUBLIC-007": ("/how-it-works (Track C pending)", "DESIGN ONLY", "Static CMS/HTML page; Track C in progress"),
+    "UX-PUBLIC-007": ("/how-it-works (Track C pending)", "DESIGN ONLY", "How It Works static HTML/CMS page (UX-PUBLIC-007); Track C in progress"),
     "UX-PUBLIC-008": ("None", "DESIGN ONLY", "Competitions post-MVP"),
     "UX-PUBLIC-009": ("None", "BACKEND ONLY", "Assessment booking post-MVP (available-slots & bookings exist)"),
     "UX-PUBLIC-010": ("None", "DESIGN ONLY", "Static About page not built"),
-    "UX-PUBLIC-011": ("/faq (Track C pending)", "DESIGN ONLY", "Track C /faq in progress"),
+    "UX-PUBLIC-011": ("/faq or /help (Track C pending)", "DESIGN ONLY", "FAQ & Support (UX-PUBLIC-011, canonical /help; Track C /faq in progress)"),
     "UX-PUBLIC-012": ("None", "DESIGN ONLY", "Legal pages pending owner legal sign-off (USYD-809)"),
     # AUTH (5)
     "UX-AUTH-001": ("/register", "INTEGRATION VERIFIED", "Live registration verified on staging (E.164 + 409/422)"),
@@ -132,8 +132,16 @@ def load_api_map() -> dict[str, list[str]]:
 
 
 def load_jira_map() -> dict[str, str]:
+    out: dict[str, str] = {}
+    if OUT_CSV.exists():
+        with OUT_CSV.open(encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                sid = (row.get("screen_id") or "").strip()
+                jkey = (row.get("jira_key") or "").strip()
+                if sid and jkey:
+                    out[sid] = jkey
     if not JIRA_DUMP.exists():
-        return {}
+        return out
     issues = json.loads(JIRA_DUMP.read_text(encoding="utf-8"))["issues"]
     by_ux: dict[str, list[tuple[str, str, str]]] = {}
     for i in issues:
@@ -142,7 +150,6 @@ def load_jira_map() -> dict[str, str]:
             continue
         if m := re.search(r"(UX-[A-Z]+-\d{3})", s):
             by_ux.setdefault(m.group(1), []).append((i["key"], i["fields"]["status"]["name"], s))
-    out: dict[str, str] = {}
     for sid, items in by_ux.items():
         # Prefer Next.js production screen ticket for web screens
         web_items = [x for x in items if "Next.js" in x[2]]
