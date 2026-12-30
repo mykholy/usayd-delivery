@@ -1,11 +1,11 @@
 {
   "owner": "swarm-coordinator",
-  "session_id": "b7fd0ce7-f583-4307-92c6-46ebb9b3373b",
+  "session_id": "66a2fa4d-f812-4767-ac07-c9f5d72a2c7b",
   "task_key": "USYD-64",
-  "acquired_at": "2026-12-30T11:17:53Z",
-  "heartbeat_at": "2026-12-30T11:40:19Z",
-  "expires_at": "2026-12-30T12:10:19Z",
+  "acquired_at": "2026-12-30T16:31:04Z",
+  "heartbeat_at": "2026-12-30T16:31:04Z",
+  "expires_at": "2026-12-30T17:01:04Z",
   "ttl_seconds": 1800,
   "status": "locked",
-  "notes": "Dec 30 Max Parallel Product Delivery: P0 PRs, Original HTML Design, API-Web Parity, Real Full-Stack E2E & Jira Sync"
+  "notes": "Dec 30 Continuation after model quota errors"
 }
