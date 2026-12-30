@@ -1,11 +1,11 @@
 {
   "owner": "swarm-coordinator",
-  "session_id": "4dbe3c1a-afd1-4b35-9422-8c2535a1831d",
+  "session_id": "b7fd0ce7-f583-4307-92c6-46ebb9b3373b",
   "task_key": "USYD-64",
-  "acquired_at": "2026-12-29T14:09:52Z",
-  "heartbeat_at": "2026-12-29T22:30:16Z",
-  "expires_at": "2026-12-29T23:00:16Z",
+  "acquired_at": "2026-12-30T11:17:53Z",
+  "heartbeat_at": "2026-12-30T11:17:53Z",
+  "expires_at": "2026-12-30T11:47:53Z",
   "ttl_seconds": 1800,
   "status": "locked",
-  "notes": "Full Product Completion: API-Web Parity, Admin Dashboard, Student/Teacher UI, Jira Fix & Full-Stack E2E"
+  "notes": "Dec 30 Max Parallel Product Delivery: P0 PRs, Original HTML Design, API-Web Parity, Real Full-Stack E2E & Jira Sync"
 }
