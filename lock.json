@@ -3,8 +3,8 @@
   "session_id": "b7fd0ce7-f583-4307-92c6-46ebb9b3373b",
   "task_key": "USYD-64",
   "acquired_at": "2026-12-30T11:17:53Z",
-  "heartbeat_at": "2026-12-30T11:31:30Z",
-  "expires_at": "2026-12-30T12:01:30Z",
+  "heartbeat_at": "2026-12-30T11:40:19Z",
+  "expires_at": "2026-12-30T12:10:19Z",
   "ttl_seconds": 1800,
   "status": "locked",
   "notes": "Dec 30 Max Parallel Product Delivery: P0 PRs, Original HTML Design, API-Web Parity, Real Full-Stack E2E & Jira Sync"
