@@ -3,8 +3,8 @@
   "session_id": "e2e99f86-a392-4af2-a016-375a9734ae03",
   "task_key": "USYD-64",
   "acquired_at": "2027-01-01T22:17:00Z",
-  "heartbeat_at": "2027-01-01T22:17:00Z",
-  "expires_at": "2027-01-01T22:47:00Z",
+  "heartbeat_at": "2027-01-01T22:30:50Z",
+  "expires_at": "2027-01-01T23:00:50Z",
   "ttl_seconds": 1800,
   "status": "locked",
   "notes": "Jan 1 Continuation: Merge Clean PRs, Fix 68/66/69/71/73/74, Chat REST 0.22.0, Full-Stack E2E, Staging & Jira Sync"
