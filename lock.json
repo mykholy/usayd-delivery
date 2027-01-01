@@ -1,11 +1,11 @@
 {
   "owner": "swarm-coordinator",
-  "session_id": "e2e99f86-a392-4af2-a016-375a9734ae03",
+  "session_id": "bade682e-8bca-4ef5-9f28-6fa0d5f3ac02",
   "task_key": "USYD-64",
-  "acquired_at": "2027-01-01T22:17:00Z",
-  "heartbeat_at": "2027-01-01T22:30:50Z",
-  "expires_at": "2027-01-01T23:00:50Z",
+  "acquired_at": "2027-01-01T23:26:40Z",
+  "heartbeat_at": "2027-01-01T23:26:40Z",
+  "expires_at": "2027-01-01T23:56:40Z",
   "ttl_seconds": 1800,
   "status": "locked",
-  "notes": "Jan 1 Continuation: Merge Clean PRs, Fix 68/66/69/71/73/74, Chat REST 0.22.0, Full-Stack E2E, Staging & Jira Sync"
+  "notes": "Final Merge Wave: Web PRs 71/68/73/66/74/69 + Track E 0.22.0 + 27-Step E2E + Staging + Jira"
 }
