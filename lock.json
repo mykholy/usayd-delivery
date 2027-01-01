@@ -3,8 +3,8 @@
   "session_id": "bade682e-8bca-4ef5-9f28-6fa0d5f3ac02",
   "task_key": "USYD-64",
   "acquired_at": "2027-01-01T23:26:40Z",
-  "heartbeat_at": "2027-01-01T23:48:33Z",
-  "expires_at": "2027-01-02T00:18:33Z",
+  "heartbeat_at": "2027-01-01T23:59:00Z",
+  "expires_at": "2027-01-02T00:29:00Z",
   "ttl_seconds": 1800,
   "status": "locked",
   "notes": "Final Merge Wave: Web PRs 71/68/73/66/74/69 + Track E 0.22.0 + 27-Step E2E + Staging + Jira"
