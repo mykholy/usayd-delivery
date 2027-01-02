@@ -1,11 +1,11 @@
-# Final Delivery Checkpoint (`2027-01-02T00:48Z`)
+# Final Release Candidate Checkpoint (`2027-01-02T03:37Z`)
 
-- `usayd-api` `main` & staging: `592b3d08629a39300c6af8d3fef28279cb34a556` (OpenAPI `0.22.0`, `90` ops / `79` paths, `#123–127`, `#131` merged).
-- `usayd-web` `main` & staging: `7015b12d1d989b1c0c84806ea90881d28e30d3c3` (`0` open PRs; `#66–76` merged; **22/22 staging routes HTTP 200**; `/login?staging=1` fail-closed).
-- `usayd-flutter`: `ffb133be55cb3f1c5fcc19f8df6c780be9065bc4` (strictly read-only / untouched).
-- Real unmocked 27-step E2E: `26/27` automated PASS + Step 10 verified `200` with `verified_at` set; `17/17` visual QA screenshots captured.
-- Live Jira (`9` pages): **`815` total | `147` Done | `624` To Do | `23` In Progress | `21` In Review | `668` unresolved | `24/30` launch-critical unresolved**.
-- **Next wave:** (1) Polish `admin-shell` brand text (`وسائد`→`أُسَيْد`) & Arabic grammar on `/teachers`; (2) Add admin `verified_at` teacher verification control; (3) Clear `/` 404 resource warning; (4) Complete Socket.IO `/chat` (`USYD-757`); (5) Owner resolution of `USYD-65`, `USYD-809`–`USYD-813`, `USYD-93`.
+- `usayd-api` `main` & Forge staging: `1bf7080132bc8ec0374be7c8c508c2fc50671053` (**OpenAPI `0.23.0`**, `92` ops / `81` paths; PRs `#128`–`#130`, `#132`–`#134` merged; `0` open PRs).
+- `usayd-web` `main` & Forge staging: `dfd61edfbfa99d8e8a65f7e1639966a0bcc86173` (`0` open PRs; PRs `#77`–`#78` merged; **`26/26` staging routes HTTP 200**).
+- `usayd-flutter`: `ffb133be55cb3f1c5fcc19f8df6c780be9065bc4` (strictly read-only / untouched; see `ops/FLUTTER_CONTRACT_HANDOFF.md` for 2 read-only compatibility findings).
+- Real unmocked 27-step E2E: **`27/27` PASS (`zero_direct_sql_updates=true`)**; Real Chrome browser QA v2: **`8/8` PASS (`12` screenshots, `0` `pageErrors`)**.
+- Live paginated Jira (`9` pages): **`815` total | `152` Done (+5: `USYD-586, 592, 596, 600, 604`) | `624` To Do | `23` In Progress | `16` In Review (-5) | `663` unresolved | `24/30` launch-critical unresolved**.
+- **Owner Next Actions:** (1) Enable `STAGING_LOGIN_ENABLED=true` on Forge Web site `3538212` (keeping `usaydacademy.com` strictly locked) and rebuild/restart; (2) Run `php artisan usayd:ensure-staging-admin --email=<owner-email>` on Forge API site `3538206` to provision admin credentials safely; (3) Complete external gates `USYD-65`, `USYD-809`–`USYD-813`, `USYD-93` (2-adult LiveKit PoC, legal/commercial/safeguarding approvals) before public production launch (`NO-GO`).
 
 ---
 

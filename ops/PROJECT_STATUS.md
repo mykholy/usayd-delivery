@@ -1,15 +1,24 @@
-## Final Verified Checkpoint (`2027-01-02T00:48Z`)
+## Final Release Candidate Checkpoint (`2027-01-02T03:37Z`)
 
-- **Repositories on `main`:**
-  - `mykholy/usayd-api`: `592b3d08629a39300c6af8d3fef28279cb34a556` (OpenAPI **`0.22.0`**, **`90` ops / `79` paths**, SHA256 `085b7d752d0f7ebf05ea7bf07265abadd6cd2c82a2a344a4b7c431078587b8a7`). Merged PRs: `#123` (`GET /lessons/{lessonId}`, `GET /learning-plans`), `#124` (`POST /auth/password/{forgot,reset}`), `#125`–`#126`–`#131` (Educational Chat schema/service/6 REST routes, `CHAT_ENABLED=false`, `minors_enabled=false`), `#127` (`GET /admin/kpis`). Open: Dependabot dev-only `#128`–`#130`.
-  - `mykholy/usayd-web`: `7015b12d1d989b1c0c84806ea90881d28e30d3c3` (`0` open PRs). Merged PRs: `#66` (`/admin/{teachers,programs,bookings,finance}`, `708/708` E2E), `#67` (`/learner/{profile,payments,learning-plan}`), `#68` (`AdminShell`, nested KPIs, `/admin/{users,audit,settings}`), `#69` (`/teachers`, `/teachers/[teacherId]`), `#70` (teacher bulk availability & progress), `#71` (`/forgot-password`, `/reset-password`, `/onboarding`), `#72` & `#75` (Educational Chat UI), `#73` (teacher HTML polish & learning plans), `#74` (`/pricing`, `/how-it-works`, `/faq`, `/help`), `#76` (OpenAPI `0.22.0` manifest, `/learner/notifications`).
+- **Repositories on `main` (`0` open PRs across API & Web):**
+  - `mykholy/usayd-api`: `1bf7080132bc8ec0374be7c8c508c2fc50671053` (**OpenAPI `0.23.0`**, **`92` ops / `81` paths**, SHA256 `aedb46490eebe48ab42b815b450d1b53b246b24df6d8fd9450634355bc8e31c2`). Merged in this wave: Dependabot `#128`–`#130`, `#132` (admin teacher verification & revocation API + OpenAPI `0.23.0`), `#133` (`php artisan usayd:ensure-staging-admin` non-production command), `#134` (`USYD-757` canonical Socket.IO `/chat` contract, `ChatSocketAuthorizer`, PII-safe outbox payload, `ChatRealtimeContractTest`).
+  - `mykholy/usayd-web`: `dfd61edfbfa99d8e8a65f7e1639966a0bcc86173` (pinned to OpenAPI `0.23.0` manifest). Merged in this wave: `#77` (teacher verification UI + focus-trapped modal + Unicode-safe Arabic audit reasons, `AdminExecutiveDashboard` -> `GET /api/v1/admin/kpis`, `AdminShell` brand fix `أكاديمية أُسَيْد — الإدارة` + retryable logout, `TeacherDirectory` grammar fix, `test-results/` cleanup; `708/708` Web CI E2E), `#78` (role-aware portal CTAs on verified login, `/register` & `/forgot-password` links on `/login`, staging-only auth links on `/`, `PortalLogoutButton`, `POST /api/v1/conversations` UI, payment details dialog).
   - `mykholy/usayd-flutter`: `ffb133be55cb3f1c5fcc19f8df6c780be9065bc4` (**100% read-only / untouched**).
-- **Live Forge Staging (`2027-01-02T00:48Z`):**
-  - API `https://usayd-api-staging.mavvix.com/api/v1/health` → `HTTP/2 200`, `x-usayd-revision: 592b3d08629a39300c6af8d3fef28279cb34a556`; `GET /api/v1/me` (empty `Accept:`) → `401 application/problem+json`.
-  - Web `https://usayd-web-staging.mavvix.com/` → `HTTP/2 200`, `x-usayd-revision: 7015b12d1d989b1c0c84806ea90881d28e30d3c3`; **22/22 routes HTTP 200**; `/login?staging=1` fail-closed (`disabled`).
-- **Real Unmocked 27-Step Full-Stack E2E (disposable local MySQL + Redis, dropped after):** **`26/27` automated PASS + Step 10 verified `200` after `verified_at` set** (real finding: admin teacher creation API/UI lacks a `verified_at` verification control). Classroom join `recording_enabled: false`, chat `403 FORBIDDEN`, signed webhook HMAC + replay + bad-sig `401`, RBAC cross-account `403/403`. `17/17` visual QA screenshots captured (`0` `pageerrors`).
-- **Paginated Live Jira (`9` pages, post-reconciliation):** **`815` total | `147` Done (+9) | `624` To Do | `23` In Progress | `21` In Review (+5) | `668` unresolved | `30` launch-critical (`24` unresolved)**. Zero Flutter tickets modified; zero owner/legal/safeguarding gates closed.
-- **Public Production Verdict:** **`NO-GO`** pending owner/legal/commercial/safeguarding/LiveKit/DPA gates (`USYD-65`, `USYD-809`–`USYD-813`, `USYD-93`).
+- **Live Forge Staging (`2027-01-02T03:33Z`):**
+  - API `https://usayd-api-staging.mavvix.com/api/v1/health` → `HTTP/2 200`, `x-usayd-revision: 1bf7080132bc8ec0374be7c8c508c2fc50671053`; `GET /api/v1/me` (empty `Accept:`) → `401 application/problem+json`; unauthenticated `POST /api/v1/admin/teachers/1/verify` → `401`.
+  - Web `https://usayd-web-staging.mavvix.com/` → `HTTP/2 200`, `x-usayd-revision: dfd61edfbfa99d8e8a65f7e1639966a0bcc86173`; **`26/26` routes HTTP 200**; production `usaydacademy.com` strictly fail-closed.
+- **Verification Matrix (separated evidence):**
+  - Real unmocked 27-step full-stack E2E (`automation/run_fullstack_27step_e2e.mjs`, disposable MySQL+Redis dropped after, **`zero_direct_sql_updates=true`**): **`27/27` PASS** (incl. full `verify -> discover -> avail -> revoke -> 404 -> re-verify` teacher cycle).
+  - Real unmocked Chrome browser role journeys (`run_browser_qa_v2.mjs`, `/usr/bin/google-chrome`): **`8/8` PASS**, **`12` screenshots**, **`0` `pageErrors`** (admin Arabic brand fix, live Arabic UTF-8 Revoke->Verify modal, admin/teacher/student login & logout).
+  - API ↔ Web Integration Matrix (`ops/API_WEB_INTEGRATION_MATRIX.md`): **`92/92` classified** (`77` Active UI integrated, `6` Feature-gated, `9` Internal/alias/mobile-only, `0` SDK-unused, `0` Missing required Web integration).
+  - Screen Registry (`ops/SCREEN_DELIVERY_REGISTRY.csv`): **`169` screens**, **`0` stale `PR OPEN`**.
+  - LiveKit: JWT generation + `recording_enabled: false` verified; 2-adult live WebRTC media call remains pending `USYD-811`.
+- **Paginated Live Jira (`9` pages, post-reconciliation):** **`815` total | `152` Done (+5: `USYD-586, 592, 596, 600, 604`) | `624` To Do | `23` In Progress | `16` In Review (-5) | `663` unresolved | `30` launch-critical (`6` Done, `24` unresolved)**. Zero Flutter tickets modified; zero owner/legal/safeguarding/LiveKit gates closed.
+- **Release Readiness Verdicts:**
+  - **Engineering Release Candidate:** **GO**
+  - **Staging Acceptance (Engineering):** **GO** (awaiting owner staging login toggle `STAGING_LOGIN_ENABLED=true` & `usayd:ensure-staging-admin` execution)
+  - **Closed Adult Pilot:** **CONDITIONAL GO** (pending 2-adult LiveKit PoC `USYD-811` + owner pilot sign-off)
+  - **Public Production Launch (`usaydacademy.com`):** **`NO-GO`** pending `USYD-65`, `USYD-809`–`USYD-813`, `USYD-93` (paid charging, minors, recording, and chat remain strictly OFF).
 
 ---
 

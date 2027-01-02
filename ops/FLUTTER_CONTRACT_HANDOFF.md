@@ -131,3 +131,19 @@ The items below are **planned additive contracts** referenced by existing backlo
   1. `lib/core/network/models/user_profile.dart:28` parses `id: json['id'] as int`, whereas API contract defines `Profile.id` as string.
   2. `lib/core/config/environment.dart:27,41` references stale host `staging-api.usayd.academy` instead of `https://usayd-api-staging.mavvix.com/api/v1`.
 - **Flutter repository status:** `mykholy/usayd-flutter` @ `ffb133be55cb3f1c5fcc19f8df6c780be9065bc4` — strictly read-only, untouched.
+
+---
+
+## OpenAPI 0.23.0 Pin Update (2027-01-02)
+
+- **Latest producer `main`:** `mykholy/usayd-api` @ `1bf7080` (OpenAPI **`0.23.0`**, `81` paths, **`92` operations**, SHA256 `aedb46490eebe48ab42b815b450d1b53b246b24df6d8fd9450634355bc8e31c2`, pinned in `usayd-web/contracts/implemented-v0.23.0.manifest.json`).
+- **New operations in `0.23.0` (Admin only — not learner mobile endpoints):**
+  - `POST /api/v1/admin/teachers/{teacherId}/verify` (required `reason` / ASCII-safe `X-Audit-Reason`, server-generated UTC `verified_at`, immutable audit event)
+  - `POST /api/v1/admin/teachers/{teacherId}/revoke-verification` (clears `verified_at`, hides teacher from public discovery & availability)
+- **Educational Chat Realtime Contract (`USYD-757`, PR `#134`):**
+  - Canonical Socket.IO namespace `/chat` constants and PII-safe outbox payload (`namespace`, `event`, `client_id`, `sent_at`) added in `App\Modules\Chat\Domain\ChatSocketEventContract` + `ChatSocketAuthorizer`.
+  - Feature flags remain strictly **OFF** (`CHAT_ENABLED=false`, `minors_enabled: false`).
+- **Read-only `mykholy/usayd-flutter` compatibility findings (`ffb133b` — NOT modified by full-stack operator):**
+  1. `lib/core/network/models/user_profile.dart:28` parses `id: json['id'] as int,` — verify compatibility against string-typed `Profile.id` in OpenAPI `0.23.0` / `GET /api/v1/me`.
+  2. `lib/core/config/environment.dart:27,41` references `staging-api.usayd.academy` — update in mobile repo to `https://usayd-api-staging.mavvix.com/api/v1` when ready for staging QA.
+- **Safety note:** Non-production operator command `php artisan usayd:ensure-staging-admin` (PR `#133`) strictly refuses `production`.
