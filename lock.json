@@ -3,9 +3,9 @@
   "session_id": "a6cc5e1a-8ace-452c-9761-deb888a2e304",
   "task_key": "USYD-64",
   "acquired_at": "2027-01-02T02:52:53Z",
-  "heartbeat_at": "2027-01-02T03:29:39Z",
+  "heartbeat_at": "2027-01-02T03:41:54Z",
   "expires_at": "2027-01-02T03:44:39Z",
   "ttl_seconds": 900,
-  "status": "locked",
+  "status": "released",
   "notes": "Production Release Completion: Teacher Verification, Staging Login/Admin Tooling, API-Web Parity, Chat Tests, 27/27 Real E2E, Jira & Delivery Regen"
 }
