@@ -113,3 +113,21 @@ The items below are **planned additive contracts** referenced by existing backlo
 
 
 
+
+---
+
+## OpenAPI 0.22.0 Pin Update (`2027-01-02T00:48Z`)
+
+- **Pinned `usayd-api` `main` & live staging SHA:** `592b3d08629a39300c6af8d3fef28279cb34a556`
+- **Authoritative live contract:** `docs/api/implemented.openapi.json` **`0.22.0`** (**`90` operations, `79` paths**, SHA256 `085b7d752d0f7ebf05ea7bf07265abadd6cd2c82a2a344a4b7c431078587b8a7`).
+- **Staging base URL for Flutter:** `https://usayd-api-staging.mavvix.com/api/v1` (Sanctum Bearer auth).
+- **Delta from `0.15.0` → `0.22.0`:**
+  - `GET /api/v1/lessons/{lessonId}` (`USYD-360` → `Done`, PR `#123`)
+  - `GET /api/v1/learning-plans` (`USYD-351` → `Done`, PR `#123`)
+  - `POST /api/v1/auth/password/forgot` & `POST /api/v1/auth/password/reset` (non-enumerating `202`, PR `#124`)
+  - `GET /api/v1/admin/kpis` (`USYD-387` → `Done`, PR `#127`)
+  - 6 Educational Chat REST routes behind `CHAT_ENABLED=false` (`minors_enabled=false`, PRs `#125`, `#126`, `#131`; Socket.IO `/chat` pending under `USYD-757`)
+- **Read-only Flutter findings for mobile owner (ZERO Flutter code modified):**
+  1. `lib/core/network/models/user_profile.dart:28` parses `id: json['id'] as int`, whereas API contract defines `Profile.id` as string.
+  2. `lib/core/config/environment.dart:27,41` references stale host `staging-api.usayd.academy` instead of `https://usayd-api-staging.mavvix.com/api/v1`.
+- **Flutter repository status:** `mykholy/usayd-flutter` @ `ffb133be55cb3f1c5fcc19f8df6c780be9065bc4` — strictly read-only, untouched.

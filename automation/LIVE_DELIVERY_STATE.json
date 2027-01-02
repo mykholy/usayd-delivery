@@ -3367,12 +3367,34 @@
         "openapi_operations": 69,
         "openapi_sha256": "fb8c4988a61a3284b29719b4ef9e1690c41e1b9a465ea256c0cc9b97eeb1876d",
         "openapi_blob": "45a7ff00e618b511f48de671641605fe8700a04e",
-        "merged_prs": [104, 103, 105, 100, 106, 102, 108, 101, 109, 110, 107, 111, 112]
+        "merged_prs": [
+          104,
+          103,
+          105,
+          100,
+          106,
+          102,
+          108,
+          101,
+          109,
+          110,
+          107,
+          111,
+          112
+        ]
       },
       "web": {
         "main_sha": "92d006487bedc02aab502285ba60a20b565d6615",
         "staging_sha": "92d006487bedc02aab502285ba60a20b565d6615",
-        "merged_prs": [50, 52, 51, 49, 53, 54, 55],
+        "merged_prs": [
+          50,
+          52,
+          51,
+          49,
+          53,
+          54,
+          55
+        ],
         "verify_staging": "PASS (8/8 routes + classroom-test-id + staging /login fail-closed)"
       },
       "flutter": {
@@ -3436,5 +3458,33 @@
       "public_production": "Not authorized for cutover; production key rotation and remaining release evidence are separate from staging engineering checks.",
       "rc_target": "2026-12-29T21:59:00Z (release candidate target, not a pilot or public cutover authorization)"
     }
+  },
+  "final_sync_2027_01_02": {
+    "verified_at": "2027-01-02T00:48Z",
+    "api_main": "592b3d08629a39300c6af8d3fef28279cb34a556",
+    "api_staging_revision": "592b3d08629a39300c6af8d3fef28279cb34a556",
+    "openapi_version": "0.22.0",
+    "openapi_operations": 90,
+    "openapi_paths": 79,
+    "openapi_sha256": "085b7d752d0f7ebf05ea7bf07265abadd6cd2c82a2a344a4b7c431078587b8a7",
+    "web_main": "7015b12d1d989b1c0c84806ea90881d28e30d3c3",
+    "web_staging_revision": "7015b12d1d989b1c0c84806ea90881d28e30d3c3",
+    "web_open_prs": 0,
+    "flutter_main_read_only": "ffb133be55cb3f1c5fcc19f8df6c780be9065bc4",
+    "staging_routes_http_200": 22,
+    "fullstack_e2e_automated": "26/27 PASS (step 10 verified 200 after verified_at set)",
+    "visual_qa_screenshots": 17,
+    "jira_live_paginated": {
+      "pages": 9,
+      "total": 815,
+      "Done": 147,
+      "To Do": 624,
+      "In Progress": 23,
+      "In Review": 21,
+      "unresolved": 668,
+      "launch_critical_total": 30,
+      "launch_critical_unresolved": 24
+    },
+    "public_production_verdict": "NO-GO"
   }
 }

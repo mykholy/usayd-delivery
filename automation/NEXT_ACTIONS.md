@@ -1,3 +1,14 @@
+# Final Delivery Checkpoint (`2027-01-02T00:48Z`)
+
+- `usayd-api` `main` & staging: `592b3d08629a39300c6af8d3fef28279cb34a556` (OpenAPI `0.22.0`, `90` ops / `79` paths, `#123–127`, `#131` merged).
+- `usayd-web` `main` & staging: `7015b12d1d989b1c0c84806ea90881d28e30d3c3` (`0` open PRs; `#66–76` merged; **22/22 staging routes HTTP 200**; `/login?staging=1` fail-closed).
+- `usayd-flutter`: `ffb133be55cb3f1c5fcc19f8df6c780be9065bc4` (strictly read-only / untouched).
+- Real unmocked 27-step E2E: `26/27` automated PASS + Step 10 verified `200` with `verified_at` set; `17/17` visual QA screenshots captured.
+- Live Jira (`9` pages): **`815` total | `147` Done | `624` To Do | `23` In Progress | `21` In Review | `668` unresolved | `24/30` launch-critical unresolved**.
+- **Next wave:** (1) Polish `admin-shell` brand text (`وسائد`→`أُسَيْد`) & Arabic grammar on `/teachers`; (2) Add admin `verified_at` teacher verification control; (3) Clear `/` 404 resource warning; (4) Complete Socket.IO `/chat` (`USYD-757`); (5) Owner resolution of `USYD-65`, `USYD-809`–`USYD-813`, `USYD-93`.
+
+---
+
 # Swarm Final Delivery Checkpoint (`2026-12-28T16:00Z`)
 
 - **All Swarm PRs Successfully Merged & Staging Verified:**
