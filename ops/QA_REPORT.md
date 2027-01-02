@@ -1,23 +1,16 @@
-## Final Verified Checkpoint (`2027-01-02T00:48Z`)
+## Final Release Candidate Checkpoint (`2027-01-02T03:37Z`)
 
-- **Repositories on `main`:**
-  - `mykholy/usayd-api`: `592b3d08629a39300c6af8d3fef28279cb34a556` (OpenAPI **`0.22.0`**, **`90` ops / `79` paths**, SHA256 `085b7d752d0f7ebf05ea7bf07265abadd6cd2c82a2a344a4b7c431078587b8a7`). Merged PRs: `#123` (`GET /lessons/{lessonId}`, `GET /learning-plans`), `#124` (`POST /auth/password/{forgot,reset}`), `#125`–`#126`–`#131` (Educational Chat schema/service/6 REST routes, `CHAT_ENABLED=false`, `minors_enabled=false`), `#127` (`GET /admin/kpis`). Open: Dependabot dev-only `#128`–`#130`.
-  - `mykholy/usayd-web`: `7015b12d1d989b1c0c84806ea90881d28e30d3c3` (`0` open PRs). Merged PRs: `#66` (`/admin/{teachers,programs,bookings,finance}`, `708/708` E2E), `#67` (`/learner/{profile,payments,learning-plan}`), `#68` (`AdminShell`, nested KPIs, `/admin/{users,audit,settings}`), `#69` (`/teachers`, `/teachers/[teacherId]`), `#70` (teacher bulk availability & progress), `#71` (`/forgot-password`, `/reset-password`, `/onboarding`), `#72` & `#75` (Educational Chat UI), `#73` (teacher HTML polish & learning plans), `#74` (`/pricing`, `/how-it-works`, `/faq`, `/help`), `#76` (OpenAPI `0.22.0` manifest, `/learner/notifications`).
-  - `mykholy/usayd-flutter`: `ffb133be55cb3f1c5fcc19f8df6c780be9065bc4` (**100% read-only / untouched**).
-- **Live Forge Staging (`2027-01-02T00:48Z`):**
-  - API `https://usayd-api-staging.mavvix.com/api/v1/health` → `HTTP/2 200`, `x-usayd-revision: 592b3d08629a39300c6af8d3fef28279cb34a556`; `GET /api/v1/me` (empty `Accept:`) → `401 application/problem+json`.
-  - Web `https://usayd-web-staging.mavvix.com/` → `HTTP/2 200`, `x-usayd-revision: 7015b12d1d989b1c0c84806ea90881d28e30d3c3`; **22/22 routes HTTP 200**; `/login?staging=1` fail-closed (`disabled`).
-- **Real Unmocked 27-Step Full-Stack E2E (disposable local MySQL + Redis, dropped after):** **`26/27` automated PASS + Step 10 verified `200` after `verified_at` set** (real finding: admin teacher creation API/UI lacks a `verified_at` verification control). Classroom join `recording_enabled: false`, chat `403 FORBIDDEN`, signed webhook HMAC + replay + bad-sig `401`, RBAC cross-account `403/403`. `17/17` visual QA screenshots captured (`0` `pageerrors`).
-- **Paginated Live Jira (`9` pages, post-reconciliation):** **`815` total | `147` Done (+9) | `624` To Do | `23` In Progress | `21` In Review (+5) | `668` unresolved | `30` launch-critical (`24` unresolved)**. Zero Flutter tickets modified; zero owner/legal/safeguarding gates closed.
-- **Public Production Verdict:** **`NO-GO`** pending owner/legal/commercial/safeguarding/LiveKit/DPA gates (`USYD-65`, `USYD-809`–`USYD-813`, `USYD-93`).
+- **Real Unmocked 27-Step Full-Stack E2E (`automation/run_fullstack_27step_e2e.mjs`, disposable MySQL+Redis dropped after, `zero_direct_sql_updates=true`):** **`27/27` PASS** (including full teacher `create -> verify -> public list -> avail -> revoke -> 404 -> re-verify`, sandbox checkout + HMAC webhook + replay + bad-sig `401`, booking/reschedule/cancel, attendance, published report, progress/notifications/credits/payment-detail/receipt, forgot-password `202/202`, chat disabled `403`, RBAC cross-account `403/403`, Web SSR `6/6` `200`, staging login form active).
+- **Real Unmocked Chrome Browser QA v2 (`/usr/bin/google-chrome`, `12` screenshots, `0` `pageErrors`):** **`8/8` PASS** (`home_ar_staging_links`, `admin_login_role_cta`, `admin_arabic_brand_fixed`, `admin_teacher_unicode_verify_revoke_live` with UTF-8 Arabic audit reason, `admin_logout`, `student_portal_logout_visible`, `teacher_browser_journey`, `teacher_logout`). Visually inspected `admin_ar_light_v2.png`, `admin_teachers_ar_v2.png`, `home_ar_light_v2.png`.
+- **CI Suites:** `usayd-api` PRs `#132` (`AdminTeacherVerificationTest` 4/4, `publish_api_contract.py` 0.23.0 PASS), `#133` (`EnsureStagingAdminCommandTest` 2/2 PASS), `#134` (`Tests\Feature\Chat` 5/5, 111 assertions PASS); `usayd-web` PR `#77` (`708/708` Playwright E2E, `127/127` unit, lint/typecheck PASS) & `#78` (Playwright E2E, `127/127` unit, lint/typecheck PASS).
+- **Live Forge Staging (`2027-01-02T03:33Z`):** API `1bf7080` (`HTTP/2 200`, `/me` empty `Accept:` → `401 application/problem+json`, unauth `POST /admin/teachers/1/verify` → `401`); Web `dfd61ed` (**`26/26` routes `HTTP 200`**).
+- **All Previous Visual QA & E2E Defects Resolved:**
+  - `admin-shell.tsx` Arabic brand fixed (`منصة وسائد - الإدارة` → `أكاديمية أُسَيْد — الإدارة`).
+  - `teacher-directory.tsx` Arabic grammar fixed (`معلمون مطابقون` → `معلمين مطابقين`).
+  - `AdminTeachersManager` + API `#132` now provide complete `verified_at` verification & revocation workflow with UTF-8 Arabic audit reason support.
+- **Remaining External Verification:** Live 2-adult LiveKit WebRTC media call (`USYD-811`), bucket-level AWS retention/DPO proof (`USYD-71`), owner activation of `STAGING_LOGIN_ENABLED=true` & `usayd:ensure-staging-admin`.
 
 ---
-
-**Visual QA & Real-E2E Follow-Up Findings (`2027-01-02`):**
-- `admin-shell.tsx`: Arabic brand label currently reads `منصة وسائد - الإدارة` instead of `أكاديمية أُسَيْد`.
-- `teacher-directory.tsx`: Arabic empty-state grammar reads `لم يتم العثور على معلمون مطابقون للبحث.` (should be `معلمين مطابقين`).
-- `AdminOperationsController::storeTeacher` / `/admin/teachers`: no UI/API control to set `verified_at`, so newly created teachers stay hidden from `/teachers/{id}/availability` (`404`) until verified.
-- Live staging Chrome console check on `/` logged 1 external `404` resource warning (public pages `/programs`, `/pricing`, `/how-it-works`, `/faq`, `/teachers` logged `0` errors).
 
 # Usayd Academy — QA & Release Verification Report (Phase F)
 

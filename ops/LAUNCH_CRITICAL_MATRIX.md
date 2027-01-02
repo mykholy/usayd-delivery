@@ -74,4 +74,13 @@ All 6 closed critical API implementation items are resolved. The remaining **`24
 - **`USYD-515` & `USYD-528`:** Live staging screenshots/checks posted (remain `In Progress` pending `USYD-65`/`810`/`812` and closed-login activation).
 - **Updated launch-critical status distribution (`24` unresolved):** `6` `In Review`, `12` `In Progress`, `6` `To Do`. See [DEC30_RELEASE_EXECUTION_MATRIX.md](DEC30_RELEASE_EXECUTION_MATRIX.md).
 
+---
+
+## Final Release Candidate Addendum (`2027-01-02T03:37Z`)
+
+- **Live paginated Jira (`9` pages):** `815` total | **`152` Done (+5)** | `624` To Do | `23` In Progress | **`16` In Review (-5)** | **`663` unresolved** | **`30` `launch-dec2026-critical` (`6` Done, `24` unresolved — unchanged)**.
+- **Transitioned to `Done` (`5` verified non-Flutter Admin tickets):** `USYD-586`, `USYD-592`, `USYD-596`, `USYD-600`, `USYD-604`.
+- **Evidence comments added (status preserved pending formal sign-off / external gates):** `USYD-64`, `USYD-90`, `USYD-528`, `USYD-757`.
+- **Zero Flutter tickets touched; zero owner/legal/commercial/safeguarding/LiveKit external gates closed.**
+
 
